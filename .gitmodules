@@ -1,0 +1,11 @@
+[submodule "N64ModernRuntime"]
+	path = N64ModernRuntime
+	url = https://github.com/N64Recomp/N64ModernRuntime.git
+
+[submodule "N64Recomp"]
+	path = N64Recomp
+	url = https://github.com/N64Recomp/N64Recomp.git
+
+[submodule "RT64"]
+	path = RT64
+	url = https://github.com/rt64/rt64.git
