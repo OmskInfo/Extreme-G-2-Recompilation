@@ -1,0 +1,327 @@
+// OpenXG2 (XG2) recomp host runtime -- minimal hand-rebuild (2026-07-09).
+//
+// Sets up SDL2 + Vulkan window for the RT64 renderer, wires ultramodern callbacks
+// (render / audio / input / RSP / threads / events / errors / gfx), hands control
+// to `recomp::start(cfg)` to enter the recompiled XG2.
+//
+// Stubs at the bottom satisfy `tools/patch_libultra.py` references:
+//   - INSTRUMENT (active): xg2_trace
+//   - PREPEND (5 kept):   xg2_exectrace, xg2_df880, xg2_dbg_heapinit, xg2_dbg_d4a8
+//   - MAP (FORWARD):      xg2_pi_rawdma, xg2_osRecvMesg
+//   - os*_recomp bodies are provided by librecomp / ultramodern via library link.
+//
+// Observability layer from the prior 264 KB version (wheel/lhuf/collision dumps,
+// NaN-checks, decoders, etc.) intentionally RE-OMITTED -- re-add iteratively as
+// the next contest-bootstrap debug pass surfaces needs.
+
+// C++ std
+#include <atomic>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <thread>
+#include <vector>
+
+// SDL2 -- window + Vulkan surface + gamepad input + audio.
+#define SDL_MAIN_HANDLED          // tell SDL2 not to provide its own WinMain
+#include <SDL.h>
+#include <SDL_syswm.h>
+#include <SDL_vulkan.h>
+
+// N64ModernRuntime headers.
+#include <recomp.h>
+#include <librecomp/game.hpp>
+#include <ultramodern/ultramodern.hpp>
+#include <ultramodern/renderer_context.hpp>
+#include <ultramodern/ultra64.h>
+
+namespace umr = ultramodern::renderer;
+
+// Provided by app/rt64_render.cpp (Vulkan + RT64).
+std::unique_ptr<umr::RendererContext> create_rt64_context(uint8_t* rdram);
+
+// -- Program-lifetime singletons ----------------------------------------------------
+static uint8_t*           g_rdram       = nullptr;
+static SDL_AudioDeviceID  g_audio_id    = 0;
+static SDL_AudioSpec      g_audio_spec  {};
+static constexpr uint32_t kRdramBytes   = 0x800000u;   // 8 MB (N64 RDRAM)
+
+// ================================================================================== main()
+int main(int argc, char** argv) {
+    (void)argc; (void)argv;
+    if (const char* autonav = getenv("XG2_AUTONAV")) {
+        printf("[xg2] XG2_AUTONAV=%s\n", autonav); fflush(stdout);
+    }
+
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0) {
+        printf("[xg2] SDL_Init failed: %s\n", SDL_GetError()); fflush(stdout);
+        return 1;
+    }
+
+    // NOTE: do NOT create a window here. app/rt64_render.cpp's create_rt64_window()
+    // already opens the "OpenXG2 (RT64)" HWND inside its RT64Context ctor.
+    // Creating one here too produces TWO windows (this black SDL one + rt64's).
+    // Just pass a default WindowHandle so rt64 owns the single surface.
+    umr::WindowHandle wh{};     // HWND nullptr; RT64 creates its own.
+
+    g_rdram = (uint8_t*)calloc(1, kRdramBytes);
+    if (!g_rdram) { printf("[xg2] RDRAM alloc failed\n"); fflush(stdout); return 3; }
+
+    // ---- Audio: SDL2 queue-driven --------------------------------------------------
+    SDL_AudioSpec want {}; want.freq = 44100; want.format = AUDIO_S16;
+    want.channels = 2; want.samples = 1024; want.callback = nullptr;
+    g_audio_id = SDL_OpenAudioDevice(nullptr, 0, &want, &g_audio_spec, 0);
+    if (g_audio_id == 0) {
+        printf("[xg2] SDL_OpenAudioDevice failed: %s (running silent)\n", SDL_GetError());
+    } else {
+        SDL_PauseAudioDevice(g_audio_id, 0);
+    }
+
+    ultramodern::audio_callbacks_t audio_cb {};
+    audio_cb.queue_samples = [](int16_t* s, size_t n) {
+        if (g_audio_id) SDL_QueueAudio(g_audio_id, s, (Uint32)n);
+    };
+    audio_cb.get_frames_remaining = []() -> size_t {
+        return g_audio_id ? (size_t)SDL_GetQueuedAudioSize(g_audio_id) : 0;
+    };
+    audio_cb.set_frequency = [](uint32_t freq) {
+        if (!g_audio_id) return;
+        SDL_AudioSpec spec = g_audio_spec; spec.freq = (int)freq;
+        SDL_CloseAudioDevice(g_audio_id);
+        g_audio_id = SDL_OpenAudioDevice(nullptr, 0, &spec, &g_audio_spec, 0);
+        if (g_audio_id) SDL_PauseAudioDevice(g_audio_id, 0);
+    };
+
+    // ---- Input: SDL_GameController -> N64 OSContPad --------------------------------
+    // Real struct fields: poll_input / get_input / set_rumble / get_connected_device_info.
+    ultramodern::input::callbacks_t input_cb {};
+    input_cb.poll_input = []() {
+        SDL_GameControllerOpen(0);          // lazy-open + update state for this run.
+        SDL_GameControllerUpdate();
+    };
+    input_cb.get_input = [](int controller_num, uint16_t* buttons, float* x, float* y) -> bool {
+        SDL_GameController* gp = SDL_GameControllerOpen(controller_num);
+        if (!gp || !buttons || !x || !y) return false;
+        *buttons = 0; *x = 0.0f; *y = 0.0f;
+        if (SDL_GameControllerGetButton(gp, SDL_CONTROLLER_BUTTON_A))     *buttons |= 0x8000;
+        if (SDL_GameControllerGetButton(gp, SDL_CONTROLLER_BUTTON_B))     *buttons |= 0x4000;
+        if (SDL_GameControllerGetButton(gp, SDL_CONTROLLER_BUTTON_START)) *buttons |= 0x1000;
+        if (SDL_GameControllerGetAxis(gp, SDL_CONTROLLER_AXIS_LEFTX)  >  8000) *buttons |= 0x0100;
+        if (SDL_GameControllerGetAxis(gp, SDL_CONTROLLER_AXIS_LEFTX)  < -8000) *buttons |= 0x0200;
+        if (SDL_GameControllerGetAxis(gp, SDL_CONTROLLER_AXIS_LEFTY)  >  8000) *buttons |= 0x0400;
+        if (SDL_GameControllerGetAxis(gp, SDL_CONTROLLER_AXIS_LEFTY)  < -8000) *buttons |= 0x0800;
+        return true;
+    };
+    input_cb.set_rumble = [](int, bool){};
+    input_cb.get_connected_device_info = [](int /*controller_num*/)
+        -> ultramodern::input::connected_device_info_t {
+        return { ultramodern::input::Device::Controller, ultramodern::input::Pak::None };
+    };
+
+    // ---- Events: VI retrace / gfx_init ----------------------------------------------
+    // Real struct fields: vi_callback / gfx_init_callback.
+    ultramodern::events::callbacks_t events_cb {};
+    events_cb.vi_callback       = [](){};
+    events_cb.gfx_init_callback = [](){};
+
+    // ---- Error handling: message_box ----------------------------------------------
+    ultramodern::error_handling::callbacks_t err_cb {};
+    err_cb.message_box = [](const char* msg) {
+        printf("[xg2-err] %s\n", msg); fflush(stdout);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "OpenXG2", msg, nullptr);
+    };
+
+    // ---- Threads: get_game_thread_name --------------------------------------------
+    ultramodern::threads::callbacks_t threads_cb {};
+    threads_cb.get_game_thread_name = [](const OSThread*) -> std::string {
+        return std::string("xg2_thread");
+    };
+
+    // ---- RSP (ultramodern-side typedef): init / run_task ---------------------------
+    // real struct fields: init / run_task
+    ultramodern::rsp::callbacks_t rsp_cb {};
+    rsp_cb.init       = [](){};
+    rsp_cb.run_task   = [](uint8_t* /*rdram*/, const OSTask* /*task*/) -> bool {
+        return true;                       // RT64 owns rendering; no audio ucode.
+    };
+
+    // ---- gfx (host graphics lifecycle): no-op (RT64 owns the window) --------------
+    ultramodern::gfx_callbacks_t gfx_cb {};
+    gfx_cb.create_gfx     = []()  -> void* { return nullptr; };
+    gfx_cb.create_window  = [](void*) -> umr::WindowHandle { return umr::WindowHandle{}; };
+    gfx_cb.update_gfx     = [](void*) {};
+
+    // ---- Renderer: bridge into rt64_render.cpp's RT64Context -----------------------
+    auto create_render_context = [](uint8_t* rdram, umr::WindowHandle, bool)
+        -> std::unique_ptr<umr::RendererContext> {
+        return create_rt64_context(rdram);
+    };
+    umr::callbacks_t renderer_cb {};
+    renderer_cb.create_render_context = create_render_context;
+
+    // Wire into ultramodern.
+    ultramodern::set_callbacks(rsp_cb, renderer_cb, audio_cb, input_cb, gfx_cb,
+                               events_cb, err_cb, threads_cb);
+
+    // ---- Build Configuration + start -----------------------------------------------
+    // Configuration uses recomp::rsp::callbacks_t (different namespace/family than the
+    // ultramodern::rsp::callbacks_t we already set above). Default-init the rsp slot.
+    recomp::Configuration cfg {};
+    cfg.window_handle              = wh;
+    cfg.rsp_callbacks              = recomp::rsp::callbacks_t{};
+    cfg.renderer_callbacks         = renderer_cb;
+    cfg.audio_callbacks            = audio_cb;
+    cfg.input_callbacks            = input_cb;
+    cfg.gfx_callbacks              = gfx_cb;
+    cfg.events_callbacks           = events_cb;
+    cfg.error_handling_callbacks   = err_cb;
+    cfg.threads_callbacks          = threads_cb;
+    cfg.project_version            = recomp::Version {0, 0, 1};
+
+    // Register XG2 with the recomp runtime so the [wfgs] "waiting on status"
+    // thread can advance past boot. GameEntry fields filled from:
+    //   - rom_hash:  CRC32 of xg2.z64  (= 0x81A4C28B)
+    //   - game_id:   N64 cart code 'NGME' for the US Extreme-G 2 ROM
+    //   - entrypoint: a host-side trampoline that calls func_8004E21C, the
+    //     GAME_THREAD-instrumented entry in tools/patch_libultra.py.
+    extern "C" void func_8004E21C(uint8_t* rdram, recomp_context* ctx);
+    static void xg2_recomp_entry(uint8_t* rdram, recomp_context* ctx) {
+        fprintf(stderr, "[xg2-entry] trampoline -> func_8004E21C\n");
+        fflush(stderr);
+        func_8004E21C(rdram, ctx);
+    }
+
+    recomp::GameEntry xg2_entry{};
+    xg2_entry.rom_hash           = 0x81A4C28Bu;          // CRC32(xg2.z64)
+    xg2_entry.internal_name      = "Extreme-G XG2";
+    xg2_entry.game_id            = u8"NGME";              // XG2 (US) N64 cart code
+    xg2_entry.save_type          = recomp::SaveType::None;
+    xg2_entry.is_enabled         = true;
+    xg2_entry.entrypoint_address = 0x80000400u;          // N64 standard boot cart addr
+    xg2_entry.entrypoint         = xg2_recomp_entry;
+    if (!recomp::register_game(xg2_entry)) {
+        fprintf(stderr, "[xg2] recomp::register_game failed -- aborting boot\n");
+        return 1;
+    }
+
+    printf("[xg2] recomp::start -- entering XG2 recomp\n"); fflush(stdout);
+    recomp::start(cfg);
+    printf("[xg2] recomp::start returned\n"); fflush(stdout);
+
+    if (g_audio_id) SDL_CloseAudioDevice(g_audio_id);
+    SDL_Quit();
+    return 0;
+}
+
+// ================================================================================== STUBS
+// Stubs referenced by tools/patch_libultra.py. The 5 kept PREPENDs use the race-bootstrap
+// helpers; the MAP entries use xg2_pi_rawdma/xg2_osRecvMesg. INSTRUMENT uses xg2_trace.
+
+// --- xg2_si_rawdma ----------------------------------------------------------
+// Referenced by runtest/stubs.c func_80087C78 (__osSiRawStartDma). The original
+// bus-level DMA is now handled by librecomp's host scheduler; this stub just
+// signals SI completion (ultramodern::send_si_message() would normally fire).
+extern "C" void xg2_si_rawdma(uint8_t*, recomp_context*) {
+    static int n = 0;
+    if (n++ < 2) { printf("[xg2-si] si done\n"); fflush(stdout); }
+}
+
+// --- xg2_pi_rawdma -----------------------------------------------------------
+// FORWARD target for __osEPiRawStartDma (func_8008D0A8 via MAP). Print first 8 then
+// no-op -- librecomp's standard read path processes the actual cart-to-RDRAM bytes.
+extern "C" void xg2_pi_rawdma(uint8_t* rdram, recomp_context* ctx) {
+    uint32_t dir      = (uint32_t)ctx->r4;
+    uint32_t devAddr  = (uint32_t)ctx->r5;
+    uint32_t dramAddr = (uint32_t)ctx->r6;
+    uint32_t size     = (uint32_t)ctx->r7;
+    static int n = 0;
+    if (n++ < 24) {
+        printf("[xg2pi] dir=%u dev=0x%08X dram=0x%08X size=0x%X (#%d)\n",
+               dir, devAddr, dramAddr, size, n);
+        fflush(stdout);
+    }
+    if (dir == 0 && size > 0 && size < 0x1000000u) {
+        // Cart -> RDRAM read: open xg2.z64, fseek to devAddr, fread size
+        // bytes into rdram + dramAddr. The recomp-side PI manager blocks
+        // waiting on this completing; without it the game-thread stalls at
+        // [wfgs] waiting-on-status and no game-side stubs ever fire.
+        FILE* f = fopen("xg2.z64", "rb");
+        if (f) {
+            fseek(f, (long)(devAddr & 0x1FFFFFFFu), SEEK_SET);
+            size_t got = fread(rdram + (dramAddr & 0x1FFFFFFFu), 1, size, f);
+            (void)got;
+            fclose(f);
+        }
+    }
+}
+
+// --- xg2_osRecvMesg ----------------------------------------------------------
+// FORWARD target for func_8007CD08 (osRecvMesg). Body executes normally.
+extern "C" void xg2_osRecvMesg(uint8_t*, recomp_context*) {
+    static int n = 0;
+    if (n++ < 4) { printf("[xg2-osrecv] (recomp body runs)\n"); fflush(stdout); }
+}
+
+// --- xg2_trace ---------------------------------------------------------------
+// INSTRUMENT call site; per-name cap=4.
+extern "C" void xg2_trace(const char* lbl, uint8_t*, recomp_context*) {
+    static std::map<std::string,int> n;
+    long c = ++n[lbl];
+    if (c <= 4) { printf("[trace] %-22s #%ld\n", lbl, c); fflush(stdout); }
+}
+
+// --- xg2_exectrace -----------------------------------------------------------
+// PREPEND on 4 funcs (DF880, CC98C, D2F2C, CCB8C).
+extern "C" void xg2_exectrace(uint8_t*, recomp_context*, const char* name, int cap) {
+    static std::map<std::string,int> n;
+    long c = ++n[name];
+    if (c <= cap) {
+        printf("[exec] %-22s (cap=%d) #%ld\n", name, cap, c); fflush(stdout);
+    }
+}
+
+// --- xg2_df880 ---------------------------------------------------------------
+// PREPEND on func_800DF880 (contest-bootstrap gate). Print first 6.
+extern "C" void xg2_df880(uint8_t* rdram, recomp_context*) {
+    auto RD = [&](uint32_t a){ return *(uint32_t*)(rdram + (a & 0x1FFFFFFFu)); };
+    static int n = 0;
+    if (n++ < 6) {
+        printf("[df880] gate D_800E1F48=%08X curScr(1F68)=%08X 1F6C=%08X 4A9C=%08X 650C=%08X\n",
+               RD(0x800E1F48u), RD(0x800E1F68u), RD(0x800E1F6Cu),
+               RD(0x800E4A9Cu), RD(0x800E650Cu));
+        fflush(stdout);
+    }
+}
+
+// --- xg2_dbg_heapinit --------------------------------------------------------
+// PREPEND on func_8004D4A8 (lazy-heap-init notification). Print first 6.
+extern "C" void xg2_dbg_heapinit(uint32_t reqsize) {
+    static int n = 0;
+    if (n++ < 6) {
+        printf("[dbg-heapinit] reqsize=0x%X\n", reqsize);
+        fflush(stdout);
+    }
+}
+
+// --- xg2_dbg_d4a8 ------------------------------------------------------------
+// PREPEND on func_8004D4A8 (companion probe). When allocating the 0x24-byte
+// callback-mgr, dump the heap globals + return address.
+extern "C" void xg2_dbg_d4a8(uint8_t* rdram, recomp_context* ctx) {
+    auto RD = [&](uint32_t a){ return *(uint32_t*)(rdram + (a & 0x1FFFFFFFu)); };
+    uint32_t req = (uint32_t)ctx->r4;
+    if (req == 0x24u) {
+        static int n = 0;
+        if (n++ < 6) {
+            printf("[d4a8] req=0x24 D00=%08X D04=%08X CF8=%08X ra=%08X\n",
+                   RD(0x80090D00u), RD(0x80090D04u), RD(0x80090CF8u),
+                   (uint32_t)ctx->r31);
+            fflush(stdout);
+        }
+    }
+}

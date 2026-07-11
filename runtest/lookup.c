@@ -1,0 +1,2354 @@
+#include "recomp.h"
+#include <stdlib.h>
+void func_8004BA20(uint8_t*,recomp_context*);
+void func_8004D138(uint8_t*,recomp_context*);
+void func_8004D1C8(uint8_t*,recomp_context*);
+void func_8004D330(uint8_t*,recomp_context*);
+void func_8004D344(uint8_t*,recomp_context*);
+void func_8004D358(uint8_t*,recomp_context*);
+void func_8004D380(uint8_t*,recomp_context*);
+void func_8004D3A8(uint8_t*,recomp_context*);
+void func_8004D420(uint8_t*,recomp_context*);
+void func_8004D434(uint8_t*,recomp_context*);
+void func_8004D4A8(uint8_t*,recomp_context*);
+void func_8004D550(uint8_t*,recomp_context*);
+void func_8004D65C(uint8_t*,recomp_context*);
+void func_8004D7A0(uint8_t*,recomp_context*);
+void func_8004D8C0(uint8_t*,recomp_context*);
+void func_8004DC24(uint8_t*,recomp_context*);
+void func_8004E094(uint8_t*,recomp_context*);
+void func_8004E4B0(uint8_t*,recomp_context*);
+void func_8004E4E4(uint8_t*,recomp_context*);
+void func_8004E594(uint8_t*,recomp_context*);
+void func_8004E5D8(uint8_t*,recomp_context*);
+void func_8004E5F0(uint8_t*,recomp_context*);
+void func_8004E670(uint8_t*,recomp_context*);
+void func_8004E6C8(uint8_t*,recomp_context*);
+void func_8004E6F4(uint8_t*,recomp_context*);
+void func_8004E7D4(uint8_t*,recomp_context*);
+void func_8004E830(uint8_t*,recomp_context*);
+void func_8004EC54(uint8_t*,recomp_context*);
+void func_8004EC88(uint8_t*,recomp_context*);
+void func_8004EE5C(uint8_t*,recomp_context*);
+void func_8004EF5C(uint8_t*,recomp_context*);
+void func_8004EF78(uint8_t*,recomp_context*);
+void func_8004EFFC(uint8_t*,recomp_context*);
+void func_8004F2F0(uint8_t*,recomp_context*);
+void func_8004F31C(uint8_t*,recomp_context*);
+void func_8004F3B8(uint8_t*,recomp_context*);
+void func_8004F440(uint8_t*,recomp_context*);
+void func_8004F4AC(uint8_t*,recomp_context*);
+void func_8004FC94(uint8_t*,recomp_context*);
+void func_8004FCF8(uint8_t*,recomp_context*);
+void func_80050260(uint8_t*,recomp_context*);
+void func_800502B8(uint8_t*,recomp_context*);
+void func_800502D4(uint8_t*,recomp_context*);
+void func_800502F4(uint8_t*,recomp_context*);
+void func_80050328(uint8_t*,recomp_context*);
+void func_800503F8(uint8_t*,recomp_context*);
+void func_800521BC(uint8_t*,recomp_context*);
+void func_8005252C(uint8_t*,recomp_context*);
+void func_80052BB0(uint8_t*,recomp_context*);
+void func_80052C04(uint8_t*,recomp_context*);
+void func_80052C88(uint8_t*,recomp_context*);
+void func_80052D84(uint8_t*,recomp_context*);
+void func_80052F5C(uint8_t*,recomp_context*);
+void func_80053F00(uint8_t*,recomp_context*);
+void func_800555D8(uint8_t*,recomp_context*);
+void func_8005566C(uint8_t*,recomp_context*);
+void func_80056424(uint8_t*,recomp_context*);
+void func_80056788(uint8_t*,recomp_context*);
+void func_800567DC(uint8_t*,recomp_context*);
+void func_80056850(uint8_t*,recomp_context*);
+void func_800568E8(uint8_t*,recomp_context*);
+void func_80056980(uint8_t*,recomp_context*);
+void func_80056A18(uint8_t*,recomp_context*);
+void func_80056A90(uint8_t*,recomp_context*);
+void func_80056ADC(uint8_t*,recomp_context*);
+void func_80056B80(uint8_t*,recomp_context*);
+void func_80056C2C(uint8_t*,recomp_context*);
+void func_80056E5C(uint8_t*,recomp_context*);
+void func_80056EA8(uint8_t*,recomp_context*);
+void func_800576FC(uint8_t*,recomp_context*);
+void func_800577A8(uint8_t*,recomp_context*);
+void func_80057884(uint8_t*,recomp_context*);
+void func_80057A94(uint8_t*,recomp_context*);
+void func_80057B74(uint8_t*,recomp_context*);
+void func_80057C20(uint8_t*,recomp_context*);
+void func_80058138(uint8_t*,recomp_context*);
+void func_80058294(uint8_t*,recomp_context*);
+void func_80058584(uint8_t*,recomp_context*);
+void func_80058940(uint8_t*,recomp_context*);
+void func_800589DC(uint8_t*,recomp_context*);
+void func_80058A00(uint8_t*,recomp_context*);
+void func_80059774(uint8_t*,recomp_context*);
+void func_80059948(uint8_t*,recomp_context*);
+void func_8005A214(uint8_t*,recomp_context*);
+void func_8005A33C(uint8_t*,recomp_context*);
+void func_8005A47C(uint8_t*,recomp_context*);
+void func_8005A70C(uint8_t*,recomp_context*);
+void func_8005A900(uint8_t*,recomp_context*);
+void func_8005A978(uint8_t*,recomp_context*);
+void func_8005AA64(uint8_t*,recomp_context*);
+void func_8005AA98(uint8_t*,recomp_context*);
+void func_8005AB28(uint8_t*,recomp_context*);
+void func_8005AB80(uint8_t*,recomp_context*);
+void func_8005AC70(uint8_t*,recomp_context*);
+void func_8005AEB4(uint8_t*,recomp_context*);
+void func_8005AFC4(uint8_t*,recomp_context*);
+void func_8005B224(uint8_t*,recomp_context*);
+void func_8005B7D8(uint8_t*,recomp_context*);
+void func_8005B864(uint8_t*,recomp_context*);
+void func_8005BDB4(uint8_t*,recomp_context*);
+void func_8005BDD0(uint8_t*,recomp_context*);
+void func_8005C010(uint8_t*,recomp_context*);
+void func_8005C0BC(uint8_t*,recomp_context*);
+void func_8005C538(uint8_t*,recomp_context*);
+void func_8005C688(uint8_t*,recomp_context*);
+void func_8005C88C(uint8_t*,recomp_context*);
+void func_8005C8B8(uint8_t*,recomp_context*);
+void func_8005C8D4(uint8_t*,recomp_context*);
+void func_8005C8EC(uint8_t*,recomp_context*);
+void func_8005C9B4(uint8_t*,recomp_context*);
+void func_8005CCE0(uint8_t*,recomp_context*);
+void func_8005CD90(uint8_t*,recomp_context*);
+void func_8005CE14(uint8_t*,recomp_context*);
+void func_8005CE68(uint8_t*,recomp_context*);
+void func_8005CF84(uint8_t*,recomp_context*);
+void func_8005CF9C(uint8_t*,recomp_context*);
+void func_8005CFB4(uint8_t*,recomp_context*);
+void func_8005CFC4(uint8_t*,recomp_context*);
+void func_8005CFE0(uint8_t*,recomp_context*);
+void func_8005D0C8(uint8_t*,recomp_context*);
+void func_8005D178(uint8_t*,recomp_context*);
+void func_8005D9BC(uint8_t*,recomp_context*);
+void func_8005DED4(uint8_t*,recomp_context*);
+void func_8005DF20(uint8_t*,recomp_context*);
+void func_8005DFAC(uint8_t*,recomp_context*);
+void func_8005E004(uint8_t*,recomp_context*);
+void func_8005E04C(uint8_t*,recomp_context*);
+void func_8005E09C(uint8_t*,recomp_context*);
+void func_8005E1B4(uint8_t*,recomp_context*);
+void func_8005E2E4(uint8_t*,recomp_context*);
+void func_8005E45C(uint8_t*,recomp_context*);
+void func_8005E544(uint8_t*,recomp_context*);
+void func_8005E5A4(uint8_t*,recomp_context*);
+void func_8005E8AC(uint8_t*,recomp_context*);
+void func_8005F528(uint8_t*,recomp_context*);
+void func_8005F5B0(uint8_t*,recomp_context*);
+void func_8005F6B8(uint8_t*,recomp_context*);
+void func_8005F838(uint8_t*,recomp_context*);
+void func_8005F980(uint8_t*,recomp_context*);
+void func_8005FC3C(uint8_t*,recomp_context*);
+void func_8005FF44(uint8_t*,recomp_context*);
+void func_800600D8(uint8_t*,recomp_context*);
+void func_80060834(uint8_t*,recomp_context*);
+void func_800608C8(uint8_t*,recomp_context*);
+void func_80060960(uint8_t*,recomp_context*);
+void func_80060DD8(uint8_t*,recomp_context*);
+void func_8006114C(uint8_t*,recomp_context*);
+void func_80061800(uint8_t*,recomp_context*);
+void func_80061884(uint8_t*,recomp_context*);
+void func_80061894(uint8_t*,recomp_context*);
+void func_80061924(uint8_t*,recomp_context*);
+void func_800619B0(uint8_t*,recomp_context*);
+void func_80061A9C(uint8_t*,recomp_context*);
+void func_80061AC8(uint8_t*,recomp_context*);
+void func_80061AEC(uint8_t*,recomp_context*);
+void func_80061B38(uint8_t*,recomp_context*);
+void func_80061BE8(uint8_t*,recomp_context*);
+void func_80061CF0(uint8_t*,recomp_context*);
+void func_80061EA4(uint8_t*,recomp_context*);
+void func_80061EC8(uint8_t*,recomp_context*);
+void func_80061EE8(uint8_t*,recomp_context*);
+void func_80061F0C(uint8_t*,recomp_context*);
+void func_80061F38(uint8_t*,recomp_context*);
+void func_80061FB4(uint8_t*,recomp_context*);
+void func_800620CC(uint8_t*,recomp_context*);
+void func_8006211C(uint8_t*,recomp_context*);
+void func_8006216C(uint8_t*,recomp_context*);
+void func_800621B0(uint8_t*,recomp_context*);
+void func_800621C0(uint8_t*,recomp_context*);
+void func_80062240(uint8_t*,recomp_context*);
+void func_80062278(uint8_t*,recomp_context*);
+void func_800622C0(uint8_t*,recomp_context*);
+void func_800625C0(uint8_t*,recomp_context*);
+void func_80062878(uint8_t*,recomp_context*);
+void func_80062A6C(uint8_t*,recomp_context*);
+void func_80062D98(uint8_t*,recomp_context*);
+void func_80062F1C(uint8_t*,recomp_context*);
+void func_80062F4C(uint8_t*,recomp_context*);
+void func_80063100(uint8_t*,recomp_context*);
+void func_80063650(uint8_t*,recomp_context*);
+void func_80063730(uint8_t*,recomp_context*);
+void func_80063800(uint8_t*,recomp_context*);
+void func_80063878(uint8_t*,recomp_context*);
+void func_8006394C(uint8_t*,recomp_context*);
+void func_800639B0(uint8_t*,recomp_context*);
+void func_800639FC(uint8_t*,recomp_context*);
+void func_80063A20(uint8_t*,recomp_context*);
+void func_80063A3C(uint8_t*,recomp_context*);
+void func_80063B0C(uint8_t*,recomp_context*);
+void func_80063C08(uint8_t*,recomp_context*);
+void func_80063CD8(uint8_t*,recomp_context*);
+void func_80063DF0(uint8_t*,recomp_context*);
+void func_80063E24(uint8_t*,recomp_context*);
+void func_80063E2C(uint8_t*,recomp_context*);
+void func_80063E4C(uint8_t*,recomp_context*);
+void func_80063ED0(uint8_t*,recomp_context*);
+void func_80063EE4(uint8_t*,recomp_context*);
+void func_80063EF4(uint8_t*,recomp_context*);
+void func_80063F18(uint8_t*,recomp_context*);
+void func_80063F24(uint8_t*,recomp_context*);
+void func_80063F7C(uint8_t*,recomp_context*);
+void func_8006421C(uint8_t*,recomp_context*);
+void func_80065008(uint8_t*,recomp_context*);
+void func_80065224(uint8_t*,recomp_context*);
+void func_80065274(uint8_t*,recomp_context*);
+void func_80065370(uint8_t*,recomp_context*);
+void func_8006541C(uint8_t*,recomp_context*);
+void func_80065560(uint8_t*,recomp_context*);
+void func_80065618(uint8_t*,recomp_context*);
+void func_80065648(uint8_t*,recomp_context*);
+void func_80065670(uint8_t*,recomp_context*);
+void func_80065694(uint8_t*,recomp_context*);
+void func_80065764(uint8_t*,recomp_context*);
+void func_800657A8(uint8_t*,recomp_context*);
+void func_80065838(uint8_t*,recomp_context*);
+void func_80065958(uint8_t*,recomp_context*);
+void func_80065B44(uint8_t*,recomp_context*);
+void func_80065BDC(uint8_t*,recomp_context*);
+void func_800661A4(uint8_t*,recomp_context*);
+void func_80066400(uint8_t*,recomp_context*);
+void func_80066574(uint8_t*,recomp_context*);
+void func_800669F8(uint8_t*,recomp_context*);
+void func_80066A60(uint8_t*,recomp_context*);
+void func_80066C44(uint8_t*,recomp_context*);
+void func_80066FD0(uint8_t*,recomp_context*);
+void func_80067080(uint8_t*,recomp_context*);
+void func_80067160(uint8_t*,recomp_context*);
+void func_80067240(uint8_t*,recomp_context*);
+void func_80067360(uint8_t*,recomp_context*);
+void func_80067494(uint8_t*,recomp_context*);
+void func_800675B8(uint8_t*,recomp_context*);
+void func_800676DC(uint8_t*,recomp_context*);
+void func_80067D90(uint8_t*,recomp_context*);
+void func_80067DB4(uint8_t*,recomp_context*);
+void func_80068D2C(uint8_t*,recomp_context*);
+void func_800693BC(uint8_t*,recomp_context*);
+void func_80069A60(uint8_t*,recomp_context*);
+void func_8006AE78(uint8_t*,recomp_context*);
+void func_8006C128(uint8_t*,recomp_context*);
+void func_8006CE9C(uint8_t*,recomp_context*);
+void func_8006CF98(uint8_t*,recomp_context*);
+void func_8006D1EC(uint8_t*,recomp_context*);
+void func_800701C8(uint8_t*,recomp_context*);
+void func_80070268(uint8_t*,recomp_context*);
+void func_80070454(uint8_t*,recomp_context*);
+void func_80070560(uint8_t*,recomp_context*);
+void func_800705D0(uint8_t*,recomp_context*);
+void func_800707A8(uint8_t*,recomp_context*);
+void func_80070B24(uint8_t*,recomp_context*);
+void func_80070BCC(uint8_t*,recomp_context*);
+void func_80070C3C(uint8_t*,recomp_context*);
+void func_80070C88(uint8_t*,recomp_context*);
+void func_80070CD4(uint8_t*,recomp_context*);
+void func_80070D50(uint8_t*,recomp_context*);
+void func_80070DC4(uint8_t*,recomp_context*);
+void func_80070E40(uint8_t*,recomp_context*);
+void func_80070ED4(uint8_t*,recomp_context*);
+void func_80070F18(uint8_t*,recomp_context*);
+void func_80070F50(uint8_t*,recomp_context*);
+void func_80071108(uint8_t*,recomp_context*);
+void func_80071200(uint8_t*,recomp_context*);
+void func_8007128C(uint8_t*,recomp_context*);
+void func_80071360(uint8_t*,recomp_context*);
+void func_80071408(uint8_t*,recomp_context*);
+void func_800716E4(uint8_t*,recomp_context*);
+void func_80071A28(uint8_t*,recomp_context*);
+void func_80071D04(uint8_t*,recomp_context*);
+void func_80071EA4(uint8_t*,recomp_context*);
+void func_800721A8(uint8_t*,recomp_context*);
+void func_80072340(uint8_t*,recomp_context*);
+void func_80072550(uint8_t*,recomp_context*);
+void func_800727EC(uint8_t*,recomp_context*);
+void func_80072AD4(uint8_t*,recomp_context*);
+void func_80072E00(uint8_t*,recomp_context*);
+void func_800732D8(uint8_t*,recomp_context*);
+void func_80073368(uint8_t*,recomp_context*);
+void func_800733A8(uint8_t*,recomp_context*);
+void func_800733EC(uint8_t*,recomp_context*);
+void func_80073480(uint8_t*,recomp_context*);
+void func_80074E30(uint8_t*,recomp_context*);
+void func_80074E6C(uint8_t*,recomp_context*);
+void func_80074EA0(uint8_t*,recomp_context*);
+void func_80074ED8(uint8_t*,recomp_context*);
+void func_80074F08(uint8_t*,recomp_context*);
+void func_80074F40(uint8_t*,recomp_context*);
+void func_80074F7C(uint8_t*,recomp_context*);
+void func_80074FC4(uint8_t*,recomp_context*);
+void func_80075044(uint8_t*,recomp_context*);
+void func_80075120(uint8_t*,recomp_context*);
+void func_8007515C(uint8_t*,recomp_context*);
+void func_80075270(uint8_t*,recomp_context*);
+void func_80075360(uint8_t*,recomp_context*);
+void func_8007544C(uint8_t*,recomp_context*);
+void func_80075518(uint8_t*,recomp_context*);
+void func_8007558C(uint8_t*,recomp_context*);
+void func_8007573C(uint8_t*,recomp_context*);
+void func_80075908(uint8_t*,recomp_context*);
+void func_80075B58(uint8_t*,recomp_context*);
+void func_80075B78(uint8_t*,recomp_context*);
+void func_80076070(uint8_t*,recomp_context*);
+void func_8007611C(uint8_t*,recomp_context*);
+void func_80076138(uint8_t*,recomp_context*);
+void func_80076154(uint8_t*,recomp_context*);
+void func_80076160(uint8_t*,recomp_context*);
+void func_800765DC(uint8_t*,recomp_context*);
+void func_800766A0(uint8_t*,recomp_context*);
+void func_80079DB8(uint8_t*,recomp_context*);
+void func_80079F28(uint8_t*,recomp_context*);
+void func_80079F58(uint8_t*,recomp_context*);
+void func_8007A210(uint8_t*,recomp_context*);
+void func_8007A288(uint8_t*,recomp_context*);
+void func_8007A298(uint8_t*,recomp_context*);
+void func_8007A6D8(uint8_t*,recomp_context*);
+void func_8007A758(uint8_t*,recomp_context*);
+void func_8007A858(uint8_t*,recomp_context*);
+void func_8007A8E0(uint8_t*,recomp_context*);
+void func_8007A910(uint8_t*,recomp_context*);
+void func_8007A9C8(uint8_t*,recomp_context*);
+void func_8007AA68(uint8_t*,recomp_context*);
+void func_8007ABD8(uint8_t*,recomp_context*);
+void func_8007AC38(uint8_t*,recomp_context*);
+void func_8007AC98(uint8_t*,recomp_context*);
+void func_8007AD28(uint8_t*,recomp_context*);
+void func_8007AE7C(uint8_t*,recomp_context*);
+void func_8007AEE8(uint8_t*,recomp_context*);
+void func_8007B118(uint8_t*,recomp_context*);
+void func_8007B178(uint8_t*,recomp_context*);
+void func_8007B30C(uint8_t*,recomp_context*);
+void func_8007B368(uint8_t*,recomp_context*);
+void func_8007B4B4(uint8_t*,recomp_context*);
+void func_8007B508(uint8_t*,recomp_context*);
+void func_8007B55C(uint8_t*,recomp_context*);
+void func_8007B5A8(uint8_t*,recomp_context*);
+void func_8007B768(uint8_t*,recomp_context*);
+void func_8007B820(uint8_t*,recomp_context*);
+void func_8007B878(uint8_t*,recomp_context*);
+void func_8007BA28(uint8_t*,recomp_context*);
+void func_8007BA98(uint8_t*,recomp_context*);
+void func_8007BB48(uint8_t*,recomp_context*);
+void func_8007BC28(uint8_t*,recomp_context*);
+void func_8007BCA8(uint8_t*,recomp_context*);
+void func_8007BCD8(uint8_t*,recomp_context*);
+void func_8007BD08(uint8_t*,recomp_context*);
+void func_8007C39C(uint8_t*,recomp_context*);
+void func_8007C484(uint8_t*,recomp_context*);
+void func_8007C584(uint8_t*,recomp_context*);
+void func_8007C5CC(uint8_t*,recomp_context*);
+void func_8007C5DC(uint8_t*,recomp_context*);
+void func_8007C768(uint8_t*,recomp_context*);
+void func_8007C788(uint8_t*,recomp_context*);
+void func_8007C7A8(uint8_t*,recomp_context*);
+void func_8007C848(uint8_t*,recomp_context*);
+void func_8007C948(uint8_t*,recomp_context*);
+void func_8007C9D8(uint8_t*,recomp_context*);
+void func_8007C9E8(uint8_t*,recomp_context*);
+void func_8007CC78(uint8_t*,recomp_context*);
+void func_8007CC88(uint8_t*,recomp_context*);
+void func_8007CC98(uint8_t*,recomp_context*);
+void func_8007CCA8(uint8_t*,recomp_context*);
+void func_8007CD08(uint8_t*,recomp_context*);
+void func_8007CE48(uint8_t*,recomp_context*);
+void func_8007CF98(uint8_t*,recomp_context*);
+void func_8007D008(uint8_t*,recomp_context*);
+void func_8007D0E8(uint8_t*,recomp_context*);
+void func_8007D238(uint8_t*,recomp_context*);
+void func_8007D278(uint8_t*,recomp_context*);
+void func_8007D304(uint8_t*,recomp_context*);
+void func_8007D47C(uint8_t*,recomp_context*);
+void func_8007D4F0(uint8_t*,recomp_context*);
+void func_8007D678(uint8_t*,recomp_context*);
+void func_8007D688(uint8_t*,recomp_context*);
+void func_8007D708(uint8_t*,recomp_context*);
+void func_8007D7D8(uint8_t*,recomp_context*);
+void func_8007D8CC(uint8_t*,recomp_context*);
+void func_8007DA18(uint8_t*,recomp_context*);
+void func_8007DA48(uint8_t*,recomp_context*);
+void func_8007DAA4(uint8_t*,recomp_context*);
+void func_8007DAD8(uint8_t*,recomp_context*);
+void func_8007DC58(uint8_t*,recomp_context*);
+void func_8007DD1C(uint8_t*,recomp_context*);
+void func_8007DD7C(uint8_t*,recomp_context*);
+void func_8007E074(uint8_t*,recomp_context*);
+void func_8007E464(uint8_t*,recomp_context*);
+void func_8007E5D8(uint8_t*,recomp_context*);
+void func_8007E5E8(uint8_t*,recomp_context*);
+void func_8007E618(uint8_t*,recomp_context*);
+void func_8007E734(uint8_t*,recomp_context*);
+void func_8007E858(uint8_t*,recomp_context*);
+void func_8007E8E4(uint8_t*,recomp_context*);
+void func_8007E958(uint8_t*,recomp_context*);
+void func_8007E9D8(uint8_t*,recomp_context*);
+void func_8007EA18(uint8_t*,recomp_context*);
+void func_8007EA68(uint8_t*,recomp_context*);
+void func_8007EAA8(uint8_t*,recomp_context*);
+void func_8007EAE8(uint8_t*,recomp_context*);
+void func_8007EB18(uint8_t*,recomp_context*);
+void func_8007EB88(uint8_t*,recomp_context*);
+void func_8007EBC4(uint8_t*,recomp_context*);
+void func_8007ED94(uint8_t*,recomp_context*);
+void func_8007FBD8(uint8_t*,recomp_context*);
+void func_8007FD48(uint8_t*,recomp_context*);
+void func_8007FDA8(uint8_t*,recomp_context*);
+void func_8007FDFC(uint8_t*,recomp_context*);
+void func_8007FE7C(uint8_t*,recomp_context*);
+void func_8007FF38(uint8_t*,recomp_context*);
+void func_8007FF5C(uint8_t*,recomp_context*);
+void func_8007FFE4(uint8_t*,recomp_context*);
+void func_80080110(uint8_t*,recomp_context*);
+void func_800801B8(uint8_t*,recomp_context*);
+void func_80080228(uint8_t*,recomp_context*);
+void func_80080304(uint8_t*,recomp_context*);
+void func_8008037C(uint8_t*,recomp_context*);
+void func_800803C4(uint8_t*,recomp_context*);
+void func_80080438(uint8_t*,recomp_context*);
+void func_800804A8(uint8_t*,recomp_context*);
+void func_800805A4(uint8_t*,recomp_context*);
+void func_800813E8(uint8_t*,recomp_context*);
+void func_800814EC(uint8_t*,recomp_context*);
+void func_80081704(uint8_t*,recomp_context*);
+void func_80081720(uint8_t*,recomp_context*);
+void func_80081730(uint8_t*,recomp_context*);
+void func_8008177C(uint8_t*,recomp_context*);
+void func_80081B58(uint8_t*,recomp_context*);
+void func_80081BB0(uint8_t*,recomp_context*);
+void func_80081C00(uint8_t*,recomp_context*);
+void func_80081D08(uint8_t*,recomp_context*);
+void func_800822DC(uint8_t*,recomp_context*);
+void func_80082418(uint8_t*,recomp_context*);
+void func_800824B8(uint8_t*,recomp_context*);
+void func_80082508(uint8_t*,recomp_context*);
+void func_80082528(uint8_t*,recomp_context*);
+void func_80082598(uint8_t*,recomp_context*);
+void func_800825E8(uint8_t*,recomp_context*);
+void func_80082608(uint8_t*,recomp_context*);
+void func_80082668(uint8_t*,recomp_context*);
+void func_80082698(uint8_t*,recomp_context*);
+void func_800826F8(uint8_t*,recomp_context*);
+void func_80082758(uint8_t*,recomp_context*);
+void func_800827C0(uint8_t*,recomp_context*);
+void func_80082818(uint8_t*,recomp_context*);
+void func_80082850(uint8_t*,recomp_context*);
+void func_800828B0(uint8_t*,recomp_context*);
+void func_800828C8(uint8_t*,recomp_context*);
+void func_80082900(uint8_t*,recomp_context*);
+void func_80082B98(uint8_t*,recomp_context*);
+void func_80082E98(uint8_t*,recomp_context*);
+void func_80082EDC(uint8_t*,recomp_context*);
+void func_80082F30(uint8_t*,recomp_context*);
+void func_80082F84(uint8_t*,recomp_context*);
+void func_8008300C(uint8_t*,recomp_context*);
+void func_800830B4(uint8_t*,recomp_context*);
+void func_80083158(uint8_t*,recomp_context*);
+void func_800831F8(uint8_t*,recomp_context*);
+void func_80083638(uint8_t*,recomp_context*);
+void func_80083BB8(uint8_t*,recomp_context*);
+void func_80084188(uint8_t*,recomp_context*);
+void func_800842C0(uint8_t*,recomp_context*);
+void func_800843AC(uint8_t*,recomp_context*);
+void func_8008448C(uint8_t*,recomp_context*);
+void func_8008465C(uint8_t*,recomp_context*);
+void func_800848F4(uint8_t*,recomp_context*);
+void func_80084EF8(uint8_t*,recomp_context*);
+void func_80084F18(uint8_t*,recomp_context*);
+void func_80085068(uint8_t*,recomp_context*);
+void func_80085368(uint8_t*,recomp_context*);
+void func_80085410(uint8_t*,recomp_context*);
+void func_800854C8(uint8_t*,recomp_context*);
+void func_80085650(uint8_t*,recomp_context*);
+void func_800857DC(uint8_t*,recomp_context*);
+void func_80085C5C(uint8_t*,recomp_context*);
+void func_80085FB8(uint8_t*,recomp_context*);
+void func_80086078(uint8_t*,recomp_context*);
+void func_80086088(uint8_t*,recomp_context*);
+void func_800860D8(uint8_t*,recomp_context*);
+void func_80086188(uint8_t*,recomp_context*);
+void func_80086208(uint8_t*,recomp_context*);
+void func_80086298(uint8_t*,recomp_context*);
+void func_80086388(uint8_t*,recomp_context*);
+void func_80086418(uint8_t*,recomp_context*);
+void func_800864B8(uint8_t*,recomp_context*);
+void func_80086558(uint8_t*,recomp_context*);
+void func_800865E8(uint8_t*,recomp_context*);
+void func_800865F8(uint8_t*,recomp_context*);
+void func_80086698(uint8_t*,recomp_context*);
+void func_800866E8(uint8_t*,recomp_context*);
+void func_80086848(uint8_t*,recomp_context*);
+void func_800868F8(uint8_t*,recomp_context*);
+void func_80086928(uint8_t*,recomp_context*);
+void func_80086A44(uint8_t*,recomp_context*);
+void func_80086BD4(uint8_t*,recomp_context*);
+void func_80086C18(uint8_t*,recomp_context*);
+void func_80086C48(uint8_t*,recomp_context*);
+void func_80086C58(uint8_t*,recomp_context*);
+void func_80086C98(uint8_t*,recomp_context*);
+void func_80086D28(uint8_t*,recomp_context*);
+void func_80086D48(uint8_t*,recomp_context*);
+void func_80086DC8(uint8_t*,recomp_context*);
+void func_80086DD8(uint8_t*,recomp_context*);
+void func_80087138(uint8_t*,recomp_context*);
+void func_80087158(uint8_t*,recomp_context*);
+void func_80087298(uint8_t*,recomp_context*);
+void func_800872A8(uint8_t*,recomp_context*);
+void func_80087318(uint8_t*,recomp_context*);
+void func_80087388(uint8_t*,recomp_context*);
+void func_80087548(uint8_t*,recomp_context*);
+void func_80087678(uint8_t*,recomp_context*);
+void func_800876D8(uint8_t*,recomp_context*);
+void func_80087728(uint8_t*,recomp_context*);
+void func_80087A88(uint8_t*,recomp_context*);
+void func_80087AF8(uint8_t*,recomp_context*);
+void func_80087B48(uint8_t*,recomp_context*);
+void func_80087B78(uint8_t*,recomp_context*);
+void func_80087BC8(uint8_t*,recomp_context*);
+void func_80087C4C(uint8_t*,recomp_context*);
+void func_80087C78(uint8_t*,recomp_context*);
+void func_80087D28(uint8_t*,recomp_context*);
+void func_80087D78(uint8_t*,recomp_context*);
+void func_80087DBC(uint8_t*,recomp_context*);
+void func_80087DE8(uint8_t*,recomp_context*);
+void func_80087EAC(uint8_t*,recomp_context*);
+void func_80087F54(uint8_t*,recomp_context*);
+void func_80088048(uint8_t*,recomp_context*);
+void func_80088240(uint8_t*,recomp_context*);
+void func_80088310(uint8_t*,recomp_context*);
+void func_80088408(uint8_t*,recomp_context*);
+void func_800884E8(uint8_t*,recomp_context*);
+void func_8008896C(uint8_t*,recomp_context*);
+void func_80088BD0(uint8_t*,recomp_context*);
+void func_80088C98(uint8_t*,recomp_context*);
+void func_80088E9C(uint8_t*,recomp_context*);
+void func_80089018(uint8_t*,recomp_context*);
+void func_800890C8(uint8_t*,recomp_context*);
+void func_80089198(uint8_t*,recomp_context*);
+void func_800891F4(uint8_t*,recomp_context*);
+void func_8008925C(uint8_t*,recomp_context*);
+void func_80089674(uint8_t*,recomp_context*);
+void func_8008980C(uint8_t*,recomp_context*);
+void func_80089A68(uint8_t*,recomp_context*);
+void func_80089B64(uint8_t*,recomp_context*);
+void func_80089E84(uint8_t*,recomp_context*);
+void func_80089EF8(uint8_t*,recomp_context*);
+void func_8008A114(uint8_t*,recomp_context*);
+void func_8008A288(uint8_t*,recomp_context*);
+void func_8008A568(uint8_t*,recomp_context*);
+void func_8008A7A0(uint8_t*,recomp_context*);
+void func_8008A898(uint8_t*,recomp_context*);
+void func_8008A994(uint8_t*,recomp_context*);
+void func_8008AD98(uint8_t*,recomp_context*);
+void func_8008B088(uint8_t*,recomp_context*);
+void func_8008B248(uint8_t*,recomp_context*);
+void func_8008B3E8(uint8_t*,recomp_context*);
+void func_8008B4E4(uint8_t*,recomp_context*);
+void func_8008B5B8(uint8_t*,recomp_context*);
+void func_8008B708(uint8_t*,recomp_context*);
+void func_8008B858(uint8_t*,recomp_context*);
+void func_8008BAC8(uint8_t*,recomp_context*);
+void func_8008C18C(uint8_t*,recomp_context*);
+void func_8008C340(uint8_t*,recomp_context*);
+void func_8008C528(uint8_t*,recomp_context*);
+void func_8008C788(uint8_t*,recomp_context*);
+void func_8008C898(uint8_t*,recomp_context*);
+void func_8008CA00(uint8_t*,recomp_context*);
+void func_8008CB6C(uint8_t*,recomp_context*);
+void func_8008CCE8(uint8_t*,recomp_context*);
+void func_8008CEB8(uint8_t*,recomp_context*);
+void func_8008CF18(uint8_t*,recomp_context*);
+void func_8008D188(uint8_t*,recomp_context*);
+void func_8008DC4C(uint8_t*,recomp_context*);
+void func_8008DD34(uint8_t*,recomp_context*);
+void func_8008E2B8(uint8_t*,recomp_context*);
+void func_8008E318(uint8_t*,recomp_context*);
+void func_8008E368(uint8_t*,recomp_context*);
+void func_8008E3B8(uint8_t*,recomp_context*);
+void func_8008E408(uint8_t*,recomp_context*);
+void func_8008E458(uint8_t*,recomp_context*);
+void func_8008E518(uint8_t*,recomp_context*);
+void func_8008E628(uint8_t*,recomp_context*);
+void func_8008E778(uint8_t*,recomp_context*);
+void func_8008E7A8(uint8_t*,recomp_context*);
+void func_8008EAB8(uint8_t*,recomp_context*);
+void func_8008EB84(uint8_t*,recomp_context*);
+void func_8008EBC0(uint8_t*,recomp_context*);
+void func_8008EC64(uint8_t*,recomp_context*);
+void func_8008ECC0(uint8_t*,recomp_context*);
+void func_8008EE98(uint8_t*,recomp_context*);
+void func_8008EEC4(uint8_t*,recomp_context*);
+void func_8008EEEC(uint8_t*,recomp_context*);
+void func_8008EF38(uint8_t*,recomp_context*);
+void func_8008F5A8(uint8_t*,recomp_context*);
+void func_8008FBF8(uint8_t*,recomp_context*);
+void func_8008FE98(uint8_t*,recomp_context*);
+void func_8008FF98(uint8_t*,recomp_context*);
+void func_80090028(uint8_t*,recomp_context*);
+void func_80090598(uint8_t*,recomp_context*);
+void func_80090AE8(uint8_t*,recomp_context*);
+void func_80090C38(uint8_t*,recomp_context*);
+void func_800967BC(uint8_t*,recomp_context*);
+void func_800968D0(uint8_t*,recomp_context*);
+void func_80097040(uint8_t*,recomp_context*);
+void func_80097430(uint8_t*,recomp_context*);
+void func_800974CC(uint8_t*,recomp_context*);
+void func_800975AC(uint8_t*,recomp_context*);
+void func_800978BC(uint8_t*,recomp_context*);
+void func_80097944(uint8_t*,recomp_context*);
+void func_80097954(uint8_t*,recomp_context*);
+void func_80097AC0(uint8_t*,recomp_context*);
+void func_80097B3C(uint8_t*,recomp_context*);
+void func_80097C98(uint8_t*,recomp_context*);
+void func_80097DF4(uint8_t*,recomp_context*);
+void func_80097F10(uint8_t*,recomp_context*);
+void func_8009B230(uint8_t*,recomp_context*);
+void func_8009B27C(uint8_t*,recomp_context*);
+void func_8009B2BC(uint8_t*,recomp_context*);
+void func_8009B718(uint8_t*,recomp_context*);
+void func_8009B7FC(uint8_t*,recomp_context*);
+void func_8009B86C(uint8_t*,recomp_context*);
+void func_8009B8DC(uint8_t*,recomp_context*);
+void func_8009B928(uint8_t*,recomp_context*);
+void func_8009C054(uint8_t*,recomp_context*);
+void func_8009C360(uint8_t*,recomp_context*);
+void func_8009C790(uint8_t*,recomp_context*);
+void func_8009C9D0(uint8_t*,recomp_context*);
+void func_8009D93C(uint8_t*,recomp_context*);
+void func_8009D9B0(uint8_t*,recomp_context*);
+void func_8009DB60(uint8_t*,recomp_context*);
+void func_8009DC54(uint8_t*,recomp_context*);
+void func_8009DCB4(uint8_t*,recomp_context*);
+void func_8009DF20(uint8_t*,recomp_context*);
+void func_8009E098(uint8_t*,recomp_context*);
+void func_8009E140(uint8_t*,recomp_context*);
+void func_8009E318(uint8_t*,recomp_context*);
+void func_8009E3E4(uint8_t*,recomp_context*);
+void func_8009E564(uint8_t*,recomp_context*);
+void func_8009E5C0(uint8_t*,recomp_context*);
+void func_8009EDA8(uint8_t*,recomp_context*);
+void func_8009EEFC(uint8_t*,recomp_context*);
+void func_8009EF78(uint8_t*,recomp_context*);
+void func_8009EFA0(uint8_t*,recomp_context*);
+void func_8009F020(uint8_t*,recomp_context*);
+void func_8009F07C(uint8_t*,recomp_context*);
+void func_8009F11C(uint8_t*,recomp_context*);
+void func_8009F184(uint8_t*,recomp_context*);
+void func_8009F20C(uint8_t*,recomp_context*);
+void func_8009F3DC(uint8_t*,recomp_context*);
+void func_8009F528(uint8_t*,recomp_context*);
+void func_8009FC8C(uint8_t*,recomp_context*);
+void func_8009FF18(uint8_t*,recomp_context*);
+void func_8009FFEC(uint8_t*,recomp_context*);
+void func_800A011C(uint8_t*,recomp_context*);
+void func_800A01CC(uint8_t*,recomp_context*);
+void func_800A05BC(uint8_t*,recomp_context*);
+void func_800A07FC(uint8_t*,recomp_context*);
+void func_800A08C8(uint8_t*,recomp_context*);
+void func_800A0AB0(uint8_t*,recomp_context*);
+void func_800A0B50(uint8_t*,recomp_context*);
+void func_800A0DA0(uint8_t*,recomp_context*);
+void func_800A0E2C(uint8_t*,recomp_context*);
+void func_800A0F84(uint8_t*,recomp_context*);
+void func_800A1028(uint8_t*,recomp_context*);
+void func_800A1030(uint8_t*,recomp_context*);
+void func_800A109C(uint8_t*,recomp_context*);
+void func_800A1194(uint8_t*,recomp_context*);
+void func_800A11EC(uint8_t*,recomp_context*);
+void func_800A15D0(uint8_t*,recomp_context*);
+void func_800A194C(uint8_t*,recomp_context*);
+void func_800A1C30(uint8_t*,recomp_context*);
+void func_800A21F8(uint8_t*,recomp_context*);
+void func_800A252C(uint8_t*,recomp_context*);
+void func_800A275C(uint8_t*,recomp_context*);
+void func_800A2764(uint8_t*,recomp_context*);
+void func_800A2E78(uint8_t*,recomp_context*);
+void func_800A343C(uint8_t*,recomp_context*);
+void func_800A3658(uint8_t*,recomp_context*);
+void func_800A38D8(uint8_t*,recomp_context*);
+void func_800A3BE8(uint8_t*,recomp_context*);
+void func_800A3F28(uint8_t*,recomp_context*);
+void func_800A5888(uint8_t*,recomp_context*);
+void func_800A6064(uint8_t*,recomp_context*);
+void func_800A666C(uint8_t*,recomp_context*);
+void func_800A6844(uint8_t*,recomp_context*);
+void func_800A69B4(uint8_t*,recomp_context*);
+void func_800A6C30(uint8_t*,recomp_context*);
+void func_800A6C8C(uint8_t*,recomp_context*);
+void func_800A78A8(uint8_t*,recomp_context*);
+void func_800A78E8(uint8_t*,recomp_context*);
+void func_800A8030(uint8_t*,recomp_context*);
+void func_800A84D4(uint8_t*,recomp_context*);
+void func_800A85BC(uint8_t*,recomp_context*);
+void func_800A87EC(uint8_t*,recomp_context*);
+void func_800A89C8(uint8_t*,recomp_context*);
+void func_800A92A8(uint8_t*,recomp_context*);
+void func_800A9AE8(uint8_t*,recomp_context*);
+void func_800A9EE8(uint8_t*,recomp_context*);
+void func_800AA3C8(uint8_t*,recomp_context*);
+void func_800AAEFC(uint8_t*,recomp_context*);
+void func_800AAFD0(uint8_t*,recomp_context*);
+void func_800AB970(uint8_t*,recomp_context*);
+void func_800ABA58(uint8_t*,recomp_context*);
+void func_800ABD08(uint8_t*,recomp_context*);
+void func_800ABD7C(uint8_t*,recomp_context*);
+void func_800ABE28(uint8_t*,recomp_context*);
+void func_800ABE68(uint8_t*,recomp_context*);
+void func_800ABF10(uint8_t*,recomp_context*);
+void func_800ABF38(uint8_t*,recomp_context*);
+void func_800ABF68(uint8_t*,recomp_context*);
+void func_800AC088(uint8_t*,recomp_context*);
+void func_800AC1E8(uint8_t*,recomp_context*);
+void func_800AC56C(uint8_t*,recomp_context*);
+void func_800ACBC8(uint8_t*,recomp_context*);
+void func_800AD138(uint8_t*,recomp_context*);
+void func_800AD77C(uint8_t*,recomp_context*);
+void func_800AE018(uint8_t*,recomp_context*);
+void func_800AE05C(uint8_t*,recomp_context*);
+void func_800AE150(uint8_t*,recomp_context*);
+void func_800AE1C8(uint8_t*,recomp_context*);
+void func_800AE368(uint8_t*,recomp_context*);
+void func_800AE614(uint8_t*,recomp_context*);
+void func_800AE674(uint8_t*,recomp_context*);
+void func_800AEDD4(uint8_t*,recomp_context*);
+void func_800AEDFC(uint8_t*,recomp_context*);
+void func_800AF390(uint8_t*,recomp_context*);
+void func_800AF3E8(uint8_t*,recomp_context*);
+void func_800AF4A8(uint8_t*,recomp_context*);
+void func_800AF62C(uint8_t*,recomp_context*);
+void func_800AFB94(uint8_t*,recomp_context*);
+void func_800AFE4C(uint8_t*,recomp_context*);
+void func_800AFF68(uint8_t*,recomp_context*);
+void func_800B03B4(uint8_t*,recomp_context*);
+void func_800B08A0(uint8_t*,recomp_context*);
+void func_800B0B24(uint8_t*,recomp_context*);
+void func_800B0B6C(uint8_t*,recomp_context*);
+void func_800B0E88(uint8_t*,recomp_context*);
+void func_800B0EB8(uint8_t*,recomp_context*);
+void func_800B0F10(uint8_t*,recomp_context*);
+void func_800B1558(uint8_t*,recomp_context*);
+void func_800B7308(uint8_t*,recomp_context*);
+void func_800B7564(uint8_t*,recomp_context*);
+void func_800B766C(uint8_t*,recomp_context*);
+void func_800B7DD8(uint8_t*,recomp_context*);
+void func_800B83D4(uint8_t*,recomp_context*);
+void func_800B9024(uint8_t*,recomp_context*);
+void func_800B91E8(uint8_t*,recomp_context*);
+void func_800B96B4(uint8_t*,recomp_context*);
+void func_800B9C88(uint8_t*,recomp_context*);
+void func_800BA184(uint8_t*,recomp_context*);
+void func_800BD754(uint8_t*,recomp_context*);
+void func_800BD864(uint8_t*,recomp_context*);
+void func_800BE064(uint8_t*,recomp_context*);
+void func_800BE098(uint8_t*,recomp_context*);
+void func_800BE170(uint8_t*,recomp_context*);
+void func_800BE498(uint8_t*,recomp_context*);
+void func_800BE5A0(uint8_t*,recomp_context*);
+void func_800BE8DC(uint8_t*,recomp_context*);
+void func_800BEBCC(uint8_t*,recomp_context*);
+void func_800BF794(uint8_t*,recomp_context*);
+void func_800C0810(uint8_t*,recomp_context*);
+void func_800C0A30(uint8_t*,recomp_context*);
+void func_800C0ACC(uint8_t*,recomp_context*);
+void func_800C0B34(uint8_t*,recomp_context*);
+void func_800C1408(uint8_t*,recomp_context*);
+void func_800C1560(uint8_t*,recomp_context*);
+void func_800C1594(uint8_t*,recomp_context*);
+void func_800C1764(uint8_t*,recomp_context*);
+void func_800C195C(uint8_t*,recomp_context*);
+void func_800C1BE4(uint8_t*,recomp_context*);
+void func_800C2308(uint8_t*,recomp_context*);
+void func_800C249C(uint8_t*,recomp_context*);
+void func_800C2D14(uint8_t*,recomp_context*);
+void func_800C2DA8(uint8_t*,recomp_context*);
+void func_800C310C(uint8_t*,recomp_context*);
+void func_800C3A10(uint8_t*,recomp_context*);
+void func_800C3A44(uint8_t*,recomp_context*);
+void func_800C50F4(uint8_t*,recomp_context*);
+void func_800C541C(uint8_t*,recomp_context*);
+void func_800C549C(uint8_t*,recomp_context*);
+void func_800C5700(uint8_t*,recomp_context*);
+void func_800C5798(uint8_t*,recomp_context*);
+void func_800C5834(uint8_t*,recomp_context*);
+void func_800C5860(uint8_t*,recomp_context*);
+void func_800C5924(uint8_t*,recomp_context*);
+void func_800C5AA0(uint8_t*,recomp_context*);
+void func_800C6EB8(uint8_t*,recomp_context*);
+void func_800C9138(uint8_t*,recomp_context*);
+void func_800C92DC(uint8_t*,recomp_context*);
+void func_800C9388(uint8_t*,recomp_context*);
+void func_800C9704(uint8_t*,recomp_context*);
+void func_800CABA0(uint8_t*,recomp_context*);
+void func_800CB234(uint8_t*,recomp_context*);
+void func_800CC3FC(uint8_t*,recomp_context*);
+void func_800CC98C(uint8_t*,recomp_context*);
+void func_800CCB0C(uint8_t*,recomp_context*);
+void func_800CCB8C(uint8_t*,recomp_context*);
+void func_800CCBE8(uint8_t*,recomp_context*);
+void func_800CCF40(uint8_t*,recomp_context*);
+void func_800CD0FC(uint8_t*,recomp_context*);
+void func_800CD188(uint8_t*,recomp_context*);
+void func_800CD1BC(uint8_t*,recomp_context*);
+void func_800CD200(uint8_t*,recomp_context*);
+void func_800CF594(uint8_t*,recomp_context*);
+void func_800CF628(uint8_t*,recomp_context*);
+void func_800CF778(uint8_t*,recomp_context*);
+void func_800CF920(uint8_t*,recomp_context*);
+void func_800CF9AC(uint8_t*,recomp_context*);
+void func_800CFF14(uint8_t*,recomp_context*);
+void func_800D0180(uint8_t*,recomp_context*);
+void func_800D0428(uint8_t*,recomp_context*);
+void func_800D05A0(uint8_t*,recomp_context*);
+void func_800D0A4C(uint8_t*,recomp_context*);
+void func_800D0D34(uint8_t*,recomp_context*);
+void func_800D0FC8(uint8_t*,recomp_context*);
+void func_800D1454(uint8_t*,recomp_context*);
+void func_800D1A60(uint8_t*,recomp_context*);
+void func_800D1FC8(uint8_t*,recomp_context*);
+void func_800D2518(uint8_t*,recomp_context*);
+void func_800D2638(uint8_t*,recomp_context*);
+void func_800D2E34(uint8_t*,recomp_context*);
+void func_800D39E0(uint8_t*,recomp_context*);
+void func_800D40A8(uint8_t*,recomp_context*);
+void func_800D4140(uint8_t*,recomp_context*);
+void func_800D41A0(uint8_t*,recomp_context*);
+void func_800D422C(uint8_t*,recomp_context*);
+void func_800D4418(uint8_t*,recomp_context*);
+void func_800D44E0(uint8_t*,recomp_context*);
+void func_800D45C4(uint8_t*,recomp_context*);
+void func_800D4D90(uint8_t*,recomp_context*);
+void func_800D4F98(uint8_t*,recomp_context*);
+void func_800D52B8(uint8_t*,recomp_context*);
+void func_800D54D8(uint8_t*,recomp_context*);
+void func_800D5658(uint8_t*,recomp_context*);
+void func_800D72A0(uint8_t*,recomp_context*);
+void func_800D7300(uint8_t*,recomp_context*);
+void func_800D7344(uint8_t*,recomp_context*);
+void func_800D73C4(uint8_t*,recomp_context*);
+void func_800D7C0C(uint8_t*,recomp_context*);
+void func_800D8100(uint8_t*,recomp_context*);
+void func_800D835C(uint8_t*,recomp_context*);
+void func_800D8570(uint8_t*,recomp_context*);
+void func_800D85E8(uint8_t*,recomp_context*);
+void func_800D8620(uint8_t*,recomp_context*);
+void func_800D867C(uint8_t*,recomp_context*);
+void func_800D8780(uint8_t*,recomp_context*);
+void func_800D87EC(uint8_t*,recomp_context*);
+void func_800D8D9C(uint8_t*,recomp_context*);
+void func_800D9040(uint8_t*,recomp_context*);
+void func_800D91E4(uint8_t*,recomp_context*);
+void func_800D94B0(uint8_t*,recomp_context*);
+void func_800D9968(uint8_t*,recomp_context*);
+void func_800D9A70(uint8_t*,recomp_context*);
+void func_800D9AB0(uint8_t*,recomp_context*);
+void func_800D9AF4(uint8_t*,recomp_context*);
+void func_800D9B68(uint8_t*,recomp_context*);
+void func_800D9EB0(uint8_t*,recomp_context*);
+void func_800DA858(uint8_t*,recomp_context*);
+void func_800DA87C(uint8_t*,recomp_context*);
+void func_800DA8E8(uint8_t*,recomp_context*);
+void func_800DAC0C(uint8_t*,recomp_context*);
+void func_800DAD08(uint8_t*,recomp_context*);
+void func_800DB34C(uint8_t*,recomp_context*);
+void func_800DB7E4(uint8_t*,recomp_context*);
+void func_800DBA14(uint8_t*,recomp_context*);
+void func_800DCDA8(uint8_t*,recomp_context*);
+void func_800DCDD0(uint8_t*,recomp_context*);
+void func_800DCE00(uint8_t*,recomp_context*);
+void func_800DCE48(uint8_t*,recomp_context*);
+void func_800DCEA0(uint8_t*,recomp_context*);
+void func_800DCEDC(uint8_t*,recomp_context*);
+void func_800DCF2C(uint8_t*,recomp_context*);
+void func_800DCF98(uint8_t*,recomp_context*);
+void func_800DD004(uint8_t*,recomp_context*);
+void func_800DD030(uint8_t*,recomp_context*);
+void func_800DD418(uint8_t*,recomp_context*);
+void func_800DD984(uint8_t*,recomp_context*);
+void func_800DD9C4(uint8_t*,recomp_context*);
+void func_800DE4B0(uint8_t*,recomp_context*);
+void func_800DED54(uint8_t*,recomp_context*);
+void func_800DEE78(uint8_t*,recomp_context*);
+void func_800DF2B0(uint8_t*,recomp_context*);
+void func_800DF36C(uint8_t*,recomp_context*);
+void func_800DF4C0(uint8_t*,recomp_context*);
+void func_800DF880(uint8_t*,recomp_context*);
+void func_800DFEFC(uint8_t*,recomp_context*);
+void func_800E3C24(uint8_t*,recomp_context*);
+void func_800E4CB4(uint8_t*,recomp_context*);
+void func_800E52AC(uint8_t*,recomp_context*);
+void func_800E59EC(uint8_t*,recomp_context*);
+void func_800E5C34(uint8_t*,recomp_context*);
+void func_800E5DB4(uint8_t*,recomp_context*);
+void func_800E631C(uint8_t*,recomp_context*);
+void func_800E7484(uint8_t*,recomp_context*);
+void func_800E7664(uint8_t*,recomp_context*);
+void func_800E7A9C(uint8_t*,recomp_context*);
+void func_800E7BDC(uint8_t*,recomp_context*);
+void func_800E7DCC(uint8_t*,recomp_context*);
+void func_800E8144(uint8_t*,recomp_context*);
+void func_800E832C(uint8_t*,recomp_context*);
+void func_800E9BB8(uint8_t*,recomp_context*);
+void func_800EA170(uint8_t*,recomp_context*);
+void func_800EA918(uint8_t*,recomp_context*);
+void func_800EAFE8(uint8_t*,recomp_context*);
+void func_800EB0E8(uint8_t*,recomp_context*);
+void func_800EB94C(uint8_t*,recomp_context*);
+void func_800EC15C(uint8_t*,recomp_context*);
+void func_800EC7E8(uint8_t*,recomp_context*);
+void func_800ECA84(uint8_t*,recomp_context*);
+void func_800ECC0C(uint8_t*,recomp_context*);
+void func_800ECCDC(uint8_t*,recomp_context*);
+void func_800ECD8C(uint8_t*,recomp_context*);
+void func_800ED140(uint8_t*,recomp_context*);
+void func_800ED1C0(uint8_t*,recomp_context*);
+void func_800ED21C(uint8_t*,recomp_context*);
+void func_800ED2CC(uint8_t*,recomp_context*);
+void func_800ED42C(uint8_t*,recomp_context*);
+void func_800ED814(uint8_t*,recomp_context*);
+void func_800ED918(uint8_t*,recomp_context*);
+void func_800EDC1C(uint8_t*,recomp_context*);
+void func_800EDCEC(uint8_t*,recomp_context*);
+void func_800EDD9C(uint8_t*,recomp_context*);
+void func_800EDF74(uint8_t*,recomp_context*);
+void func_800EE000(uint8_t*,recomp_context*);
+void func_800EE1BC(uint8_t*,recomp_context*);
+void func_800EE224(uint8_t*,recomp_context*);
+void func_800EEA34(uint8_t*,recomp_context*);
+void func_800EEC78(uint8_t*,recomp_context*);
+void func_800EED20(uint8_t*,recomp_context*);
+void func_800EED34(uint8_t*,recomp_context*);
+void func_800EEDC4(uint8_t*,recomp_context*);
+void func_800EF3BC(uint8_t*,recomp_context*);
+void func_800EF40C(uint8_t*,recomp_context*);
+void func_800EFAB4(uint8_t*,recomp_context*);
+void func_800EFC54(uint8_t*,recomp_context*);
+void func_800EFCC8(uint8_t*,recomp_context*);
+void func_800EFDDC(uint8_t*,recomp_context*);
+void func_800EFF00(uint8_t*,recomp_context*);
+void func_800F0134(uint8_t*,recomp_context*);
+void func_800F01E8(uint8_t*,recomp_context*);
+void func_800F02A4(uint8_t*,recomp_context*);
+void func_800F02B4(uint8_t*,recomp_context*);
+void func_800F0324(uint8_t*,recomp_context*);
+void func_800F035C(uint8_t*,recomp_context*);
+void func_800F04B4(uint8_t*,recomp_context*);
+void func_800F0600(uint8_t*,recomp_context*);
+void func_800F1024(uint8_t*,recomp_context*);
+void func_800F13E4(uint8_t*,recomp_context*);
+void func_800F141C(uint8_t*,recomp_context*);
+void func_800F1584(uint8_t*,recomp_context*);
+void func_800F15B8(uint8_t*,recomp_context*);
+void func_800F1604(uint8_t*,recomp_context*);
+void func_800F1B64(uint8_t*,recomp_context*);
+void func_800F1BFC(uint8_t*,recomp_context*);
+void func_800F1D3C(uint8_t*,recomp_context*);
+void func_800F230C(uint8_t*,recomp_context*);
+void func_800F244C(uint8_t*,recomp_context*);
+void func_800F246C(uint8_t*,recomp_context*);
+void func_800F24FC(uint8_t*,recomp_context*);
+void func_800F262C(uint8_t*,recomp_context*);
+void func_800F263C(uint8_t*,recomp_context*);
+void func_800F28E8(uint8_t*,recomp_context*);
+void func_800F2958(uint8_t*,recomp_context*);
+void func_800F2BC8(uint8_t*,recomp_context*);
+void func_800F2C30(uint8_t*,recomp_context*);
+void func_800F2DFC(uint8_t*,recomp_context*);
+void func_800F3050(uint8_t*,recomp_context*);
+void func_800F30A8(uint8_t*,recomp_context*);
+void func_800F36D8(uint8_t*,recomp_context*);
+void func_800F3840(uint8_t*,recomp_context*);
+void func_800F3938(uint8_t*,recomp_context*);
+void func_800F3F74(uint8_t*,recomp_context*);
+void func_800F7E9C(uint8_t*,recomp_context*);
+void func_800F7FA8(uint8_t*,recomp_context*);
+void func_800F7FC8(uint8_t*,recomp_context*);
+void func_800F8034(uint8_t*,recomp_context*);
+void func_800F805C(uint8_t*,recomp_context*);
+void func_800F8088(uint8_t*,recomp_context*);
+void func_800F9C98(uint8_t*,recomp_context*);
+void func_800FABA4(uint8_t*,recomp_context*);
+void func_800FB74C(uint8_t*,recomp_context*);
+void func_800FBACC(uint8_t*,recomp_context*);
+void func_800FC410(uint8_t*,recomp_context*);
+void func_800FC670(uint8_t*,recomp_context*);
+void func_800FC808(uint8_t*,recomp_context*);
+void func_800FCF54(uint8_t*,recomp_context*);
+void func_800FD030(uint8_t*,recomp_context*);
+void func_800FD140(uint8_t*,recomp_context*);
+void func_800FD748(uint8_t*,recomp_context*);
+void func_800FD824(uint8_t*,recomp_context*);
+void func_800FDA98(uint8_t*,recomp_context*);
+void func_800FDBFC(uint8_t*,recomp_context*);
+void func_800FDD50(uint8_t*,recomp_context*);
+void func_800FE2D8(uint8_t*,recomp_context*);
+void func_800FE40C(uint8_t*,recomp_context*);
+void func_800FE714(uint8_t*,recomp_context*);
+void func_800FF8E0(uint8_t*,recomp_context*);
+void func_800FF954(uint8_t*,recomp_context*);
+void func_800FF9B0(uint8_t*,recomp_context*);
+void func_800FFA10(uint8_t*,recomp_context*);
+void func_800FFAFC(uint8_t*,recomp_context*);
+void func_80100704(uint8_t*,recomp_context*);
+void func_80100A04(uint8_t*,recomp_context*);
+void func_80100DD8(uint8_t*,recomp_context*);
+void func_80101474(uint8_t*,recomp_context*);
+void func_80101CC0(uint8_t*,recomp_context*);
+void func_80102668(uint8_t*,recomp_context*);
+void func_80102850(uint8_t*,recomp_context*);
+void func_801029D4(uint8_t*,recomp_context*);
+void func_80102E40(uint8_t*,recomp_context*);
+void func_801035D4(uint8_t*,recomp_context*);
+void func_80103D14(uint8_t*,recomp_context*);
+void func_80103ED8(uint8_t*,recomp_context*);
+void func_801040DC(uint8_t*,recomp_context*);
+void func_801042FC(uint8_t*,recomp_context*);
+void func_8010438C(uint8_t*,recomp_context*);
+void func_801043B4(uint8_t*,recomp_context*);
+void func_801044E8(uint8_t*,recomp_context*);
+void func_801045E4(uint8_t*,recomp_context*);
+void func_801047F0(uint8_t*,recomp_context*);
+void func_80104838(uint8_t*,recomp_context*);
+void func_801049EC(uint8_t*,recomp_context*);
+void func_8010513C(uint8_t*,recomp_context*);
+void func_801054D8(uint8_t*,recomp_context*);
+void func_80105728(uint8_t*,recomp_context*);
+void func_80105D5C(uint8_t*,recomp_context*);
+void func_80105D88(uint8_t*,recomp_context*);
+void func_8010618C(uint8_t*,recomp_context*);
+void func_801067F4(uint8_t*,recomp_context*);
+void func_80106C10(uint8_t*,recomp_context*);
+void func_80106C28(uint8_t*,recomp_context*);
+void func_8010725C(uint8_t*,recomp_context*);
+void func_801079BC(uint8_t*,recomp_context*);
+void func_80108428(uint8_t*,recomp_context*);
+void func_80108D40(uint8_t*,recomp_context*);
+void func_80109868(uint8_t*,recomp_context*);
+void func_80109988(uint8_t*,recomp_context*);
+void func_80109A88(uint8_t*,recomp_context*);
+void func_80109CE8(uint8_t*,recomp_context*);
+void func_8010A2BC(uint8_t*,recomp_context*);
+void func_8010A5CC(uint8_t*,recomp_context*);
+void func_8010A858(uint8_t*,recomp_context*);
+void func_8010AAC8(uint8_t*,recomp_context*);
+void func_8010ACFC(uint8_t*,recomp_context*);
+void func_8010B22C(uint8_t*,recomp_context*);
+void func_8010B8C8(uint8_t*,recomp_context*);
+void func_8010B944(uint8_t*,recomp_context*);
+void func_8010C1EC(uint8_t*,recomp_context*);
+void func_8010D09C(uint8_t*,recomp_context*);
+void func_8010DAE0(uint8_t*,recomp_context*);
+void func_8010DDAC(uint8_t*,recomp_context*);
+void func_8010DE08(uint8_t*,recomp_context*);
+void func_8010DFF8(uint8_t*,recomp_context*);
+void func_8010E268(uint8_t*,recomp_context*);
+void func_8010E458(uint8_t*,recomp_context*);
+void func_8010E55C(uint8_t*,recomp_context*);
+void func_8011044C(uint8_t*,recomp_context*);
+void func_801114B0(uint8_t*,recomp_context*);
+void func_801114B8(uint8_t*,recomp_context*);
+void func_801114CC(uint8_t*,recomp_context*);
+void func_80111E80(uint8_t*,recomp_context*);
+void func_801121A4(uint8_t*,recomp_context*);
+void func_80112350(uint8_t*,recomp_context*);
+void func_80112500(uint8_t*,recomp_context*);
+void func_80112674(uint8_t*,recomp_context*);
+void func_801251C8(uint8_t*,recomp_context*);
+void func_801252CC(uint8_t*,recomp_context*);
+void func_80125458(uint8_t*,recomp_context*);
+void func_801262B0(uint8_t*,recomp_context*);
+void func_80126C40(uint8_t*,recomp_context*);
+void func_80126E14(uint8_t*,recomp_context*);
+void func_80127154(uint8_t*,recomp_context*);
+void func_80128704(uint8_t*,recomp_context*);
+void func_80129268(uint8_t*,recomp_context*);
+void func_80129DF8(uint8_t*,recomp_context*);
+void func_8012A290(uint8_t*,recomp_context*);
+void func_8012A2CC(uint8_t*,recomp_context*);
+void func_8012A408(uint8_t*,recomp_context*);
+void func_8012A4CC(uint8_t*,recomp_context*);
+void func_8012A7FC(uint8_t*,recomp_context*);
+void func_8012AB28(uint8_t*,recomp_context*);
+void func_8012BFA8(uint8_t*,recomp_context*);
+void func_8012CE18(uint8_t*,recomp_context*);
+void func_8012D5E0(uint8_t*,recomp_context*);
+void func_8012EB58(uint8_t*,recomp_context*);
+void func_8012EC2C(uint8_t*,recomp_context*);
+void func_8012F650(uint8_t*,recomp_context*);
+void func_801304A8(uint8_t*,recomp_context*);
+void func_80131008(uint8_t*,recomp_context*);
+void func_801310A8(uint8_t*,recomp_context*);
+void func_80131BF0(uint8_t*,recomp_context*);
+void func_80131E08(uint8_t*,recomp_context*);
+void func_801329C0(uint8_t*,recomp_context*);
+void func_80132C60(uint8_t*,recomp_context*);
+void func_801342B8(uint8_t*,recomp_context*);
+void func_801343BC(uint8_t*,recomp_context*);
+void func_80134A44(uint8_t*,recomp_context*);
+void func_80134C1C(uint8_t*,recomp_context*);
+void func_80134C30(uint8_t*,recomp_context*);
+void func_8013595C(uint8_t*,recomp_context*);
+void func_80137228(uint8_t*,recomp_context*);
+void func_80137A00(uint8_t*,recomp_context*);
+void func_80137BCC(uint8_t*,recomp_context*);
+void func_80139840(uint8_t*,recomp_context*);
+void func_8013AAF8(uint8_t*,recomp_context*);
+void func_8013AB6C(uint8_t*,recomp_context*);
+void func_8013B354(uint8_t*,recomp_context*);
+void func_8013BD04(uint8_t*,recomp_context*);
+void func_8013BD90(uint8_t*,recomp_context*);
+void func_8013BDF4(uint8_t*,recomp_context*);
+void func_8013BEC0(uint8_t*,recomp_context*);
+void func_8013C178(uint8_t*,recomp_context*);
+void func_8013C2A0(uint8_t*,recomp_context*);
+void func_8013C334(uint8_t*,recomp_context*);
+void func_8013C48C(uint8_t*,recomp_context*);
+void func_8013C504(uint8_t*,recomp_context*);
+void func_8013C718(uint8_t*,recomp_context*);
+void func_8013C8FC(uint8_t*,recomp_context*);
+void func_8013D0CC(uint8_t*,recomp_context*);
+void func_8013D2B8(uint8_t*,recomp_context*);
+void func_8013D45C(uint8_t*,recomp_context*);
+void func_8013D554(uint8_t*,recomp_context*);
+void func_8013D7E0(uint8_t*,recomp_context*);
+void func_8013EDDC(uint8_t*,recomp_context*);
+void func_8013F3BC(uint8_t*,recomp_context*);
+void func_8013FC48(uint8_t*,recomp_context*);
+void func_801412E8(uint8_t*,recomp_context*);
+void func_801415E0(uint8_t*,recomp_context*);
+void func_80144840(uint8_t*,recomp_context*);
+void func_80144DA0(uint8_t*,recomp_context*);
+void func_80146948(uint8_t*,recomp_context*);
+void func_80146A4C(uint8_t*,recomp_context*);
+void func_80146CFC(uint8_t*,recomp_context*);
+void func_80147390(uint8_t*,recomp_context*);
+void func_80147870(uint8_t*,recomp_context*);
+void func_80147E9C(uint8_t*,recomp_context*);
+void func_80148788(uint8_t*,recomp_context*);
+void func_8014883C(uint8_t*,recomp_context*);
+void func_80149698(uint8_t*,recomp_context*);
+void func_8014A388(uint8_t*,recomp_context*);
+void func_8014AFC8(uint8_t*,recomp_context*);
+void func_8014B15C(uint8_t*,recomp_context*);
+void func_8014B404(uint8_t*,recomp_context*);
+void func_8014B630(uint8_t*,recomp_context*);
+void func_8014B768(uint8_t*,recomp_context*);
+void func_80151ED0(uint8_t*,recomp_context*);
+void func_80152020(uint8_t*,recomp_context*);
+void func_8015289C(uint8_t*,recomp_context*);
+void func_801563FC(uint8_t*,recomp_context*);
+void func_8015D16C(uint8_t*,recomp_context*);
+void func_8015DB84(uint8_t*,recomp_context*);
+void func_8015E4BC(uint8_t*,recomp_context*);
+void func_80160D9C(uint8_t*,recomp_context*);
+void func_80160E7C(uint8_t*,recomp_context*);
+void func_80161874(uint8_t*,recomp_context*);
+void func_80162084(uint8_t*,recomp_context*);
+void func_801626C4(uint8_t*,recomp_context*);
+void func_80162894(uint8_t*,recomp_context*);
+void func_8016485C(uint8_t*,recomp_context*);
+void func_80164904(uint8_t*,recomp_context*);
+void func_8016494C(uint8_t*,recomp_context*);
+void func_80164984(uint8_t*,recomp_context*);
+void func_80164F04(uint8_t*,recomp_context*);
+void func_801667DC(uint8_t*,recomp_context*);
+void func_801669CC(uint8_t*,recomp_context*);
+void func_80166CC4(uint8_t*,recomp_context*);
+void func_80166D1C(uint8_t*,recomp_context*);
+void func_80167D04(uint8_t*,recomp_context*);
+void func_801689E4(uint8_t*,recomp_context*);
+void func_80168DA4(uint8_t*,recomp_context*);
+void func_801695B4(uint8_t*,recomp_context*);
+void func_80169954(uint8_t*,recomp_context*);
+void func_8016A164(uint8_t*,recomp_context*);
+void func_8016A974(uint8_t*,recomp_context*);
+void func_8016ACF4(uint8_t*,recomp_context*);
+
+typedef struct{int32_t vram; recomp_func_t* fn;} entry_t;
+static entry_t table[1170] = {
+  {(int32_t)0x8004BA20, func_8004BA20},
+  {(int32_t)0x8004D138, func_8004D138},
+  {(int32_t)0x8004D1C8, func_8004D1C8},
+  {(int32_t)0x8004D330, func_8004D330},
+  {(int32_t)0x8004D344, func_8004D344},
+  {(int32_t)0x8004D358, func_8004D358},
+  {(int32_t)0x8004D380, func_8004D380},
+  {(int32_t)0x8004D3A8, func_8004D3A8},
+  {(int32_t)0x8004D420, func_8004D420},
+  {(int32_t)0x8004D434, func_8004D434},
+  {(int32_t)0x8004D4A8, func_8004D4A8},
+  {(int32_t)0x8004D550, func_8004D550},
+  {(int32_t)0x8004D65C, func_8004D65C},
+  {(int32_t)0x8004D7A0, func_8004D7A0},
+  {(int32_t)0x8004D8C0, func_8004D8C0},
+  {(int32_t)0x8004DC24, func_8004DC24},
+  {(int32_t)0x8004E094, func_8004E094},
+  {(int32_t)0x8004E4B0, func_8004E4B0},
+  {(int32_t)0x8004E4E4, func_8004E4E4},
+  {(int32_t)0x8004E594, func_8004E594},
+  {(int32_t)0x8004E5D8, func_8004E5D8},
+  {(int32_t)0x8004E5F0, func_8004E5F0},
+  {(int32_t)0x8004E670, func_8004E670},
+  {(int32_t)0x8004E6C8, func_8004E6C8},
+  {(int32_t)0x8004E6F4, func_8004E6F4},
+  {(int32_t)0x8004E7D4, func_8004E7D4},
+  {(int32_t)0x8004E830, func_8004E830},
+  {(int32_t)0x8004EC54, func_8004EC54},
+  {(int32_t)0x8004EC88, func_8004EC88},
+  {(int32_t)0x8004EE5C, func_8004EE5C},
+  {(int32_t)0x8004EF5C, func_8004EF5C},
+  {(int32_t)0x8004EF78, func_8004EF78},
+  {(int32_t)0x8004EFFC, func_8004EFFC},
+  {(int32_t)0x8004F2F0, func_8004F2F0},
+  {(int32_t)0x8004F31C, func_8004F31C},
+  {(int32_t)0x8004F3B8, func_8004F3B8},
+  {(int32_t)0x8004F440, func_8004F440},
+  {(int32_t)0x8004F4AC, func_8004F4AC},
+  {(int32_t)0x8004FC94, func_8004FC94},
+  {(int32_t)0x8004FCF8, func_8004FCF8},
+  {(int32_t)0x80050260, func_80050260},
+  {(int32_t)0x800502B8, func_800502B8},
+  {(int32_t)0x800502D4, func_800502D4},
+  {(int32_t)0x800502F4, func_800502F4},
+  {(int32_t)0x80050328, func_80050328},
+  {(int32_t)0x800503F8, func_800503F8},
+  {(int32_t)0x800521BC, func_800521BC},
+  {(int32_t)0x8005252C, func_8005252C},
+  {(int32_t)0x80052BB0, func_80052BB0},
+  {(int32_t)0x80052C04, func_80052C04},
+  {(int32_t)0x80052C88, func_80052C88},
+  {(int32_t)0x80052D84, func_80052D84},
+  {(int32_t)0x80052F5C, func_80052F5C},
+  {(int32_t)0x80053F00, func_80053F00},
+  {(int32_t)0x800555D8, func_800555D8},
+  {(int32_t)0x8005566C, func_8005566C},
+  {(int32_t)0x80056424, func_80056424},
+  {(int32_t)0x80056788, func_80056788},
+  {(int32_t)0x800567DC, func_800567DC},
+  {(int32_t)0x80056850, func_80056850},
+  {(int32_t)0x800568E8, func_800568E8},
+  {(int32_t)0x80056980, func_80056980},
+  {(int32_t)0x80056A18, func_80056A18},
+  {(int32_t)0x80056A90, func_80056A90},
+  {(int32_t)0x80056ADC, func_80056ADC},
+  {(int32_t)0x80056B80, func_80056B80},
+  {(int32_t)0x80056C2C, func_80056C2C},
+  {(int32_t)0x80056E5C, func_80056E5C},
+  {(int32_t)0x80056EA8, func_80056EA8},
+  {(int32_t)0x800576FC, func_800576FC},
+  {(int32_t)0x800577A8, func_800577A8},
+  {(int32_t)0x80057884, func_80057884},
+  {(int32_t)0x80057A94, func_80057A94},
+  {(int32_t)0x80057B74, func_80057B74},
+  {(int32_t)0x80057C20, func_80057C20},
+  {(int32_t)0x80058138, func_80058138},
+  {(int32_t)0x80058294, func_80058294},
+  {(int32_t)0x80058584, func_80058584},
+  {(int32_t)0x80058940, func_80058940},
+  {(int32_t)0x800589DC, func_800589DC},
+  {(int32_t)0x80058A00, func_80058A00},
+  {(int32_t)0x80059774, func_80059774},
+  {(int32_t)0x80059948, func_80059948},
+  {(int32_t)0x8005A214, func_8005A214},
+  {(int32_t)0x8005A33C, func_8005A33C},
+  {(int32_t)0x8005A47C, func_8005A47C},
+  {(int32_t)0x8005A70C, func_8005A70C},
+  {(int32_t)0x8005A900, func_8005A900},
+  {(int32_t)0x8005A978, func_8005A978},
+  {(int32_t)0x8005AA64, func_8005AA64},
+  {(int32_t)0x8005AA98, func_8005AA98},
+  {(int32_t)0x8005AB28, func_8005AB28},
+  {(int32_t)0x8005AB80, func_8005AB80},
+  {(int32_t)0x8005AC70, func_8005AC70},
+  {(int32_t)0x8005AEB4, func_8005AEB4},
+  {(int32_t)0x8005AFC4, func_8005AFC4},
+  {(int32_t)0x8005B224, func_8005B224},
+  {(int32_t)0x8005B7D8, func_8005B7D8},
+  {(int32_t)0x8005B864, func_8005B864},
+  {(int32_t)0x8005BDB4, func_8005BDB4},
+  {(int32_t)0x8005BDD0, func_8005BDD0},
+  {(int32_t)0x8005C010, func_8005C010},
+  {(int32_t)0x8005C0BC, func_8005C0BC},
+  {(int32_t)0x8005C538, func_8005C538},
+  {(int32_t)0x8005C688, func_8005C688},
+  {(int32_t)0x8005C88C, func_8005C88C},
+  {(int32_t)0x8005C8B8, func_8005C8B8},
+  {(int32_t)0x8005C8D4, func_8005C8D4},
+  {(int32_t)0x8005C8EC, func_8005C8EC},
+  {(int32_t)0x8005C9B4, func_8005C9B4},
+  {(int32_t)0x8005CCE0, func_8005CCE0},
+  {(int32_t)0x8005CD90, func_8005CD90},
+  {(int32_t)0x8005CE14, func_8005CE14},
+  {(int32_t)0x8005CE68, func_8005CE68},
+  {(int32_t)0x8005CF84, func_8005CF84},
+  {(int32_t)0x8005CF9C, func_8005CF9C},
+  {(int32_t)0x8005CFB4, func_8005CFB4},
+  {(int32_t)0x8005CFC4, func_8005CFC4},
+  {(int32_t)0x8005CFE0, func_8005CFE0},
+  {(int32_t)0x8005D0C8, func_8005D0C8},
+  {(int32_t)0x8005D178, func_8005D178},
+  {(int32_t)0x8005D9BC, func_8005D9BC},
+  {(int32_t)0x8005DED4, func_8005DED4},
+  {(int32_t)0x8005DF20, func_8005DF20},
+  {(int32_t)0x8005DFAC, func_8005DFAC},
+  {(int32_t)0x8005E004, func_8005E004},
+  {(int32_t)0x8005E04C, func_8005E04C},
+  {(int32_t)0x8005E09C, func_8005E09C},
+  {(int32_t)0x8005E1B4, func_8005E1B4},
+  {(int32_t)0x8005E2E4, func_8005E2E4},
+  {(int32_t)0x8005E45C, func_8005E45C},
+  {(int32_t)0x8005E544, func_8005E544},
+  {(int32_t)0x8005E5A4, func_8005E5A4},
+  {(int32_t)0x8005E8AC, func_8005E8AC},
+  {(int32_t)0x8005F528, func_8005F528},
+  {(int32_t)0x8005F5B0, func_8005F5B0},
+  {(int32_t)0x8005F6B8, func_8005F6B8},
+  {(int32_t)0x8005F838, func_8005F838},
+  {(int32_t)0x8005F980, func_8005F980},
+  {(int32_t)0x8005FC3C, func_8005FC3C},
+  {(int32_t)0x8005FF44, func_8005FF44},
+  {(int32_t)0x800600D8, func_800600D8},
+  {(int32_t)0x80060834, func_80060834},
+  {(int32_t)0x800608C8, func_800608C8},
+  {(int32_t)0x80060960, func_80060960},
+  {(int32_t)0x80060DD8, func_80060DD8},
+  {(int32_t)0x8006114C, func_8006114C},
+  {(int32_t)0x80061800, func_80061800},
+  {(int32_t)0x80061884, func_80061884},
+  {(int32_t)0x80061894, func_80061894},
+  {(int32_t)0x80061924, func_80061924},
+  {(int32_t)0x800619B0, func_800619B0},
+  {(int32_t)0x80061A9C, func_80061A9C},
+  {(int32_t)0x80061AC8, func_80061AC8},
+  {(int32_t)0x80061AEC, func_80061AEC},
+  {(int32_t)0x80061B38, func_80061B38},
+  {(int32_t)0x80061BE8, func_80061BE8},
+  {(int32_t)0x80061CF0, func_80061CF0},
+  {(int32_t)0x80061EA4, func_80061EA4},
+  {(int32_t)0x80061EC8, func_80061EC8},
+  {(int32_t)0x80061EE8, func_80061EE8},
+  {(int32_t)0x80061F0C, func_80061F0C},
+  {(int32_t)0x80061F38, func_80061F38},
+  {(int32_t)0x80061FB4, func_80061FB4},
+  {(int32_t)0x800620CC, func_800620CC},
+  {(int32_t)0x8006211C, func_8006211C},
+  {(int32_t)0x8006216C, func_8006216C},
+  {(int32_t)0x800621B0, func_800621B0},
+  {(int32_t)0x800621C0, func_800621C0},
+  {(int32_t)0x80062240, func_80062240},
+  {(int32_t)0x80062278, func_80062278},
+  {(int32_t)0x800622C0, func_800622C0},
+  {(int32_t)0x800625C0, func_800625C0},
+  {(int32_t)0x80062878, func_80062878},
+  {(int32_t)0x80062A6C, func_80062A6C},
+  {(int32_t)0x80062D98, func_80062D98},
+  {(int32_t)0x80062F1C, func_80062F1C},
+  {(int32_t)0x80062F4C, func_80062F4C},
+  {(int32_t)0x80063100, func_80063100},
+  {(int32_t)0x80063650, func_80063650},
+  {(int32_t)0x80063730, func_80063730},
+  {(int32_t)0x80063800, func_80063800},
+  {(int32_t)0x80063878, func_80063878},
+  {(int32_t)0x8006394C, func_8006394C},
+  {(int32_t)0x800639B0, func_800639B0},
+  {(int32_t)0x800639FC, func_800639FC},
+  {(int32_t)0x80063A20, func_80063A20},
+  {(int32_t)0x80063A3C, func_80063A3C},
+  {(int32_t)0x80063B0C, func_80063B0C},
+  {(int32_t)0x80063C08, func_80063C08},
+  {(int32_t)0x80063CD8, func_80063CD8},
+  {(int32_t)0x80063DF0, func_80063DF0},
+  {(int32_t)0x80063E24, func_80063E24},
+  {(int32_t)0x80063E2C, func_80063E2C},
+  {(int32_t)0x80063E4C, func_80063E4C},
+  {(int32_t)0x80063ED0, func_80063ED0},
+  {(int32_t)0x80063EE4, func_80063EE4},
+  {(int32_t)0x80063EF4, func_80063EF4},
+  {(int32_t)0x80063F18, func_80063F18},
+  {(int32_t)0x80063F24, func_80063F24},
+  {(int32_t)0x80063F7C, func_80063F7C},
+  {(int32_t)0x8006421C, func_8006421C},
+  {(int32_t)0x80065008, func_80065008},
+  {(int32_t)0x80065224, func_80065224},
+  {(int32_t)0x80065274, func_80065274},
+  {(int32_t)0x80065370, func_80065370},
+  {(int32_t)0x8006541C, func_8006541C},
+  {(int32_t)0x80065560, func_80065560},
+  {(int32_t)0x80065618, func_80065618},
+  {(int32_t)0x80065648, func_80065648},
+  {(int32_t)0x80065670, func_80065670},
+  {(int32_t)0x80065694, func_80065694},
+  {(int32_t)0x80065764, func_80065764},
+  {(int32_t)0x800657A8, func_800657A8},
+  {(int32_t)0x80065838, func_80065838},
+  {(int32_t)0x80065958, func_80065958},
+  {(int32_t)0x80065B44, func_80065B44},
+  {(int32_t)0x80065BDC, func_80065BDC},
+  {(int32_t)0x800661A4, func_800661A4},
+  {(int32_t)0x80066400, func_80066400},
+  {(int32_t)0x80066574, func_80066574},
+  {(int32_t)0x800669F8, func_800669F8},
+  {(int32_t)0x80066A60, func_80066A60},
+  {(int32_t)0x80066C44, func_80066C44},
+  {(int32_t)0x80066FD0, func_80066FD0},
+  {(int32_t)0x80067080, func_80067080},
+  {(int32_t)0x80067160, func_80067160},
+  {(int32_t)0x80067240, func_80067240},
+  {(int32_t)0x80067360, func_80067360},
+  {(int32_t)0x80067494, func_80067494},
+  {(int32_t)0x800675B8, func_800675B8},
+  {(int32_t)0x800676DC, func_800676DC},
+  {(int32_t)0x80067D90, func_80067D90},
+  {(int32_t)0x80067DB4, func_80067DB4},
+  {(int32_t)0x80068D2C, func_80068D2C},
+  {(int32_t)0x800693BC, func_800693BC},
+  {(int32_t)0x80069A60, func_80069A60},
+  {(int32_t)0x8006AE78, func_8006AE78},
+  {(int32_t)0x8006C128, func_8006C128},
+  {(int32_t)0x8006CE9C, func_8006CE9C},
+  {(int32_t)0x8006CF98, func_8006CF98},
+  {(int32_t)0x8006D1EC, func_8006D1EC},
+  {(int32_t)0x800701C8, func_800701C8},
+  {(int32_t)0x80070268, func_80070268},
+  {(int32_t)0x80070454, func_80070454},
+  {(int32_t)0x80070560, func_80070560},
+  {(int32_t)0x800705D0, func_800705D0},
+  {(int32_t)0x800707A8, func_800707A8},
+  {(int32_t)0x80070B24, func_80070B24},
+  {(int32_t)0x80070BCC, func_80070BCC},
+  {(int32_t)0x80070C3C, func_80070C3C},
+  {(int32_t)0x80070C88, func_80070C88},
+  {(int32_t)0x80070CD4, func_80070CD4},
+  {(int32_t)0x80070D50, func_80070D50},
+  {(int32_t)0x80070DC4, func_80070DC4},
+  {(int32_t)0x80070E40, func_80070E40},
+  {(int32_t)0x80070ED4, func_80070ED4},
+  {(int32_t)0x80070F18, func_80070F18},
+  {(int32_t)0x80070F50, func_80070F50},
+  {(int32_t)0x80071108, func_80071108},
+  {(int32_t)0x80071200, func_80071200},
+  {(int32_t)0x8007128C, func_8007128C},
+  {(int32_t)0x80071360, func_80071360},
+  {(int32_t)0x80071408, func_80071408},
+  {(int32_t)0x800716E4, func_800716E4},
+  {(int32_t)0x80071A28, func_80071A28},
+  {(int32_t)0x80071D04, func_80071D04},
+  {(int32_t)0x80071EA4, func_80071EA4},
+  {(int32_t)0x800721A8, func_800721A8},
+  {(int32_t)0x80072340, func_80072340},
+  {(int32_t)0x80072550, func_80072550},
+  {(int32_t)0x800727EC, func_800727EC},
+  {(int32_t)0x80072AD4, func_80072AD4},
+  {(int32_t)0x80072E00, func_80072E00},
+  {(int32_t)0x800732D8, func_800732D8},
+  {(int32_t)0x80073368, func_80073368},
+  {(int32_t)0x800733A8, func_800733A8},
+  {(int32_t)0x800733EC, func_800733EC},
+  {(int32_t)0x80073480, func_80073480},
+  {(int32_t)0x80074E30, func_80074E30},
+  {(int32_t)0x80074E6C, func_80074E6C},
+  {(int32_t)0x80074EA0, func_80074EA0},
+  {(int32_t)0x80074ED8, func_80074ED8},
+  {(int32_t)0x80074F08, func_80074F08},
+  {(int32_t)0x80074F40, func_80074F40},
+  {(int32_t)0x80074F7C, func_80074F7C},
+  {(int32_t)0x80074FC4, func_80074FC4},
+  {(int32_t)0x80075044, func_80075044},
+  {(int32_t)0x80075120, func_80075120},
+  {(int32_t)0x8007515C, func_8007515C},
+  {(int32_t)0x80075270, func_80075270},
+  {(int32_t)0x80075360, func_80075360},
+  {(int32_t)0x8007544C, func_8007544C},
+  {(int32_t)0x80075518, func_80075518},
+  {(int32_t)0x8007558C, func_8007558C},
+  {(int32_t)0x8007573C, func_8007573C},
+  {(int32_t)0x80075908, func_80075908},
+  {(int32_t)0x80075B58, func_80075B58},
+  {(int32_t)0x80075B78, func_80075B78},
+  {(int32_t)0x80076070, func_80076070},
+  {(int32_t)0x8007611C, func_8007611C},
+  {(int32_t)0x80076138, func_80076138},
+  {(int32_t)0x80076154, func_80076154},
+  {(int32_t)0x80076160, func_80076160},
+  {(int32_t)0x800765DC, func_800765DC},
+  {(int32_t)0x800766A0, func_800766A0},
+  {(int32_t)0x80079DB8, func_80079DB8},
+  {(int32_t)0x80079F28, func_80079F28},
+  {(int32_t)0x80079F58, func_80079F58},
+  {(int32_t)0x8007A210, func_8007A210},
+  {(int32_t)0x8007A288, func_8007A288},
+  {(int32_t)0x8007A298, func_8007A298},
+  {(int32_t)0x8007A6D8, func_8007A6D8},
+  {(int32_t)0x8007A758, func_8007A758},
+  {(int32_t)0x8007A858, func_8007A858},
+  {(int32_t)0x8007A8E0, func_8007A8E0},
+  {(int32_t)0x8007A910, func_8007A910},
+  {(int32_t)0x8007A9C8, func_8007A9C8},
+  {(int32_t)0x8007AA68, func_8007AA68},
+  {(int32_t)0x8007ABD8, func_8007ABD8},
+  {(int32_t)0x8007AC38, func_8007AC38},
+  {(int32_t)0x8007AC98, func_8007AC98},
+  {(int32_t)0x8007AD28, func_8007AD28},
+  {(int32_t)0x8007AE7C, func_8007AE7C},
+  {(int32_t)0x8007AEE8, func_8007AEE8},
+  {(int32_t)0x8007B118, func_8007B118},
+  {(int32_t)0x8007B178, func_8007B178},
+  {(int32_t)0x8007B30C, func_8007B30C},
+  {(int32_t)0x8007B368, func_8007B368},
+  {(int32_t)0x8007B4B4, func_8007B4B4},
+  {(int32_t)0x8007B508, func_8007B508},
+  {(int32_t)0x8007B55C, func_8007B55C},
+  {(int32_t)0x8007B5A8, func_8007B5A8},
+  {(int32_t)0x8007B768, func_8007B768},
+  {(int32_t)0x8007B820, func_8007B820},
+  {(int32_t)0x8007B878, func_8007B878},
+  {(int32_t)0x8007BA28, func_8007BA28},
+  {(int32_t)0x8007BA98, func_8007BA98},
+  {(int32_t)0x8007BB48, func_8007BB48},
+  {(int32_t)0x8007BC28, func_8007BC28},
+  {(int32_t)0x8007BCA8, func_8007BCA8},
+  {(int32_t)0x8007BCD8, func_8007BCD8},
+  {(int32_t)0x8007BD08, func_8007BD08},
+  {(int32_t)0x8007C39C, func_8007C39C},
+  {(int32_t)0x8007C484, func_8007C484},
+  {(int32_t)0x8007C584, func_8007C584},
+  {(int32_t)0x8007C5CC, func_8007C5CC},
+  {(int32_t)0x8007C5DC, func_8007C5DC},
+  {(int32_t)0x8007C768, func_8007C768},
+  {(int32_t)0x8007C788, func_8007C788},
+  {(int32_t)0x8007C7A8, func_8007C7A8},
+  {(int32_t)0x8007C848, func_8007C848},
+  {(int32_t)0x8007C948, func_8007C948},
+  {(int32_t)0x8007C9D8, func_8007C9D8},
+  {(int32_t)0x8007C9E8, func_8007C9E8},
+  {(int32_t)0x8007CC78, func_8007CC78},
+  {(int32_t)0x8007CC88, func_8007CC88},
+  {(int32_t)0x8007CC98, func_8007CC98},
+  {(int32_t)0x8007CCA8, func_8007CCA8},
+  {(int32_t)0x8007CD08, func_8007CD08},
+  {(int32_t)0x8007CE48, func_8007CE48},
+  {(int32_t)0x8007CF98, func_8007CF98},
+  {(int32_t)0x8007D008, func_8007D008},
+  {(int32_t)0x8007D0E8, func_8007D0E8},
+  {(int32_t)0x8007D238, func_8007D238},
+  {(int32_t)0x8007D278, func_8007D278},
+  {(int32_t)0x8007D304, func_8007D304},
+  {(int32_t)0x8007D47C, func_8007D47C},
+  {(int32_t)0x8007D4F0, func_8007D4F0},
+  {(int32_t)0x8007D678, func_8007D678},
+  {(int32_t)0x8007D688, func_8007D688},
+  {(int32_t)0x8007D708, func_8007D708},
+  {(int32_t)0x8007D7D8, func_8007D7D8},
+  {(int32_t)0x8007D8CC, func_8007D8CC},
+  {(int32_t)0x8007DA18, func_8007DA18},
+  {(int32_t)0x8007DA48, func_8007DA48},
+  {(int32_t)0x8007DAA4, func_8007DAA4},
+  {(int32_t)0x8007DAD8, func_8007DAD8},
+  {(int32_t)0x8007DC58, func_8007DC58},
+  {(int32_t)0x8007DD1C, func_8007DD1C},
+  {(int32_t)0x8007DD7C, func_8007DD7C},
+  {(int32_t)0x8007E074, func_8007E074},
+  {(int32_t)0x8007E464, func_8007E464},
+  {(int32_t)0x8007E5D8, func_8007E5D8},
+  {(int32_t)0x8007E5E8, func_8007E5E8},
+  {(int32_t)0x8007E618, func_8007E618},
+  {(int32_t)0x8007E734, func_8007E734},
+  {(int32_t)0x8007E858, func_8007E858},
+  {(int32_t)0x8007E8E4, func_8007E8E4},
+  {(int32_t)0x8007E958, func_8007E958},
+  {(int32_t)0x8007E9D8, func_8007E9D8},
+  {(int32_t)0x8007EA18, func_8007EA18},
+  {(int32_t)0x8007EA68, func_8007EA68},
+  {(int32_t)0x8007EAA8, func_8007EAA8},
+  {(int32_t)0x8007EAE8, func_8007EAE8},
+  {(int32_t)0x8007EB18, func_8007EB18},
+  {(int32_t)0x8007EB88, func_8007EB88},
+  {(int32_t)0x8007EBC4, func_8007EBC4},
+  {(int32_t)0x8007ED94, func_8007ED94},
+  {(int32_t)0x8007FBD8, func_8007FBD8},
+  {(int32_t)0x8007FD48, func_8007FD48},
+  {(int32_t)0x8007FDA8, func_8007FDA8},
+  {(int32_t)0x8007FDFC, func_8007FDFC},
+  {(int32_t)0x8007FE7C, func_8007FE7C},
+  {(int32_t)0x8007FF38, func_8007FF38},
+  {(int32_t)0x8007FF5C, func_8007FF5C},
+  {(int32_t)0x8007FFE4, func_8007FFE4},
+  {(int32_t)0x80080110, func_80080110},
+  {(int32_t)0x800801B8, func_800801B8},
+  {(int32_t)0x80080228, func_80080228},
+  {(int32_t)0x80080304, func_80080304},
+  {(int32_t)0x8008037C, func_8008037C},
+  {(int32_t)0x800803C4, func_800803C4},
+  {(int32_t)0x80080438, func_80080438},
+  {(int32_t)0x800804A8, func_800804A8},
+  {(int32_t)0x800805A4, func_800805A4},
+  {(int32_t)0x800813E8, func_800813E8},
+  {(int32_t)0x800814EC, func_800814EC},
+  {(int32_t)0x80081704, func_80081704},
+  {(int32_t)0x80081720, func_80081720},
+  {(int32_t)0x80081730, func_80081730},
+  {(int32_t)0x8008177C, func_8008177C},
+  {(int32_t)0x80081B58, func_80081B58},
+  {(int32_t)0x80081BB0, func_80081BB0},
+  {(int32_t)0x80081C00, func_80081C00},
+  {(int32_t)0x80081D08, func_80081D08},
+  {(int32_t)0x800822DC, func_800822DC},
+  {(int32_t)0x80082418, func_80082418},
+  {(int32_t)0x800824B8, func_800824B8},
+  {(int32_t)0x80082508, func_80082508},
+  {(int32_t)0x80082528, func_80082528},
+  {(int32_t)0x80082598, func_80082598},
+  {(int32_t)0x800825E8, func_800825E8},
+  {(int32_t)0x80082608, func_80082608},
+  {(int32_t)0x80082668, func_80082668},
+  {(int32_t)0x80082698, func_80082698},
+  {(int32_t)0x800826F8, func_800826F8},
+  {(int32_t)0x80082758, func_80082758},
+  {(int32_t)0x800827C0, func_800827C0},
+  {(int32_t)0x80082818, func_80082818},
+  {(int32_t)0x80082850, func_80082850},
+  {(int32_t)0x800828B0, func_800828B0},
+  {(int32_t)0x800828C8, func_800828C8},
+  {(int32_t)0x80082900, func_80082900},
+  {(int32_t)0x80082B98, func_80082B98},
+  {(int32_t)0x80082E98, func_80082E98},
+  {(int32_t)0x80082EDC, func_80082EDC},
+  {(int32_t)0x80082F30, func_80082F30},
+  {(int32_t)0x80082F84, func_80082F84},
+  {(int32_t)0x8008300C, func_8008300C},
+  {(int32_t)0x800830B4, func_800830B4},
+  {(int32_t)0x80083158, func_80083158},
+  {(int32_t)0x800831F8, func_800831F8},
+  {(int32_t)0x80083638, func_80083638},
+  {(int32_t)0x80083BB8, func_80083BB8},
+  {(int32_t)0x80084188, func_80084188},
+  {(int32_t)0x800842C0, func_800842C0},
+  {(int32_t)0x800843AC, func_800843AC},
+  {(int32_t)0x8008448C, func_8008448C},
+  {(int32_t)0x8008465C, func_8008465C},
+  {(int32_t)0x800848F4, func_800848F4},
+  {(int32_t)0x80084EF8, func_80084EF8},
+  {(int32_t)0x80084F18, func_80084F18},
+  {(int32_t)0x80085068, func_80085068},
+  {(int32_t)0x80085368, func_80085368},
+  {(int32_t)0x80085410, func_80085410},
+  {(int32_t)0x800854C8, func_800854C8},
+  {(int32_t)0x80085650, func_80085650},
+  {(int32_t)0x800857DC, func_800857DC},
+  {(int32_t)0x80085C5C, func_80085C5C},
+  {(int32_t)0x80085FB8, func_80085FB8},
+  {(int32_t)0x80086078, func_80086078},
+  {(int32_t)0x80086088, func_80086088},
+  {(int32_t)0x800860D8, func_800860D8},
+  {(int32_t)0x80086188, func_80086188},
+  {(int32_t)0x80086208, func_80086208},
+  {(int32_t)0x80086298, func_80086298},
+  {(int32_t)0x80086388, func_80086388},
+  {(int32_t)0x80086418, func_80086418},
+  {(int32_t)0x800864B8, func_800864B8},
+  {(int32_t)0x80086558, func_80086558},
+  {(int32_t)0x800865E8, func_800865E8},
+  {(int32_t)0x800865F8, func_800865F8},
+  {(int32_t)0x80086698, func_80086698},
+  {(int32_t)0x800866E8, func_800866E8},
+  {(int32_t)0x80086848, func_80086848},
+  {(int32_t)0x800868F8, func_800868F8},
+  {(int32_t)0x80086928, func_80086928},
+  {(int32_t)0x80086A44, func_80086A44},
+  {(int32_t)0x80086BD4, func_80086BD4},
+  {(int32_t)0x80086C18, func_80086C18},
+  {(int32_t)0x80086C48, func_80086C48},
+  {(int32_t)0x80086C58, func_80086C58},
+  {(int32_t)0x80086C98, func_80086C98},
+  {(int32_t)0x80086D28, func_80086D28},
+  {(int32_t)0x80086D48, func_80086D48},
+  {(int32_t)0x80086DC8, func_80086DC8},
+  {(int32_t)0x80086DD8, func_80086DD8},
+  {(int32_t)0x80087138, func_80087138},
+  {(int32_t)0x80087158, func_80087158},
+  {(int32_t)0x80087298, func_80087298},
+  {(int32_t)0x800872A8, func_800872A8},
+  {(int32_t)0x80087318, func_80087318},
+  {(int32_t)0x80087388, func_80087388},
+  {(int32_t)0x80087548, func_80087548},
+  {(int32_t)0x80087678, func_80087678},
+  {(int32_t)0x800876D8, func_800876D8},
+  {(int32_t)0x80087728, func_80087728},
+  {(int32_t)0x80087A88, func_80087A88},
+  {(int32_t)0x80087AF8, func_80087AF8},
+  {(int32_t)0x80087B48, func_80087B48},
+  {(int32_t)0x80087B78, func_80087B78},
+  {(int32_t)0x80087BC8, func_80087BC8},
+  {(int32_t)0x80087C4C, func_80087C4C},
+  {(int32_t)0x80087C78, func_80087C78},
+  {(int32_t)0x80087D28, func_80087D28},
+  {(int32_t)0x80087D78, func_80087D78},
+  {(int32_t)0x80087DBC, func_80087DBC},
+  {(int32_t)0x80087DE8, func_80087DE8},
+  {(int32_t)0x80087EAC, func_80087EAC},
+  {(int32_t)0x80087F54, func_80087F54},
+  {(int32_t)0x80088048, func_80088048},
+  {(int32_t)0x80088240, func_80088240},
+  {(int32_t)0x80088310, func_80088310},
+  {(int32_t)0x80088408, func_80088408},
+  {(int32_t)0x800884E8, func_800884E8},
+  {(int32_t)0x8008896C, func_8008896C},
+  {(int32_t)0x80088BD0, func_80088BD0},
+  {(int32_t)0x80088C98, func_80088C98},
+  {(int32_t)0x80088E9C, func_80088E9C},
+  {(int32_t)0x80089018, func_80089018},
+  {(int32_t)0x800890C8, func_800890C8},
+  {(int32_t)0x80089198, func_80089198},
+  {(int32_t)0x800891F4, func_800891F4},
+  {(int32_t)0x8008925C, func_8008925C},
+  {(int32_t)0x80089674, func_80089674},
+  {(int32_t)0x8008980C, func_8008980C},
+  {(int32_t)0x80089A68, func_80089A68},
+  {(int32_t)0x80089B64, func_80089B64},
+  {(int32_t)0x80089E84, func_80089E84},
+  {(int32_t)0x80089EF8, func_80089EF8},
+  {(int32_t)0x8008A114, func_8008A114},
+  {(int32_t)0x8008A288, func_8008A288},
+  {(int32_t)0x8008A568, func_8008A568},
+  {(int32_t)0x8008A7A0, func_8008A7A0},
+  {(int32_t)0x8008A898, func_8008A898},
+  {(int32_t)0x8008A994, func_8008A994},
+  {(int32_t)0x8008AD98, func_8008AD98},
+  {(int32_t)0x8008B088, func_8008B088},
+  {(int32_t)0x8008B248, func_8008B248},
+  {(int32_t)0x8008B3E8, func_8008B3E8},
+  {(int32_t)0x8008B4E4, func_8008B4E4},
+  {(int32_t)0x8008B5B8, func_8008B5B8},
+  {(int32_t)0x8008B708, func_8008B708},
+  {(int32_t)0x8008B858, func_8008B858},
+  {(int32_t)0x8008BAC8, func_8008BAC8},
+  {(int32_t)0x8008C18C, func_8008C18C},
+  {(int32_t)0x8008C340, func_8008C340},
+  {(int32_t)0x8008C528, func_8008C528},
+  {(int32_t)0x8008C788, func_8008C788},
+  {(int32_t)0x8008C898, func_8008C898},
+  {(int32_t)0x8008CA00, func_8008CA00},
+  {(int32_t)0x8008CB6C, func_8008CB6C},
+  {(int32_t)0x8008CCE8, func_8008CCE8},
+  {(int32_t)0x8008CEB8, func_8008CEB8},
+  {(int32_t)0x8008CF18, func_8008CF18},
+  {(int32_t)0x8008D188, func_8008D188},
+  {(int32_t)0x8008DC4C, func_8008DC4C},
+  {(int32_t)0x8008DD34, func_8008DD34},
+  {(int32_t)0x8008E2B8, func_8008E2B8},
+  {(int32_t)0x8008E318, func_8008E318},
+  {(int32_t)0x8008E368, func_8008E368},
+  {(int32_t)0x8008E3B8, func_8008E3B8},
+  {(int32_t)0x8008E408, func_8008E408},
+  {(int32_t)0x8008E458, func_8008E458},
+  {(int32_t)0x8008E518, func_8008E518},
+  {(int32_t)0x8008E628, func_8008E628},
+  {(int32_t)0x8008E778, func_8008E778},
+  {(int32_t)0x8008E7A8, func_8008E7A8},
+  {(int32_t)0x8008EAB8, func_8008EAB8},
+  {(int32_t)0x8008EB84, func_8008EB84},
+  {(int32_t)0x8008EBC0, func_8008EBC0},
+  {(int32_t)0x8008EC64, func_8008EC64},
+  {(int32_t)0x8008ECC0, func_8008ECC0},
+  {(int32_t)0x8008EE98, func_8008EE98},
+  {(int32_t)0x8008EEC4, func_8008EEC4},
+  {(int32_t)0x8008EEEC, func_8008EEEC},
+  {(int32_t)0x8008EF38, func_8008EF38},
+  {(int32_t)0x8008F5A8, func_8008F5A8},
+  {(int32_t)0x8008FBF8, func_8008FBF8},
+  {(int32_t)0x8008FE98, func_8008FE98},
+  {(int32_t)0x8008FF98, func_8008FF98},
+  {(int32_t)0x80090028, func_80090028},
+  {(int32_t)0x80090598, func_80090598},
+  {(int32_t)0x80090AE8, func_80090AE8},
+  {(int32_t)0x80090C38, func_80090C38},
+  {(int32_t)0x800967BC, func_800967BC},
+  {(int32_t)0x800968D0, func_800968D0},
+  {(int32_t)0x80097040, func_80097040},
+  {(int32_t)0x80097430, func_80097430},
+  {(int32_t)0x800974CC, func_800974CC},
+  {(int32_t)0x800975AC, func_800975AC},
+  {(int32_t)0x800978BC, func_800978BC},
+  {(int32_t)0x80097944, func_80097944},
+  {(int32_t)0x80097954, func_80097954},
+  {(int32_t)0x80097AC0, func_80097AC0},
+  {(int32_t)0x80097B3C, func_80097B3C},
+  {(int32_t)0x80097C98, func_80097C98},
+  {(int32_t)0x80097DF4, func_80097DF4},
+  {(int32_t)0x80097F10, func_80097F10},
+  {(int32_t)0x8009B230, func_8009B230},
+  {(int32_t)0x8009B27C, func_8009B27C},
+  {(int32_t)0x8009B2BC, func_8009B2BC},
+  {(int32_t)0x8009B718, func_8009B718},
+  {(int32_t)0x8009B7FC, func_8009B7FC},
+  {(int32_t)0x8009B86C, func_8009B86C},
+  {(int32_t)0x8009B8DC, func_8009B8DC},
+  {(int32_t)0x8009B928, func_8009B928},
+  {(int32_t)0x8009C054, func_8009C054},
+  {(int32_t)0x8009C360, func_8009C360},
+  {(int32_t)0x8009C790, func_8009C790},
+  {(int32_t)0x8009C9D0, func_8009C9D0},
+  {(int32_t)0x8009D93C, func_8009D93C},
+  {(int32_t)0x8009D9B0, func_8009D9B0},
+  {(int32_t)0x8009DB60, func_8009DB60},
+  {(int32_t)0x8009DC54, func_8009DC54},
+  {(int32_t)0x8009DCB4, func_8009DCB4},
+  {(int32_t)0x8009DF20, func_8009DF20},
+  {(int32_t)0x8009E098, func_8009E098},
+  {(int32_t)0x8009E140, func_8009E140},
+  {(int32_t)0x8009E318, func_8009E318},
+  {(int32_t)0x8009E3E4, func_8009E3E4},
+  {(int32_t)0x8009E564, func_8009E564},
+  {(int32_t)0x8009E5C0, func_8009E5C0},
+  {(int32_t)0x8009EDA8, func_8009EDA8},
+  {(int32_t)0x8009EEFC, func_8009EEFC},
+  {(int32_t)0x8009EF78, func_8009EF78},
+  {(int32_t)0x8009EFA0, func_8009EFA0},
+  {(int32_t)0x8009F020, func_8009F020},
+  {(int32_t)0x8009F07C, func_8009F07C},
+  {(int32_t)0x8009F11C, func_8009F11C},
+  {(int32_t)0x8009F184, func_8009F184},
+  {(int32_t)0x8009F20C, func_8009F20C},
+  {(int32_t)0x8009F3DC, func_8009F3DC},
+  {(int32_t)0x8009F528, func_8009F528},
+  {(int32_t)0x8009FC8C, func_8009FC8C},
+  {(int32_t)0x8009FF18, func_8009FF18},
+  {(int32_t)0x8009FFEC, func_8009FFEC},
+  {(int32_t)0x800A011C, func_800A011C},
+  {(int32_t)0x800A01CC, func_800A01CC},
+  {(int32_t)0x800A05BC, func_800A05BC},
+  {(int32_t)0x800A07FC, func_800A07FC},
+  {(int32_t)0x800A08C8, func_800A08C8},
+  {(int32_t)0x800A0AB0, func_800A0AB0},
+  {(int32_t)0x800A0B50, func_800A0B50},
+  {(int32_t)0x800A0DA0, func_800A0DA0},
+  {(int32_t)0x800A0E2C, func_800A0E2C},
+  {(int32_t)0x800A0F84, func_800A0F84},
+  {(int32_t)0x800A1028, func_800A1028},
+  {(int32_t)0x800A1030, func_800A1030},
+  {(int32_t)0x800A109C, func_800A109C},
+  {(int32_t)0x800A1194, func_800A1194},
+  {(int32_t)0x800A11EC, func_800A11EC},
+  {(int32_t)0x800A15D0, func_800A15D0},
+  {(int32_t)0x800A194C, func_800A194C},
+  {(int32_t)0x800A1C30, func_800A1C30},
+  {(int32_t)0x800A21F8, func_800A21F8},
+  {(int32_t)0x800A252C, func_800A252C},
+  {(int32_t)0x800A275C, func_800A275C},
+  {(int32_t)0x800A2764, func_800A2764},
+  {(int32_t)0x800A2E78, func_800A2E78},
+  {(int32_t)0x800A343C, func_800A343C},
+  {(int32_t)0x800A3658, func_800A3658},
+  {(int32_t)0x800A38D8, func_800A38D8},
+  {(int32_t)0x800A3BE8, func_800A3BE8},
+  {(int32_t)0x800A3F28, func_800A3F28},
+  {(int32_t)0x800A5888, func_800A5888},
+  {(int32_t)0x800A6064, func_800A6064},
+  {(int32_t)0x800A666C, func_800A666C},
+  {(int32_t)0x800A6844, func_800A6844},
+  {(int32_t)0x800A69B4, func_800A69B4},
+  {(int32_t)0x800A6C30, func_800A6C30},
+  {(int32_t)0x800A6C8C, func_800A6C8C},
+  {(int32_t)0x800A78A8, func_800A78A8},
+  {(int32_t)0x800A78E8, func_800A78E8},
+  {(int32_t)0x800A8030, func_800A8030},
+  {(int32_t)0x800A84D4, func_800A84D4},
+  {(int32_t)0x800A85BC, func_800A85BC},
+  {(int32_t)0x800A87EC, func_800A87EC},
+  {(int32_t)0x800A89C8, func_800A89C8},
+  {(int32_t)0x800A92A8, func_800A92A8},
+  {(int32_t)0x800A9AE8, func_800A9AE8},
+  {(int32_t)0x800A9EE8, func_800A9EE8},
+  {(int32_t)0x800AA3C8, func_800AA3C8},
+  {(int32_t)0x800AAEFC, func_800AAEFC},
+  {(int32_t)0x800AAFD0, func_800AAFD0},
+  {(int32_t)0x800AB970, func_800AB970},
+  {(int32_t)0x800ABA58, func_800ABA58},
+  {(int32_t)0x800ABD08, func_800ABD08},
+  {(int32_t)0x800ABD7C, func_800ABD7C},
+  {(int32_t)0x800ABE28, func_800ABE28},
+  {(int32_t)0x800ABE68, func_800ABE68},
+  {(int32_t)0x800ABF10, func_800ABF10},
+  {(int32_t)0x800ABF38, func_800ABF38},
+  {(int32_t)0x800ABF68, func_800ABF68},
+  {(int32_t)0x800AC088, func_800AC088},
+  {(int32_t)0x800AC1E8, func_800AC1E8},
+  {(int32_t)0x800AC56C, func_800AC56C},
+  {(int32_t)0x800ACBC8, func_800ACBC8},
+  {(int32_t)0x800AD138, func_800AD138},
+  {(int32_t)0x800AD77C, func_800AD77C},
+  {(int32_t)0x800AE018, func_800AE018},
+  {(int32_t)0x800AE05C, func_800AE05C},
+  {(int32_t)0x800AE150, func_800AE150},
+  {(int32_t)0x800AE1C8, func_800AE1C8},
+  {(int32_t)0x800AE368, func_800AE368},
+  {(int32_t)0x800AE614, func_800AE614},
+  {(int32_t)0x800AE674, func_800AE674},
+  {(int32_t)0x800AEDD4, func_800AEDD4},
+  {(int32_t)0x800AEDFC, func_800AEDFC},
+  {(int32_t)0x800AF390, func_800AF390},
+  {(int32_t)0x800AF3E8, func_800AF3E8},
+  {(int32_t)0x800AF4A8, func_800AF4A8},
+  {(int32_t)0x800AF62C, func_800AF62C},
+  {(int32_t)0x800AFB94, func_800AFB94},
+  {(int32_t)0x800AFE4C, func_800AFE4C},
+  {(int32_t)0x800AFF68, func_800AFF68},
+  {(int32_t)0x800B03B4, func_800B03B4},
+  {(int32_t)0x800B08A0, func_800B08A0},
+  {(int32_t)0x800B0B24, func_800B0B24},
+  {(int32_t)0x800B0B6C, func_800B0B6C},
+  {(int32_t)0x800B0E88, func_800B0E88},
+  {(int32_t)0x800B0EB8, func_800B0EB8},
+  {(int32_t)0x800B0F10, func_800B0F10},
+  {(int32_t)0x800B1558, func_800B1558},
+  {(int32_t)0x800B7308, func_800B7308},
+  {(int32_t)0x800B7564, func_800B7564},
+  {(int32_t)0x800B766C, func_800B766C},
+  {(int32_t)0x800B7DD8, func_800B7DD8},
+  {(int32_t)0x800B83D4, func_800B83D4},
+  {(int32_t)0x800B9024, func_800B9024},
+  {(int32_t)0x800B91E8, func_800B91E8},
+  {(int32_t)0x800B96B4, func_800B96B4},
+  {(int32_t)0x800B9C88, func_800B9C88},
+  {(int32_t)0x800BA184, func_800BA184},
+  {(int32_t)0x800BD754, func_800BD754},
+  {(int32_t)0x800BD864, func_800BD864},
+  {(int32_t)0x800BE064, func_800BE064},
+  {(int32_t)0x800BE098, func_800BE098},
+  {(int32_t)0x800BE170, func_800BE170},
+  {(int32_t)0x800BE498, func_800BE498},
+  {(int32_t)0x800BE5A0, func_800BE5A0},
+  {(int32_t)0x800BE8DC, func_800BE8DC},
+  {(int32_t)0x800BEBCC, func_800BEBCC},
+  {(int32_t)0x800BF794, func_800BF794},
+  {(int32_t)0x800C0810, func_800C0810},
+  {(int32_t)0x800C0A30, func_800C0A30},
+  {(int32_t)0x800C0ACC, func_800C0ACC},
+  {(int32_t)0x800C0B34, func_800C0B34},
+  {(int32_t)0x800C1408, func_800C1408},
+  {(int32_t)0x800C1560, func_800C1560},
+  {(int32_t)0x800C1594, func_800C1594},
+  {(int32_t)0x800C1764, func_800C1764},
+  {(int32_t)0x800C195C, func_800C195C},
+  {(int32_t)0x800C1BE4, func_800C1BE4},
+  {(int32_t)0x800C2308, func_800C2308},
+  {(int32_t)0x800C249C, func_800C249C},
+  {(int32_t)0x800C2D14, func_800C2D14},
+  {(int32_t)0x800C2DA8, func_800C2DA8},
+  {(int32_t)0x800C310C, func_800C310C},
+  {(int32_t)0x800C3A10, func_800C3A10},
+  {(int32_t)0x800C3A44, func_800C3A44},
+  {(int32_t)0x800C50F4, func_800C50F4},
+  {(int32_t)0x800C541C, func_800C541C},
+  {(int32_t)0x800C549C, func_800C549C},
+  {(int32_t)0x800C5700, func_800C5700},
+  {(int32_t)0x800C5798, func_800C5798},
+  {(int32_t)0x800C5834, func_800C5834},
+  {(int32_t)0x800C5860, func_800C5860},
+  {(int32_t)0x800C5924, func_800C5924},
+  {(int32_t)0x800C5AA0, func_800C5AA0},
+  {(int32_t)0x800C6EB8, func_800C6EB8},
+  {(int32_t)0x800C9138, func_800C9138},
+  {(int32_t)0x800C92DC, func_800C92DC},
+  {(int32_t)0x800C9388, func_800C9388},
+  {(int32_t)0x800C9704, func_800C9704},
+  {(int32_t)0x800CABA0, func_800CABA0},
+  {(int32_t)0x800CB234, func_800CB234},
+  {(int32_t)0x800CC3FC, func_800CC3FC},
+  {(int32_t)0x800CC98C, func_800CC98C},
+  {(int32_t)0x800CCB0C, func_800CCB0C},
+  {(int32_t)0x800CCB8C, func_800CCB8C},
+  {(int32_t)0x800CCBE8, func_800CCBE8},
+  {(int32_t)0x800CCF40, func_800CCF40},
+  {(int32_t)0x800CD0FC, func_800CD0FC},
+  {(int32_t)0x800CD188, func_800CD188},
+  {(int32_t)0x800CD1BC, func_800CD1BC},
+  {(int32_t)0x800CD200, func_800CD200},
+  {(int32_t)0x800CF594, func_800CF594},
+  {(int32_t)0x800CF628, func_800CF628},
+  {(int32_t)0x800CF778, func_800CF778},
+  {(int32_t)0x800CF920, func_800CF920},
+  {(int32_t)0x800CF9AC, func_800CF9AC},
+  {(int32_t)0x800CFF14, func_800CFF14},
+  {(int32_t)0x800D0180, func_800D0180},
+  {(int32_t)0x800D0428, func_800D0428},
+  {(int32_t)0x800D05A0, func_800D05A0},
+  {(int32_t)0x800D0A4C, func_800D0A4C},
+  {(int32_t)0x800D0D34, func_800D0D34},
+  {(int32_t)0x800D0FC8, func_800D0FC8},
+  {(int32_t)0x800D1454, func_800D1454},
+  {(int32_t)0x800D1A60, func_800D1A60},
+  {(int32_t)0x800D1FC8, func_800D1FC8},
+  {(int32_t)0x800D2518, func_800D2518},
+  {(int32_t)0x800D2638, func_800D2638},
+  {(int32_t)0x800D2E34, func_800D2E34},
+  {(int32_t)0x800D39E0, func_800D39E0},
+  {(int32_t)0x800D40A8, func_800D40A8},
+  {(int32_t)0x800D4140, func_800D4140},
+  {(int32_t)0x800D41A0, func_800D41A0},
+  {(int32_t)0x800D422C, func_800D422C},
+  {(int32_t)0x800D4418, func_800D4418},
+  {(int32_t)0x800D44E0, func_800D44E0},
+  {(int32_t)0x800D45C4, func_800D45C4},
+  {(int32_t)0x800D4D90, func_800D4D90},
+  {(int32_t)0x800D4F98, func_800D4F98},
+  {(int32_t)0x800D52B8, func_800D52B8},
+  {(int32_t)0x800D54D8, func_800D54D8},
+  {(int32_t)0x800D5658, func_800D5658},
+  {(int32_t)0x800D72A0, func_800D72A0},
+  {(int32_t)0x800D7300, func_800D7300},
+  {(int32_t)0x800D7344, func_800D7344},
+  {(int32_t)0x800D73C4, func_800D73C4},
+  {(int32_t)0x800D7C0C, func_800D7C0C},
+  {(int32_t)0x800D8100, func_800D8100},
+  {(int32_t)0x800D835C, func_800D835C},
+  {(int32_t)0x800D8570, func_800D8570},
+  {(int32_t)0x800D85E8, func_800D85E8},
+  {(int32_t)0x800D8620, func_800D8620},
+  {(int32_t)0x800D867C, func_800D867C},
+  {(int32_t)0x800D8780, func_800D8780},
+  {(int32_t)0x800D87EC, func_800D87EC},
+  {(int32_t)0x800D8D9C, func_800D8D9C},
+  {(int32_t)0x800D9040, func_800D9040},
+  {(int32_t)0x800D91E4, func_800D91E4},
+  {(int32_t)0x800D94B0, func_800D94B0},
+  {(int32_t)0x800D9968, func_800D9968},
+  {(int32_t)0x800D9A70, func_800D9A70},
+  {(int32_t)0x800D9AB0, func_800D9AB0},
+  {(int32_t)0x800D9AF4, func_800D9AF4},
+  {(int32_t)0x800D9B68, func_800D9B68},
+  {(int32_t)0x800D9EB0, func_800D9EB0},
+  {(int32_t)0x800DA858, func_800DA858},
+  {(int32_t)0x800DA87C, func_800DA87C},
+  {(int32_t)0x800DA8E8, func_800DA8E8},
+  {(int32_t)0x800DAC0C, func_800DAC0C},
+  {(int32_t)0x800DAD08, func_800DAD08},
+  {(int32_t)0x800DB34C, func_800DB34C},
+  {(int32_t)0x800DB7E4, func_800DB7E4},
+  {(int32_t)0x800DBA14, func_800DBA14},
+  {(int32_t)0x800DCDA8, func_800DCDA8},
+  {(int32_t)0x800DCDD0, func_800DCDD0},
+  {(int32_t)0x800DCE00, func_800DCE00},
+  {(int32_t)0x800DCE48, func_800DCE48},
+  {(int32_t)0x800DCEA0, func_800DCEA0},
+  {(int32_t)0x800DCEDC, func_800DCEDC},
+  {(int32_t)0x800DCF2C, func_800DCF2C},
+  {(int32_t)0x800DCF98, func_800DCF98},
+  {(int32_t)0x800DD004, func_800DD004},
+  {(int32_t)0x800DD030, func_800DD030},
+  {(int32_t)0x800DD418, func_800DD418},
+  {(int32_t)0x800DD984, func_800DD984},
+  {(int32_t)0x800DD9C4, func_800DD9C4},
+  {(int32_t)0x800DE4B0, func_800DE4B0},
+  {(int32_t)0x800DED54, func_800DED54},
+  {(int32_t)0x800DEE78, func_800DEE78},
+  {(int32_t)0x800DF2B0, func_800DF2B0},
+  {(int32_t)0x800DF36C, func_800DF36C},
+  {(int32_t)0x800DF4C0, func_800DF4C0},
+  {(int32_t)0x800DF880, func_800DF880},
+  {(int32_t)0x800DFEFC, func_800DFEFC},
+  {(int32_t)0x800E3C24, func_800E3C24},
+  {(int32_t)0x800E4CB4, func_800E4CB4},
+  {(int32_t)0x800E52AC, func_800E52AC},
+  {(int32_t)0x800E59EC, func_800E59EC},
+  {(int32_t)0x800E5C34, func_800E5C34},
+  {(int32_t)0x800E5DB4, func_800E5DB4},
+  {(int32_t)0x800E631C, func_800E631C},
+  {(int32_t)0x800E7484, func_800E7484},
+  {(int32_t)0x800E7664, func_800E7664},
+  {(int32_t)0x800E7A9C, func_800E7A9C},
+  {(int32_t)0x800E7BDC, func_800E7BDC},
+  {(int32_t)0x800E7DCC, func_800E7DCC},
+  {(int32_t)0x800E8144, func_800E8144},
+  {(int32_t)0x800E832C, func_800E832C},
+  {(int32_t)0x800E9BB8, func_800E9BB8},
+  {(int32_t)0x800EA170, func_800EA170},
+  {(int32_t)0x800EA918, func_800EA918},
+  {(int32_t)0x800EAFE8, func_800EAFE8},
+  {(int32_t)0x800EB0E8, func_800EB0E8},
+  {(int32_t)0x800EB94C, func_800EB94C},
+  {(int32_t)0x800EC15C, func_800EC15C},
+  {(int32_t)0x800EC7E8, func_800EC7E8},
+  {(int32_t)0x800ECA84, func_800ECA84},
+  {(int32_t)0x800ECC0C, func_800ECC0C},
+  {(int32_t)0x800ECCDC, func_800ECCDC},
+  {(int32_t)0x800ECD8C, func_800ECD8C},
+  {(int32_t)0x800ED140, func_800ED140},
+  {(int32_t)0x800ED1C0, func_800ED1C0},
+  {(int32_t)0x800ED21C, func_800ED21C},
+  {(int32_t)0x800ED2CC, func_800ED2CC},
+  {(int32_t)0x800ED42C, func_800ED42C},
+  {(int32_t)0x800ED814, func_800ED814},
+  {(int32_t)0x800ED918, func_800ED918},
+  {(int32_t)0x800EDC1C, func_800EDC1C},
+  {(int32_t)0x800EDCEC, func_800EDCEC},
+  {(int32_t)0x800EDD9C, func_800EDD9C},
+  {(int32_t)0x800EDF74, func_800EDF74},
+  {(int32_t)0x800EE000, func_800EE000},
+  {(int32_t)0x800EE1BC, func_800EE1BC},
+  {(int32_t)0x800EE224, func_800EE224},
+  {(int32_t)0x800EEA34, func_800EEA34},
+  {(int32_t)0x800EEC78, func_800EEC78},
+  {(int32_t)0x800EED20, func_800EED20},
+  {(int32_t)0x800EED34, func_800EED34},
+  {(int32_t)0x800EEDC4, func_800EEDC4},
+  {(int32_t)0x800EF3BC, func_800EF3BC},
+  {(int32_t)0x800EF40C, func_800EF40C},
+  {(int32_t)0x800EFAB4, func_800EFAB4},
+  {(int32_t)0x800EFC54, func_800EFC54},
+  {(int32_t)0x800EFCC8, func_800EFCC8},
+  {(int32_t)0x800EFDDC, func_800EFDDC},
+  {(int32_t)0x800EFF00, func_800EFF00},
+  {(int32_t)0x800F0134, func_800F0134},
+  {(int32_t)0x800F01E8, func_800F01E8},
+  {(int32_t)0x800F02A4, func_800F02A4},
+  {(int32_t)0x800F02B4, func_800F02B4},
+  {(int32_t)0x800F0324, func_800F0324},
+  {(int32_t)0x800F035C, func_800F035C},
+  {(int32_t)0x800F04B4, func_800F04B4},
+  {(int32_t)0x800F0600, func_800F0600},
+  {(int32_t)0x800F1024, func_800F1024},
+  {(int32_t)0x800F13E4, func_800F13E4},
+  {(int32_t)0x800F141C, func_800F141C},
+  {(int32_t)0x800F1584, func_800F1584},
+  {(int32_t)0x800F15B8, func_800F15B8},
+  {(int32_t)0x800F1604, func_800F1604},
+  {(int32_t)0x800F1B64, func_800F1B64},
+  {(int32_t)0x800F1BFC, func_800F1BFC},
+  {(int32_t)0x800F1D3C, func_800F1D3C},
+  {(int32_t)0x800F230C, func_800F230C},
+  {(int32_t)0x800F244C, func_800F244C},
+  {(int32_t)0x800F246C, func_800F246C},
+  {(int32_t)0x800F24FC, func_800F24FC},
+  {(int32_t)0x800F262C, func_800F262C},
+  {(int32_t)0x800F263C, func_800F263C},
+  {(int32_t)0x800F28E8, func_800F28E8},
+  {(int32_t)0x800F2958, func_800F2958},
+  {(int32_t)0x800F2BC8, func_800F2BC8},
+  {(int32_t)0x800F2C30, func_800F2C30},
+  {(int32_t)0x800F2DFC, func_800F2DFC},
+  {(int32_t)0x800F3050, func_800F3050},
+  {(int32_t)0x800F30A8, func_800F30A8},
+  {(int32_t)0x800F36D8, func_800F36D8},
+  {(int32_t)0x800F3840, func_800F3840},
+  {(int32_t)0x800F3938, func_800F3938},
+  {(int32_t)0x800F3F74, func_800F3F74},
+  {(int32_t)0x800F7E9C, func_800F7E9C},
+  {(int32_t)0x800F7FA8, func_800F7FA8},
+  {(int32_t)0x800F7FC8, func_800F7FC8},
+  {(int32_t)0x800F8034, func_800F8034},
+  {(int32_t)0x800F805C, func_800F805C},
+  {(int32_t)0x800F8088, func_800F8088},
+  {(int32_t)0x800F9C98, func_800F9C98},
+  {(int32_t)0x800FABA4, func_800FABA4},
+  {(int32_t)0x800FB74C, func_800FB74C},
+  {(int32_t)0x800FBACC, func_800FBACC},
+  {(int32_t)0x800FC410, func_800FC410},
+  {(int32_t)0x800FC670, func_800FC670},
+  {(int32_t)0x800FC808, func_800FC808},
+  {(int32_t)0x800FCF54, func_800FCF54},
+  {(int32_t)0x800FD030, func_800FD030},
+  {(int32_t)0x800FD140, func_800FD140},
+  {(int32_t)0x800FD748, func_800FD748},
+  {(int32_t)0x800FD824, func_800FD824},
+  {(int32_t)0x800FDA98, func_800FDA98},
+  {(int32_t)0x800FDBFC, func_800FDBFC},
+  {(int32_t)0x800FDD50, func_800FDD50},
+  {(int32_t)0x800FE2D8, func_800FE2D8},
+  {(int32_t)0x800FE40C, func_800FE40C},
+  {(int32_t)0x800FE714, func_800FE714},
+  {(int32_t)0x800FF8E0, func_800FF8E0},
+  {(int32_t)0x800FF954, func_800FF954},
+  {(int32_t)0x800FF9B0, func_800FF9B0},
+  {(int32_t)0x800FFA10, func_800FFA10},
+  {(int32_t)0x800FFAFC, func_800FFAFC},
+  {(int32_t)0x80100704, func_80100704},
+  {(int32_t)0x80100A04, func_80100A04},
+  {(int32_t)0x80100DD8, func_80100DD8},
+  {(int32_t)0x80101474, func_80101474},
+  {(int32_t)0x80101CC0, func_80101CC0},
+  {(int32_t)0x80102668, func_80102668},
+  {(int32_t)0x80102850, func_80102850},
+  {(int32_t)0x801029D4, func_801029D4},
+  {(int32_t)0x80102E40, func_80102E40},
+  {(int32_t)0x801035D4, func_801035D4},
+  {(int32_t)0x80103D14, func_80103D14},
+  {(int32_t)0x80103ED8, func_80103ED8},
+  {(int32_t)0x801040DC, func_801040DC},
+  {(int32_t)0x801042FC, func_801042FC},
+  {(int32_t)0x8010438C, func_8010438C},
+  {(int32_t)0x801043B4, func_801043B4},
+  {(int32_t)0x801044E8, func_801044E8},
+  {(int32_t)0x801045E4, func_801045E4},
+  {(int32_t)0x801047F0, func_801047F0},
+  {(int32_t)0x80104838, func_80104838},
+  {(int32_t)0x801049EC, func_801049EC},
+  {(int32_t)0x8010513C, func_8010513C},
+  {(int32_t)0x801054D8, func_801054D8},
+  {(int32_t)0x80105728, func_80105728},
+  {(int32_t)0x80105D5C, func_80105D5C},
+  {(int32_t)0x80105D88, func_80105D88},
+  {(int32_t)0x8010618C, func_8010618C},
+  {(int32_t)0x801067F4, func_801067F4},
+  {(int32_t)0x80106C10, func_80106C10},
+  {(int32_t)0x80106C28, func_80106C28},
+  {(int32_t)0x8010725C, func_8010725C},
+  {(int32_t)0x801079BC, func_801079BC},
+  {(int32_t)0x80108428, func_80108428},
+  {(int32_t)0x80108D40, func_80108D40},
+  {(int32_t)0x80109868, func_80109868},
+  {(int32_t)0x80109988, func_80109988},
+  {(int32_t)0x80109A88, func_80109A88},
+  {(int32_t)0x80109CE8, func_80109CE8},
+  {(int32_t)0x8010A2BC, func_8010A2BC},
+  {(int32_t)0x8010A5CC, func_8010A5CC},
+  {(int32_t)0x8010A858, func_8010A858},
+  {(int32_t)0x8010AAC8, func_8010AAC8},
+  {(int32_t)0x8010ACFC, func_8010ACFC},
+  {(int32_t)0x8010B22C, func_8010B22C},
+  {(int32_t)0x8010B8C8, func_8010B8C8},
+  {(int32_t)0x8010B944, func_8010B944},
+  {(int32_t)0x8010C1EC, func_8010C1EC},
+  {(int32_t)0x8010D09C, func_8010D09C},
+  {(int32_t)0x8010DAE0, func_8010DAE0},
+  {(int32_t)0x8010DDAC, func_8010DDAC},
+  {(int32_t)0x8010DE08, func_8010DE08},
+  {(int32_t)0x8010DFF8, func_8010DFF8},
+  {(int32_t)0x8010E268, func_8010E268},
+  {(int32_t)0x8010E458, func_8010E458},
+  {(int32_t)0x8010E55C, func_8010E55C},
+  {(int32_t)0x8011044C, func_8011044C},
+  {(int32_t)0x801114B0, func_801114B0},
+  {(int32_t)0x801114B8, func_801114B8},
+  {(int32_t)0x801114CC, func_801114CC},
+  {(int32_t)0x80111E80, func_80111E80},
+  {(int32_t)0x801121A4, func_801121A4},
+  {(int32_t)0x80112350, func_80112350},
+  {(int32_t)0x80112500, func_80112500},
+  {(int32_t)0x80112674, func_80112674},
+  {(int32_t)0x801251C8, func_801251C8},
+  {(int32_t)0x801252CC, func_801252CC},
+  {(int32_t)0x80125458, func_80125458},
+  {(int32_t)0x801262B0, func_801262B0},
+  {(int32_t)0x80126C40, func_80126C40},
+  {(int32_t)0x80126E14, func_80126E14},
+  {(int32_t)0x80127154, func_80127154},
+  {(int32_t)0x80128704, func_80128704},
+  {(int32_t)0x80129268, func_80129268},
+  {(int32_t)0x80129DF8, func_80129DF8},
+  {(int32_t)0x8012A290, func_8012A290},
+  {(int32_t)0x8012A2CC, func_8012A2CC},
+  {(int32_t)0x8012A408, func_8012A408},
+  {(int32_t)0x8012A4CC, func_8012A4CC},
+  {(int32_t)0x8012A7FC, func_8012A7FC},
+  {(int32_t)0x8012AB28, func_8012AB28},
+  {(int32_t)0x8012BFA8, func_8012BFA8},
+  {(int32_t)0x8012CE18, func_8012CE18},
+  {(int32_t)0x8012D5E0, func_8012D5E0},
+  {(int32_t)0x8012EB58, func_8012EB58},
+  {(int32_t)0x8012EC2C, func_8012EC2C},
+  {(int32_t)0x8012F650, func_8012F650},
+  {(int32_t)0x801304A8, func_801304A8},
+  {(int32_t)0x80131008, func_80131008},
+  {(int32_t)0x801310A8, func_801310A8},
+  {(int32_t)0x80131BF0, func_80131BF0},
+  {(int32_t)0x80131E08, func_80131E08},
+  {(int32_t)0x801329C0, func_801329C0},
+  {(int32_t)0x80132C60, func_80132C60},
+  {(int32_t)0x801342B8, func_801342B8},
+  {(int32_t)0x801343BC, func_801343BC},
+  {(int32_t)0x80134A44, func_80134A44},
+  {(int32_t)0x80134C1C, func_80134C1C},
+  {(int32_t)0x80134C30, func_80134C30},
+  {(int32_t)0x8013595C, func_8013595C},
+  {(int32_t)0x80137228, func_80137228},
+  {(int32_t)0x80137A00, func_80137A00},
+  {(int32_t)0x80137BCC, func_80137BCC},
+  {(int32_t)0x80139840, func_80139840},
+  {(int32_t)0x8013AAF8, func_8013AAF8},
+  {(int32_t)0x8013AB6C, func_8013AB6C},
+  {(int32_t)0x8013B354, func_8013B354},
+  {(int32_t)0x8013BD04, func_8013BD04},
+  {(int32_t)0x8013BD90, func_8013BD90},
+  {(int32_t)0x8013BDF4, func_8013BDF4},
+  {(int32_t)0x8013BEC0, func_8013BEC0},
+  {(int32_t)0x8013C178, func_8013C178},
+  {(int32_t)0x8013C2A0, func_8013C2A0},
+  {(int32_t)0x8013C334, func_8013C334},
+  {(int32_t)0x8013C48C, func_8013C48C},
+  {(int32_t)0x8013C504, func_8013C504},
+  {(int32_t)0x8013C718, func_8013C718},
+  {(int32_t)0x8013C8FC, func_8013C8FC},
+  {(int32_t)0x8013D0CC, func_8013D0CC},
+  {(int32_t)0x8013D2B8, func_8013D2B8},
+  {(int32_t)0x8013D45C, func_8013D45C},
+  {(int32_t)0x8013D554, func_8013D554},
+  {(int32_t)0x8013D7E0, func_8013D7E0},
+  {(int32_t)0x8013EDDC, func_8013EDDC},
+  {(int32_t)0x8013F3BC, func_8013F3BC},
+  {(int32_t)0x8013FC48, func_8013FC48},
+  {(int32_t)0x801412E8, func_801412E8},
+  {(int32_t)0x801415E0, func_801415E0},
+  {(int32_t)0x80144840, func_80144840},
+  {(int32_t)0x80144DA0, func_80144DA0},
+  {(int32_t)0x80146948, func_80146948},
+  {(int32_t)0x80146A4C, func_80146A4C},
+  {(int32_t)0x80146CFC, func_80146CFC},
+  {(int32_t)0x80147390, func_80147390},
+  {(int32_t)0x80147870, func_80147870},
+  {(int32_t)0x80147E9C, func_80147E9C},
+  {(int32_t)0x80148788, func_80148788},
+  {(int32_t)0x8014883C, func_8014883C},
+  {(int32_t)0x80149698, func_80149698},
+  {(int32_t)0x8014A388, func_8014A388},
+  {(int32_t)0x8014AFC8, func_8014AFC8},
+  {(int32_t)0x8014B15C, func_8014B15C},
+  {(int32_t)0x8014B404, func_8014B404},
+  {(int32_t)0x8014B630, func_8014B630},
+  {(int32_t)0x8014B768, func_8014B768},
+  {(int32_t)0x80151ED0, func_80151ED0},
+  {(int32_t)0x80152020, func_80152020},
+  {(int32_t)0x8015289C, func_8015289C},
+  {(int32_t)0x801563FC, func_801563FC},
+  {(int32_t)0x8015D16C, func_8015D16C},
+  {(int32_t)0x8015DB84, func_8015DB84},
+  {(int32_t)0x8015E4BC, func_8015E4BC},
+  {(int32_t)0x80160D9C, func_80160D9C},
+  {(int32_t)0x80160E7C, func_80160E7C},
+  {(int32_t)0x80161874, func_80161874},
+  {(int32_t)0x80162084, func_80162084},
+  {(int32_t)0x801626C4, func_801626C4},
+  {(int32_t)0x80162894, func_80162894},
+  {(int32_t)0x8016485C, func_8016485C},
+  {(int32_t)0x80164904, func_80164904},
+  {(int32_t)0x8016494C, func_8016494C},
+  {(int32_t)0x80164984, func_80164984},
+  {(int32_t)0x80164F04, func_80164F04},
+  {(int32_t)0x801667DC, func_801667DC},
+  {(int32_t)0x801669CC, func_801669CC},
+  {(int32_t)0x80166CC4, func_80166CC4},
+  {(int32_t)0x80166D1C, func_80166D1C},
+  {(int32_t)0x80167D04, func_80167D04},
+  {(int32_t)0x801689E4, func_801689E4},
+  {(int32_t)0x80168DA4, func_80168DA4},
+  {(int32_t)0x801695B4, func_801695B4},
+  {(int32_t)0x80169954, func_80169954},
+  {(int32_t)0x8016A164, func_8016A164},
+  {(int32_t)0x8016A974, func_8016A974},
+  {(int32_t)0x8016ACF4, func_8016ACF4},
+};
+
+recomp_func_t* get_function(int32_t vram) {
+    int lo=0, hi=1170-1;
+    while(lo<=hi){ int m=(lo+hi)/2; int32_t v=table[m].vram;
+        if(v==vram) return table[m].fn;
+        if((uint32_t)v<(uint32_t)vram) lo=m+1; else hi=m-1; }
+    return NULL;
+}

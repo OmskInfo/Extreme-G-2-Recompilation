@@ -1,0 +1,8 @@
+[input]
+elf_path = "boot_code.elf"
+output_func_path = "RecompOutput"
+single_file_output = true
+use_absolute_symbols = false
+
+[patches]
+ignored = [ "func_800F2C30", "func_8004BA20", "func_80075B78", "func_8007611C", "func_80076138", "func_80076154", "func_80076160", "func_800765DC", "func_800766A0", "func_8007BA98", "func_8007BB48", "func_8007BC28", "func_8007BCA8", "func_8007BD08", "func_8007C484", "func_8007C5DC", "func_8007C768", "func_8007C788", "func_8007C7A8", "func_8007C9D8", "func_8007CC78", "func_8007CC98", "func_8007CCA8", "func_8007D678", "func_8007D708", "func_80090C38", "func_800967BC", "func_800968D0", "func_800DFEFC", "func_800E3C24", "func_800E631C", "func_800E7484", "func_800E7664", "func_800E7A9C", "func_800E7BDC", "func_800E7DCC", "func_800E8144", "func_800E832C", "func_8014B768", "func_80151ED0", "func_8015DB84", "func_8007C39C", "func_800974CC", "func_800EB94C", "func_80152020", "func_8015E4BC", "func_8005A33C", "func_8008E7A8", "func_800AC56C", "func_800EFCC8", "func_8015289C", "func_80087B48", "func_80087C78" ]

@@ -1,0 +1,52 @@
+# Local tools and IDE state
+.tools/
+.venv-splat/
+.claude/
+.codex/
+.claudemem/
+.vscode/
+
+# The separate PC-version project and its generated viewer/export data
+/openxg2/
+/findings/extreme-g-2/outputs/OpenXG2/
+/findings/
+
+# Local builds and runtime copies
+**/build/
+**/build-*/
+/xg2.exe
+/app/build/
+/xg2_data/
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.o
+*.a
+
+# ROMs and generated binary/decomp intermediates
+*.n64
+*.z64
+*.v64
+*.elf
+*.bin
+*.dmp
+
+# Captures and runtime diagnostics
+*.bmp
+*.ppm
+*.log
+*.out
+*.err
+camcollision.log
+
+# Generated local extraction/cache folders
+/xg2_assets/
+/extracted/
+/_archive/
+/m2c/
+
+# PC-version extraction/decoder helpers
+/tools/pcb_export_full.cpp
+/tools/pcb_*.py

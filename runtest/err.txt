@@ -1,0 +1,76 @@
+../RecompOutput/boot_code.c: In function 'func_8005A33C':
+../RecompOutput/boot_code.c:30925:13: error: label 'L_8005A588' used but not defined
+30925 |             goto L_8005A588;
+      |             ^~~~
+../RecompOutput/boot_code.c:30903:13: error: label 'L_8005A700' used but not defined
+30903 |             goto L_8005A700;
+      |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_8008E7A8':
+../RecompOutput/boot_code.c:153636:13: error: label 'L_8008E98C' used but not defined
+153636 |             goto L_8008E98C;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800AC56C':
+../RecompOutput/boot_code.c:213780:13: error: label 'L_800ACD50' used but not defined
+213780 |             goto L_800ACD50;
+       |             ^~~~
+../RecompOutput/boot_code.c:213754:13: error: label 'L_800AD114' used but not defined
+213754 |             goto L_800AD114;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800ECCDC':
+../RecompOutput/boot_code.c:328446:13: error: label 'L_800ECDB0' used but not defined
+328446 |             goto L_800ECDB0;
+       |             ^~~~
+../RecompOutput/boot_code.c:328433:13: error: label 'L_800ECD90' used but not defined
+328433 |             goto L_800ECD90;
+       |             ^~~~
+../RecompOutput/boot_code.c:328419:13: error: label 'L_800ED0F8' used but not defined
+328419 |             goto L_800ED0F8;
+       |             ^~~~
+../RecompOutput/boot_code.c:328401:13: error: label 'L_800ED10C' used but not defined
+328401 |             goto L_800ED10C;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800EDCEC':
+../RecompOutput/boot_code.c:330846:13: error: label 'L_800EDF1C' used but not defined
+330846 |             goto L_800EDF1C;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800EEDC4':
+../RecompOutput/boot_code.c:333429:13: error: label 'L_800EF3C4' used but not defined
+333429 |             goto L_800EF3C4;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800EFAB4':
+../RecompOutput/boot_code.c:335166:13: error: label 'L_800EFC84' used but not defined
+335166 |             goto L_800EFC84;
+       |             ^~~~
+../RecompOutput/boot_code.c:335152:13: error: label 'L_800EFC94' used but not defined
+335152 |             goto L_800EFC94;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800EFCC8':
+../RecompOutput/boot_code.c:335560:13: error: label 'L_800EFE34' used but not defined
+335560 |             goto L_800EFE34;
+       |             ^~~~
+../RecompOutput/boot_code.c:335512:13: error: label 'L_800EFE30' used but not defined
+335512 |             goto L_800EFE30;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800F02B4':
+../RecompOutput/boot_code.c:336472:13: error: label 'L_800F0354' used but not defined
+336472 |             goto L_800F0354;
+       |             ^~~~
+../RecompOutput/boot_code.c:336438:13: error: label 'L_800F0300' used but not defined
+336438 |             goto L_800F0300;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800F035C':
+../RecompOutput/boot_code.c:336776:13: error: label 'L_800F05D0' used but not defined
+336776 |             goto L_800F05D0;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800F1B64':
+../RecompOutput/boot_code.c:340992:13: error: label 'L_800F1BE4' used but not defined
+340992 |             goto L_800F1BE4;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_800F1D3C':
+../RecompOutput/boot_code.c:342303:13: error: label 'L_800F245C' used but not defined
+342303 |             goto L_800F245C;
+       |             ^~~~
+../RecompOutput/boot_code.c: In function 'func_8015289C':
+../RecompOutput/boot_code.c:490550:17: error: label 'L_801530BC' used but not defined
+490550 |                 goto L_801530BC;
+       |                 ^~~~

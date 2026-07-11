@@ -1,0 +1,23 @@
+name: XG2 main code (decompressed boot block)
+sha1: 583997292d1c5d0fef0f47d8bcc3abf55a2c9980
+options:
+  basename: bootcode
+  target_path: extracted/boot_code.bin
+  base_path: .
+  platform: n64
+  compiler: KMC
+  asm_path: asm_code
+  ld_script_path: bootcode.ld
+  find_file_boundaries: True
+  disassemble_all: True
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+    - bootcode_syms.txt
+segments:
+  - name: bootcode
+    type: code
+    start: 0x0
+    vram: 0x8004BA20
+    subsegments:
+      - [0x0, asm]
+  - [0x4AB20]
