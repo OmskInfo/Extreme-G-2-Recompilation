@@ -157,7 +157,7 @@ git commit -m "net: version semantic LAN menu protocol"
   `xg2_menu_sync_receive`, `xg2_menu_sync_observe`, and
   `xg2_menu_sync_can_start`.
 
-- [ ] **Step 1: Write `MenuSyncSelfTest.c` with failing cases**
+- [x] **Step 1: Write `MenuSyncSelfTest.c` with failing cases**
 
 Cover duplicate suppression, ordered acknowledgments, desync recovery,
 independent bikes, and the ready barrier:
@@ -189,14 +189,14 @@ static void start_requires_matching_revision_and_both_ready(void)
 }
 ```
 
-- [ ] **Step 2: Run the self-test build and verify it fails**
+- [x] **Step 2: Run the self-test build and verify it fails**
 
 Run the compiler command that Task 2 adds to `build_mod_lab.ps1`.
 
 Expected: compilation fails because `menu_sync.h` and its functions do not
 exist.
 
-- [ ] **Step 3: Implement the pure state machine**
+- [x] **Step 3: Implement the pure state machine**
 
 Define bounded state and explicit outcomes in `menu_sync.h`:
 
@@ -248,7 +248,7 @@ Validation rejects screens above `XG2_MENU_LOADING`, events above
 `XG2_MENU_EVENT_BACK`, cursors at or above 32, bike IDs at or above 26,
 AI counts above 6, and laps outside 1 through 99.
 
-- [ ] **Step 4: Add and execute the self-test in `build_mod_lab.ps1`**
+- [x] **Step 4: Add and execute the self-test in `build_mod_lab.ps1`**
 
 Compile `MenuSyncSelfTest.c menu_sync.c` as a console executable, run it, and
 throw when its exit code is nonzero. Expected output:
@@ -257,7 +257,7 @@ throw when its exit code is nonzero. Expected output:
 Menu synchronization self-test passed.
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add OpenXG2-ModLab/menu_sync.h OpenXG2-ModLab/menu_sync.c OpenXG2-ModLab/MenuSyncSelfTest.c OpenXG2-ModLab/build_mod_lab.ps1

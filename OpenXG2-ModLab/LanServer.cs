@@ -49,7 +49,9 @@ internal static class Wire
     internal const uint MenuEventRight = 2;
     internal const uint MenuLoading = 11;
     internal const uint MenuEventBack = 4;
-    internal const uint MenuCommandKnownMask = 3;
+    internal const uint MenuCommandResync = 1;
+    internal const uint MenuCommandStart = 2;
+    internal const uint MenuCommandKnownMask = MenuCommandResync | MenuCommandStart;
     internal const uint MaxCursor = 31;
     internal const uint MaxBikeId = 25;
     internal const uint MaxAiCount = 6;
@@ -499,6 +501,10 @@ internal sealed class Coordinator : IDisposable
             return RejectLobby("screen out of range", out reason);
         if (hostEvent > Wire.MenuEventBack)
             return RejectLobby("event out of range", out reason);
+        if ((hostEvent == 0) != (hostSequence == 0))
+            return RejectLobby("event/sequence mismatch", out reason);
+        if ((commandFlags & Wire.MenuCommandStart) != 0 && hostSequence != 0)
+            return RejectLobby("start combined with menu event", out reason);
         if (hostCursor > Wire.MaxCursor || guestCursor > Wire.MaxCursor)
             return RejectLobby("cursor out of range", out reason);
         if ((commandFlags & ~Wire.MenuCommandKnownMask) != 0)
@@ -509,8 +515,7 @@ internal sealed class Coordinator : IDisposable
             return RejectLobby("boolean out of range", out reason);
         if (aiCount > Wire.MaxAiCount || difficulty > Wire.MaxDifficulty)
             return RejectLobby("race setup out of range", out reason);
-        if (laps > 99 ||
-            (sender.Role == Wire.RoleHost && laps == 0 && hostScreen > Wire.MenuWaiting))
+        if (sender.Role == Wire.RoleHost && (laps == 0 || laps > 99))
             return RejectLobby("laps out of range", out reason);
         if (raceType > Wire.MaxRaceType || trackId > Wire.MaxTrackId ||
             routeId > Wire.MaxRouteId)
@@ -877,34 +882,46 @@ internal static class Program
 
         SendInvalidLobbyField(host, session, 8, Wire.LobbyHostScreenOffset, Wire.MenuLoading + 1);
         SendInvalidLobbyField(host, session, 9, Wire.LobbyHostEventOffset, Wire.MenuEventBack + 1);
-        SendInvalidLobbyField(host, session, 10, Wire.LobbyHostCursorOffset, Wire.MaxCursor + 1);
-        SendInvalidLobbyField(host, session, 11, Wire.LobbyCommandFlagsOffset,
+        byte[] eventWithoutSequence = CreateHostLobby(session, 10, 1);
+        Wire.WriteUInt32(eventWithoutSequence, Wire.LobbyHostEventOffset, Wire.MenuEventRight);
+        host.GetStream().Write(eventWithoutSequence, 0, eventWithoutSequence.Length);
+        byte[] sequenceWithoutEvent = CreateHostLobby(session, 11, 1);
+        Wire.WriteUInt32(sequenceWithoutEvent, Wire.LobbyHostEventSequenceOffset, 1);
+        host.GetStream().Write(sequenceWithoutEvent, 0, sequenceWithoutEvent.Length);
+        byte[] startWithEvent = CreateHostLobby(session, 12, 1);
+        Wire.WriteUInt32(startWithEvent, Wire.LobbyHostEventOffset, Wire.MenuEventRight);
+        Wire.WriteUInt32(startWithEvent, Wire.LobbyHostEventSequenceOffset, 1);
+        Wire.WriteUInt32(startWithEvent, Wire.LobbyCommandFlagsOffset, Wire.MenuCommandStart);
+        host.GetStream().Write(startWithEvent, 0, startWithEvent.Length);
+        SendInvalidLobbyField(host, session, 13, Wire.LobbyHostCursorOffset, Wire.MaxCursor + 1);
+        SendInvalidLobbyField(host, session, 14, Wire.LobbyCommandFlagsOffset,
             Wire.MenuCommandKnownMask + 1);
-        SendInvalidLobbyField(host, session, 12, Wire.LobbyBikeIdOffset, Wire.MaxBikeId + 1);
-        SendInvalidLobbyField(host, session, 13, Wire.LobbyReadyOffset, 2);
-        SendInvalidLobbyField(host, session, 14, Wire.LobbyAiEnabledOffset, 2);
-        SendInvalidLobbyField(host, session, 15, Wire.LobbyAiCountOffset, Wire.MaxAiCount + 1);
-        SendInvalidLobbyField(host, session, 16, Wire.LobbyDifficultyOffset,
+        SendInvalidLobbyField(host, session, 15, Wire.LobbyBikeIdOffset, Wire.MaxBikeId + 1);
+        SendInvalidLobbyField(host, session, 16, Wire.LobbyReadyOffset, 2);
+        SendInvalidLobbyField(host, session, 17, Wire.LobbyAiEnabledOffset, 2);
+        SendInvalidLobbyField(host, session, 18, Wire.LobbyAiCountOffset, Wire.MaxAiCount + 1);
+        SendInvalidLobbyField(host, session, 19, Wire.LobbyDifficultyOffset,
             Wire.MaxDifficulty + 1);
-        SendInvalidLobbyField(host, session, 17, Wire.LobbyLapsOffset, 100);
-        SendInvalidLobbyField(host, session, 18, Wire.LobbyRaceTypeOffset,
+        SendInvalidLobbyField(host, session, 20, Wire.LobbyLapsOffset, 0);
+        SendInvalidLobbyField(host, session, 21, Wire.LobbyLapsOffset, 100);
+        SendInvalidLobbyField(host, session, 22, Wire.LobbyRaceTypeOffset,
             Wire.MaxRaceType + 1);
-        SendInvalidLobbyField(host, session, 19, Wire.LobbyTrackIdOffset,
+        SendInvalidLobbyField(host, session, 23, Wire.LobbyTrackIdOffset,
             Wire.MaxTrackId + 1);
-        SendInvalidLobbyField(host, session, 20, Wire.LobbyRouteIdOffset,
+        SendInvalidLobbyField(host, session, 24, Wire.LobbyRouteIdOffset,
             Wire.MaxRouteId + 1);
 
-        byte[] wrongSession = CreateHostLobby(session + 1, 21, 1);
+        byte[] wrongSession = CreateHostLobby(session + 1, 25, 1);
         host.GetStream().Write(wrongSession, 0, wrongSession.Length);
 
-        byte[] wrongClient = CreateHostLobby(session, 22, 2);
+        byte[] wrongClient = CreateHostLobby(session, 26, 2);
         host.GetStream().Write(wrongClient, 0, wrongClient.Length);
 
-        byte[] hostForgedGuest = CreateHostLobby(session, 23, 1);
+        byte[] hostForgedGuest = CreateHostLobby(session, 27, 1);
         Wire.WriteUInt32(hostForgedGuest, Wire.LobbyGuestScreenOffset, Wire.MenuRaceType);
         host.GetStream().Write(hostForgedGuest, 0, hostForgedGuest.Length);
 
-        byte[] lobby = CreateHostLobby(session, 24, 1);
+        byte[] lobby = CreateHostLobby(session, 28, 1);
         Wire.WriteUInt32(lobby, Wire.LobbyHostScreenOffset, Wire.MenuRaceType);
         Wire.WriteUInt32(lobby, Wire.LobbyHostEventOffset, Wire.MenuEventRight);
         Wire.WriteUInt32(lobby, Wire.LobbyHostEventSequenceOffset, 7);
@@ -922,16 +939,16 @@ internal static class Program
             Wire.ReadUInt32(relayed, Wire.LobbySetupRevisionOffset) != 3)
             throw new InvalidOperationException("Semantic lobby relay failed.");
 
-        byte[] guestUnknown = CreateLobby(session, 25, 2);
+        byte[] guestUnknown = CreateLobby(session, 29, 2);
         guest.GetStream().Write(guestUnknown, 0, guestUnknown.Length);
 
-        byte[] guestForgery = CreateGuestLobby(session, 26, 2);
+        byte[] guestForgery = CreateGuestLobby(session, 30, 2);
         Wire.WriteUInt32(guestForgery, Wire.LobbyHostScreenOffset, Wire.MenuRaceType);
         guest.GetStream().Write(guestForgery, 0, guestForgery.Length);
         guest.GetStream().Flush();
         AssertNoPacket(host, "Guest-forged host fields were relayed.");
 
-        byte[] guestLobby = CreateGuestLobby(session, 27, 2);
+        byte[] guestLobby = CreateGuestLobby(session, 31, 2);
         Wire.WriteUInt32(guestLobby, Wire.LobbyGuestScreenOffset, 9);
         Wire.WriteUInt32(guestLobby, Wire.LobbyGuestCursorOffset, 4);
         Wire.WriteUInt32(guestLobby, Wire.LobbyGuestAckSequenceOffset, 7);
