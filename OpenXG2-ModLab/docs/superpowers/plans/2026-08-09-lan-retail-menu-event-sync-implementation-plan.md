@@ -46,7 +46,7 @@
 - Produces: `enum xg2_menu_screen`, `enum xg2_menu_event`, `enum xg2_menu_command_flags`.
 - Produces: `xg2_lobby_packet` protocol v2 consumed by all later tasks.
 
-- [ ] **Step 1: Define the semantic values and packet layout in `net_protocol.h`**
+- [x] **Step 1: Define the semantic values and packet layout in `net_protocol.h`**
 
 Use explicit values and retain `#pragma pack(push, 1)`:
 
@@ -110,7 +110,7 @@ typedef struct xg2_lobby_packet {
 } xg2_lobby_packet;
 ```
 
-- [ ] **Step 2: Update `LanServer.cs` wire constants and self-test packet offsets**
+- [x] **Step 2: Update `LanServer.cs` wire constants and self-test packet offsets**
 
 Set `Wire.Version` to `2`, `Wire.ModBuild` to `0x20260809`, and derive lobby offsets with named constants rather than anonymous numbers:
 
@@ -124,7 +124,7 @@ internal const int LobbySize = HeaderSize + (18 * 4);
 Extend `--self-test` to relay a lobby packet containing Race Type, Right,
 sequence 7, and revision 3, then assert the peer receives those exact values.
 
-- [ ] **Step 3: Build the coordinator and verify protocol mismatch rejection**
+- [x] **Step 3: Build the coordinator and verify protocol mismatch rejection**
 
 Run:
 
@@ -136,7 +136,7 @@ Run:
 Expected: exit code `0` and output ending with discovery, build checks, roles,
 lobby, and UDP relay working.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```powershell
 git add OpenXG2-ModLab/net_protocol.h OpenXG2-ModLab/LanServer.cs
