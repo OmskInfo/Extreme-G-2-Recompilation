@@ -1,0 +1,492 @@
+{
+  "accesses": [
+    {
+      "classification": "runtime-api",
+      "execution_notes": "Address/API plumbing; follow the caller before treating as a data read.",
+      "kind": "rom_base_arithmetic",
+      "line": 26,
+      "path": "N64ModernRuntime/librecomp/include/librecomp/addresses.hpp",
+      "text": "constexpr uint32_t rom_base = 0x10000000;"
+    },
+    {
+      "classification": "runtime-api",
+      "execution_notes": "Public runtime declaration; implementation/use is classified separately.",
+      "kind": "rom_file_load",
+      "line": 39,
+      "path": "N64ModernRuntime/librecomp/include/librecomp/game.hpp",
+      "text": "std::u8string stored_filename() const;"
+    },
+    {
+      "classification": "runtime-api",
+      "execution_notes": "Public runtime declaration; implementation/use is classified separately.",
+      "kind": "do_rom_read",
+      "line": 81,
+      "path": "N64ModernRuntime/librecomp/include/librecomp/game.hpp",
+      "text": "void do_rom_read(uint8_t* rdram, gpr ram_address, uint32_t physical_addr, size_t num_bytes);"
+    },
+    {
+      "classification": "runtime-api",
+      "execution_notes": "Public runtime declaration; implementation/use is classified separately.",
+      "kind": "do_rom_pio",
+      "line": 82,
+      "path": "N64ModernRuntime/librecomp/include/librecomp/game.hpp",
+      "text": "void do_rom_pio(uint8_t* rdram, gpr ram_address, uint32_t physical_addr);"
+    },
+    {
+      "classification": "runtime-conditional",
+      "execution_notes": "Mod validation/patching path; audit whether it executes in the no-mod build.",
+      "kind": "rom_vector_access",
+      "line": 1349,
+      "path": "N64ModernRuntime/librecomp/src/mods.cpp",
+      "text": "const uint32_t* func_words = reinterpret_cast<const uint32_t*>(rom.data() + function_out.rom);"
+    },
+    {
+      "classification": "runtime-conditional",
+      "execution_notes": "Mod validation/patching path; audit whether it executes in the no-mod build.",
+      "kind": "get_rom",
+      "line": 1573,
+      "path": "N64ModernRuntime/librecomp/src/mods.cpp",
+      "text": "decompressed_rom_data = game_entry.decompression_routine(recomp::get_rom());"
+    },
+    {
+      "classification": "runtime-conditional",
+      "execution_notes": "Mod validation/patching path; audit whether it executes in the no-mod build.",
+      "kind": "get_rom",
+      "line": 1579,
+      "path": "N64ModernRuntime/librecomp/src/mods.cpp",
+      "text": "decompressed_rom = recomp::get_rom();"
+    },
+    {
+      "classification": "runtime-conditional",
+      "execution_notes": "Mod validation/patching path; audit whether it executes in the no-mod build.",
+      "kind": "rom_file_load",
+      "line": 1652,
+      "path": "N64ModernRuntime/librecomp/src/mods.cpp",
+      "text": "std::vector<char> patch_data = mod.manifest.file_handle->read_file(std::string{ modpaths::rom_patch_path }, patch_exists);"
+    },
+    {
+      "classification": "runtime-conditional",
+      "execution_notes": "Mod validation/patching path; audit whether it executes in the no-mod build.",
+      "kind": "get_rom",
+      "line": 1661,
+      "path": "N64ModernRuntime/librecomp/src/mods.cpp",
+      "text": "auto patch_result = recomp::patcher::patch_rom(recomp::get_rom(), std::span{ reinterpret_cast<const uint8_t*>(patch_data.data()), patch_data.size() }, patched_rom);"
+    },
+    {
+      "classification": "runtime-conditional",
+      "execution_notes": "Mod validation/patching path; audit whether it executes in the no-mod build.",
+      "kind": "set_rom_contents",
+      "line": 1667,
+      "path": "N64ModernRuntime/librecomp/src/mods.cpp",
+      "text": "recomp::set_rom_contents(std::move(patched_rom));"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "is_rom_loaded",
+      "line": 16,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "bool recomp::is_rom_loaded() {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "set_rom_contents",
+      "line": 20,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "void recomp::set_rom_contents(std::vector<uint8_t>&& new_rom) {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "get_rom",
+      "line": 24,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "std::span<const uint8_t> recomp::get_rom() {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 45,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "handle->baseAddress = phys_to_k1(recomp::rom_base);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "do_rom_read",
+      "line": 64,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "void recomp::do_rom_read(uint8_t* rdram, gpr ram_address, uint32_t physical_addr, size_t num_bytes) {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 70,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "uint8_t* rom_addr = rom.data() + physical_addr - recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_vector_access",
+      "line": 70,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "uint8_t* rom_addr = rom.data() + physical_addr - recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "do_rom_pio",
+      "line": 77,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "void recomp::do_rom_pio(uint8_t* rdram, gpr ram_address, uint32_t physical_addr) {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 80,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "uint8_t* rom_addr = rom.data() + physical_addr - recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_vector_access",
+      "line": 80,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "uint8_t* rom_addr = rom.data() + physical_addr - recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 273,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "if (physical_addr >= recomp::rom_base) {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "do_rom_read",
+      "line": 275,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "recomp::do_rom_read(rdram, rdram_address, physical_addr, size);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 293,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "if (physical_addr >= recomp::rom_base) {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 316,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "uint32_t devAddr = ctx->r7 | recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "rom_base_arithmetic",
+      "line": 352,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "if (physical_addr > recomp::rom_base) {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "PI DMA/PIO cartridge service used by recompiled code.",
+      "kind": "do_rom_pio",
+      "line": 354,
+      "path": "N64ModernRuntime/librecomp/src/pi.cpp",
+      "text": "recomp::do_rom_pio(PASS_RDRAM dramAddr, physical_addr);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 63,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "std::u8string recomp::GameEntry::stored_filename() const {"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 186,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "std::vector stored_rom_data = read_file(config_path / game_entry.stored_filename());"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 190,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "std::filesystem::remove(config_path / game_entry.stored_filename());"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 218,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "std::vector<uint8_t> stored_rom_data = read_file(config_path / find_it->second.stored_filename());"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 222,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "std::filesystem::remove(config_path / find_it->second.stored_filename());"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "set_rom_contents",
+      "line": 226,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "recomp::set_rom_contents(std::move(stored_rom_data));"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 357,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "std::vector<uint8_t> rom_data = read_file(rom_path);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "rom_file_load",
+      "line": 396,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "write_file(config_path / game_entry.stored_filename(), rom_data);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "ROM lifecycle or PI initialization boundary.",
+      "kind": "do_rom_read",
+      "line": 492,
+      "path": "N64ModernRuntime/librecomp/src/recomp.cpp",
+      "text": "recomp::do_rom_read(rdram, entrypoint, 0x10001000, 0x100000);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_base_arithmetic",
+      "line": 113,
+      "path": "app/main.cpp",
+      "text": "uint32_t phys = (devAddr | recomp::rom_base) & 0x1FFFFFFF;   // mirror librecomp osPiStartDma"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_base_arithmetic",
+      "line": 114,
+      "path": "app/main.cpp",
+      "text": "uint32_t off  = phys - recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "get_rom",
+      "line": 115,
+      "path": "app/main.cpp",
+      "text": "auto romspan = recomp::get_rom();"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 126,
+      "path": "app/main.cpp",
+      "text": "printf(\"%02X%02X%02X%02X %02X%02X%02X%02X\", romspan[off],romspan[off+1],romspan[off+2],romspan[off+3],"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 127,
+      "path": "app/main.cpp",
+      "text": "romspan[off+4],romspan[off+5],romspan[off+6],romspan[off+7]);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 132,
+      "path": "app/main.cpp",
+      "text": "for (uint32_t i = 0; i < size; i++) MEM_B(i, dramAddr) = romspan[off + i];"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_base_arithmetic",
+      "line": 158,
+      "path": "app/main.cpp",
+      "text": "uint32_t phys = (devAddr | recomp::rom_base) & 0x1FFFFFFF;   // mirror the game's (devAddr|romBase)&0x1FFFFFFF"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_base_arithmetic",
+      "line": 159,
+      "path": "app/main.cpp",
+      "text": "uint32_t off  = phys - recomp::rom_base;"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "get_rom",
+      "line": 160,
+      "path": "app/main.cpp",
+      "text": "auto romspan = recomp::get_rom();"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 165,
+      "path": "app/main.cpp",
+      "text": "printf(\"%02X%02X%02X%02X\", romspan[off],romspan[off+1],romspan[off+2],romspan[off+3]);"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 175,
+      "path": "app/main.cpp",
+      "text": "for (uint32_t i = 0; i < size; i++) MEM_B(i, dramAddr) = romspan[off + i];"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "get_rom",
+      "line": 314,
+      "path": "app/main.cpp",
+      "text": "{ auto romspan = recomp::get_rom(); s.use_rom=1; s.rom=romspan.data()+off; s.comp_len=(uint32_t)(romspan.size()-off); }"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "get_rom",
+      "line": 344,
+      "path": "app/main.cpp",
+      "text": "auto romspan = recomp::get_rom();"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 352,
+      "path": "app/main.cpp",
+      "text": "for (uint32_t i = 0; i < copy; i++) MEM_B(i, d) = romspan[off + i];"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 360,
+      "path": "app/main.cpp",
+      "text": "printf(\"\\n[strsrc] romspan[off..+15]:        \");"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Game-specific PI/asset bridge or decompression path.",
+      "kind": "rom_vector_access",
+      "line": 361,
+      "path": "app/main.cpp",
+      "text": "for (int i = 0; i < 16; i++) printf(\" %02X\", romspan[off + i]);"
+    },
+    {
+      "classification": "diagnostics-only",
+      "execution_notes": "B1 header inspection; must not enable ROM fallback.",
+      "kind": "get_rom",
+      "line": 2769,
+      "path": "app/main.cpp",
+      "text": "auto romspan = recomp::get_rom();"
+    },
+    {
+      "classification": "diagnostics-only",
+      "execution_notes": "B1 header inspection; must not enable ROM fallback.",
+      "kind": "rom_vector_access",
+      "line": 2770,
+      "path": "app/main.cpp",
+      "text": "if (off < romspan.size()) { printf(\"  [b1 ROM hdr]:\"); for(int i=0;i<24;i++) printf(\" %02X\", romspan[off+i]); printf(\"\\n\"); }"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Application startup or ROM-backed initialization.",
+      "kind": "rom_file_load",
+      "line": 3716,
+      "path": "app/main.cpp",
+      "text": "std::vector<uint8_t> rom = read_all(\"xg2.z64\");"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Application startup or ROM-backed initialization.",
+      "kind": "rom_file_load",
+      "line": 3717,
+      "path": "app/main.cpp",
+      "text": "if (rom.empty()) { printf(\"cannot read xg2.z64\\n\"); return 1; }"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Application startup or ROM-backed initialization.",
+      "kind": "rom_vector_access",
+      "line": 3718,
+      "path": "app/main.cpp",
+      "text": "uint64_t hash = XXH3_64bits(rom.data(), rom.size());"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Application startup or ROM-backed initialization.",
+      "kind": "rom_file_load",
+      "line": 3720,
+      "path": "app/main.cpp",
+      "text": "{ std::ofstream o(\"xg2_data/xg2.z64\", std::ios::binary); o.write((char*)rom.data(), rom.size()); }"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Application startup or ROM-backed initialization.",
+      "kind": "rom_vector_access",
+      "line": 3720,
+      "path": "app/main.cpp",
+      "text": "{ std::ofstream o(\"xg2_data/xg2.z64\", std::ios::binary); o.write((char*)rom.data(), rom.size()); }"
+    },
+    {
+      "classification": "runtime-critical",
+      "execution_notes": "Application startup or ROM-backed initialization.",
+      "kind": "set_rom_contents",
+      "line": 3754,
+      "path": "app/main.cpp",
+      "text": "recomp::set_rom_contents(std::move(rom));"
+    }
+  ],
+  "ignored_parts": [
+    ".git",
+    "build",
+    "build32",
+    "build64",
+    "thirdparty"
+  ],
+  "inventory_sha256": "493d0b9c147946a6097774aee5e9a78c2c57f43c16ee2f35eb826a3745657c7e",
+  "repository_root": "C:\\Users\\pi\\game",
+  "schema": "openxg2.rom-access-inventory.v1",
+  "source_roots": [
+    "app",
+    "N64ModernRuntime/librecomp/include",
+    "N64ModernRuntime/librecomp/src",
+    "RecompOutput"
+  ]
+}
