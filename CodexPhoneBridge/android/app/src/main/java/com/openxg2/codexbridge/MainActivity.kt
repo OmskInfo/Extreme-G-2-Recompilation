@@ -4,11 +4,13 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -30,6 +32,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var pairCode: EditText
     private lateinit var taskId: EditText
     private lateinit var message: EditText
+    private lateinit var rootScroll: ScrollView
     private lateinit var conversation: LinearLayout
     private lateinit var connectionDot: TextView
     private lateinit var connectionLabel: TextView
@@ -56,15 +59,28 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun buildUi(): View {
-        val root = ScrollView(this).apply {
+        rootScroll = ScrollView(this).apply {
             isFillViewport = true
             setBackgroundColor(screen)
+            setOnApplyWindowInsetsListener { _, insets ->
+                val keyboardHeight = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    insets.getInsets(WindowInsets.Type.ime()).bottom
+                } else {
+                    insets.systemWindowInsetBottom
+                }
+                setPadding(0, 0, 0, keyboardHeight)
+                if (keyboardHeight > 0) {
+                    postDelayed({ fullScroll(View.FOCUS_DOWN) }, 80)
+                }
+                insets
+            }
         }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(14), dp(18), dp(28))
         }
-        root.addView(content, ViewGroup.LayoutParams(-1, -2))
+        rootScroll.addView(content, ViewGroup.LayoutParams(-1, -2))
+        rootScroll.requestApplyInsets()
 
         content.addView(buildHeader())
         content.addView(sectionLabel("BRIDGE CONNECTION"))
@@ -75,7 +91,7 @@ class MainActivity : AppCompatActivity() {
         content.addView(buildConversationCard())
         content.addView(buildComposer())
 
-        return root
+        return rootScroll
     }
 
     private fun buildHeader(): View {
@@ -169,6 +185,13 @@ class MainActivity : AppCompatActivity() {
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
             setPadding(dp(13), dp(12), dp(13), dp(12))
             background = rounded(fieldColor, lineColor, 12)
+        }
+        message.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                rootScroll.postDelayed({
+                    rootScroll.smoothScrollTo(0, rootScroll.getChildAt(0).height)
+                }, 180)
+            }
         }
         card.addView(message, LinearLayout.LayoutParams(-1, -2))
         val send = actionButton("Send reply", cyan) { sendReply() }
