@@ -161,6 +161,14 @@ export class TaskStore {
     return rows.map(mapTask);
   }
 
+  updateTask(taskId: string, status: TaskStatus, latestResponse?: string): void {
+    this.database.prepare(`
+      UPDATE tasks
+      SET status = ?, updated_at = ?, latest_response = COALESCE(?, latest_response)
+      WHERE id = ?
+    `).run(status, Date.now(), latestResponse ?? null, taskId);
+  }
+
   saveDevice(device: DeviceRecord): void {
     this.database.prepare(`
       INSERT INTO devices(id, name, token_hash, paired_at, revoked_at)

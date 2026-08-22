@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createApi } from "./api.js";
 import { PairingManager } from "./auth.js";
 import { FakeTaskAdapter } from "./adapters/fake.js";
+import { CodexTaskAdapter } from "./adapters/codex.js";
 import { EventHub } from "./events.js";
 import { TaskStore } from "./store.js";
 
@@ -23,7 +24,9 @@ export function createBridgeServer(options: BridgeServerOptions = {}): Server {
   mkdirSync(dirname(databasePath), { recursive: true });
   const store = TaskStore.open(databasePath);
   const events = new EventHub(store);
-  const adapter = new FakeTaskAdapter(store, events);
+  const adapter = process.env.OPENXG2_BRIDGE_ADAPTER === "codex"
+    ? new CodexTaskAdapter(store, events)
+    : new FakeTaskAdapter(store, events);
   const pairing = new PairingManager(store);
   const server = createApi({ store, pairing, adapter, events });
   const host = options.host ?? process.env.OPENXG2_BRIDGE_HOST ?? "127.0.0.1";

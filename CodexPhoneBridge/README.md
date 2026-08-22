@@ -29,7 +29,7 @@ The first endpoint is available only on the local machine at `http://127.0.0.1:8
 
 ## Android client
 
-The native Android client lives in `android/`. It pairs with the bridge, displays task history and live events, and sends replies and commands. Set its bridge URL to the PC's Tailscale address, for example `http://100.x.y.z:8787`, after starting the bridge. During local testing, use `http://127.0.0.1:8787` from an emulator or `http://<PC-LAN-IP>:8787` from a physical phone.
+The native Android client lives in `android/`. It pairs with the bridge, displays task history and live events, and sends replies and commands. Set its bridge URL to the HTTPS address printed by Tailscale Serve after starting the bridge. During local testing, use `http://127.0.0.1:8787` from an emulator.
 
 The APK contains no credentials and the bridge remains private. The production setup will use Tailscale Serve rather than a router port-forward.
 
@@ -44,3 +44,15 @@ The APK contains no credentials and the bridge remains private. The production s
 The current APK intentionally uses the fake task adapter to validate the phone protocol. It is not yet connected to the desktop Codex conversation; the next adapter will use the supported Codex SDK/local app-server path and keep API credentials on the PC.
 
 If the phone loses its saved token, use a newly printed pairing code. Pairing with that fresh code revokes the previous phone token and keeps exactly one active device.
+
+## Real Codex adapter
+
+The real adapter is opt-in. It starts or resumes a Codex SDK thread on the PC and streams its structured events to the phone:
+
+```powershell
+$env:OPENXG2_BRIDGE_ADAPTER = 'codex'
+$env:OPENXG2_CODEX_WORKSPACE = 'C:\Users\pi\game\OpenXG2-Recomp'
+.\tools\start-bridge.ps1
+```
+
+Set `OPENXG2_CODEX_THREAD_ID` to resume an existing Codex session, or omit it to start a new one. The Codex CLI must already be authenticated on the PC. The phone bridge does not control the current desktop Codex window; it uses the supported SDK thread path.
