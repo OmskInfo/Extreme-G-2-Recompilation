@@ -38,6 +38,7 @@ public sealed class MainForm : Form
         Font = new Font(FontFamily.GenericMonospace, 9f)
     };
     private BridgeFacts facts = BridgeFacts.Empty("fake");
+    private bool attachedToExternalBridge;
     private bool closing;
 
     public MainForm()
@@ -193,6 +194,22 @@ public sealed class MainForm : Form
         try
         {
             settingsStore.Save(settings);
+
+            if (await BridgeProcessRunner.IsHealthyAsync(settings.Port, lifetime.Token))
+            {
+                attachedToExternalBridge = true;
+                facts = BridgeFacts.Empty(settings.Adapter) with
+                {
+                    ListeningUrl = $"http://127.0.0.1:{settings.Port}"
+                };
+                AppendLog($"A healthy bridge is already running on port {settings.Port}; attached without starting a duplicate.", BridgeLogSeverity.Info);
+                processStatusLabel.Text = "Attached";
+                UpdateFacts();
+                UpdateButtons(true);
+                return;
+            }
+
+            attachedToExternalBridge = false;
             facts = BridgeFacts.Empty(settings.Adapter);
             UpdateFacts();
             AppendLog("Starting bridge child process.", BridgeLogSeverity.Info);
@@ -208,6 +225,16 @@ public sealed class MainForm : Form
 
     private async Task StopBridgeAsync()
     {
+        if (attachedToExternalBridge)
+        {
+            AppendLog("Detached from the existing bridge. The bridge process was left running.", BridgeLogSeverity.Info);
+            attachedToExternalBridge = false;
+            processStatusLabel.Text = "Stopped";
+            UpdateFacts();
+            UpdateButtons(false);
+            return;
+        }
+
         AppendLog("Stopping bridge child process.", BridgeLogSeverity.Info);
         await runner.StopAsync();
         UpdateButtons(false);
@@ -246,6 +273,7 @@ public sealed class MainForm : Form
         BeginInvoke(() =>
         {
             AppendLog($"Bridge process exited with code {exitCode?.ToString() ?? "unknown"}.", exitCode is 0 or null ? BridgeLogSeverity.Info : BridgeLogSeverity.Error);
+            attachedToExternalBridge = false;
             processStatusLabel.Text = exitCode is 0 ? "Stopped" : $"Exited ({exitCode})";
             UpdateButtons(false);
         });
@@ -272,7 +300,8 @@ public sealed class MainForm : Form
     {
         startButton.Enabled = !running;
         stopButton.Enabled = running;
-        restartButton.Enabled = running;
+        stopButton.Text = attachedToExternalBridge ? "Detach" : "Stop";
+        restartButton.Enabled = running && !attachedToExternalBridge;
         adapterComboBox.Enabled = !running;
         portSpinner.Enabled = !running;
         bridgeDirectoryTextBox.Enabled = !running;

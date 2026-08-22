@@ -62,6 +62,30 @@ public sealed class BridgeProcessRunner : IDisposable
         return null;
     }
 
+    public static async Task<bool> IsHealthyAsync(int port, CancellationToken cancellationToken)
+    {
+        using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(1.5) };
+        try
+        {
+            using var response = await client.GetAsync($"http://127.0.0.1:{port}/api/v1/health", cancellationToken).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode)
+            {
+                return false;
+            }
+
+            var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+            return body.Contains("codex-phone-bridge", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+        catch (TaskCanceledException)
+        {
+            return false;
+        }
+    }
+
     public static Dictionary<string, string> BuildEnvironment(HostSettings settings)
     {
         var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
