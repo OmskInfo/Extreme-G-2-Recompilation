@@ -62,7 +62,7 @@ class BridgeClient {
                             line.startsWith("data: ") -> data = line.removePrefix("data: ")
                             line.isEmpty() && data.isNotEmpty() -> {
                                 val item = JSONObject(data)
-                                onEvent(BridgeEvent(item.getLong("sequence"), eventName, item.getString("payload")))
+                                onEvent(parseEvent(item, eventName))
                                 eventName = "message"
                                 data = ""
                             }
@@ -103,8 +103,11 @@ class BridgeClient {
 
     private fun parseEvents(events: JSONArray): List<BridgeEvent> = (0 until events.length()).map { index ->
         val item = events.getJSONObject(index)
-        BridgeEvent(item.getLong("sequence"), item.getString("type"), item.getString("payload"))
+        parseEvent(item, item.getString("type"))
     }
+
+    private fun parseEvent(item: JSONObject, fallbackType: String): BridgeEvent =
+        BridgeEvent(item.getLong("sequence"), item.optString("type", fallbackType), item.opt("payload")?.toString() ?: "")
 
     private fun escape(value: String): String = JSONObject.quote(value).removeSurrounding("\"")
 }
