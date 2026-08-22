@@ -19,7 +19,7 @@ export interface BridgeServerOptions {
 }
 
 export function createBridgeServer(options: BridgeServerOptions = {}): Server {
-  const databasePath = options.databasePath ?? join(dirname(fileURLToPath(import.meta.url)), "..", ".data", "bridge.sqlite");
+  const databasePath = options.databasePath ?? process.env.OPENXG2_BRIDGE_DB ?? join(dirname(fileURLToPath(import.meta.url)), "..", ".data", "bridge.sqlite");
   mkdirSync(dirname(databasePath), { recursive: true });
   const store = TaskStore.open(databasePath);
   const events = new EventHub(store);

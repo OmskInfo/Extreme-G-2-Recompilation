@@ -13,6 +13,7 @@ import java.util.concurrent.Executors
 class MainActivity : AppCompatActivity() {
     private val client = BridgeClient()
     private val worker = Executors.newSingleThreadExecutor()
+    private val preferences by lazy { getSharedPreferences("bridge", MODE_PRIVATE) }
     private lateinit var baseUrl: EditText
     private lateinit var pairCode: EditText
     private lateinit var taskId: EditText
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        client.setToken(preferences.getString("token", null))
         setContentView(buildUi())
     }
 
@@ -36,7 +38,7 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(TextView(this).apply { text = "CODEX PHONE BRIDGE"; textSize = 22f })
         root.addView(TextView(this).apply { text = "Use the PC's Tailscale address or localhost while testing." })
-        baseUrl = field("Bridge URL", "http://100.x.x.x:8787")
+        baseUrl = field("Bridge URL", preferences.getString("baseUrl", "https://your-machine.tailnet.ts.net") ?: "https://your-machine.tailnet.ts.net")
         pairCode = field("6-digit pairing code")
         root.addView(baseUrl)
         root.addView(pairCode)
@@ -63,7 +65,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun pairAndLoad() = runAction {
         val code = pairCode.text.toString().trim()
-        if (code.isNotEmpty()) client.setToken(client.pair(url(), code))
+        preferences.edit().putString("baseUrl", url()).apply()
+        if (code.isNotEmpty()) {
+            val token = client.pair(url(), code)
+            client.setToken(token)
+            preferences.edit().putString("token", token).apply()
+        }
         val tasks = client.listTasks(url())
         tasks.firstOrNull()?.let { taskId.setText(it.id); client.history(url(), it.id).forEach(::showEvent); client.stream(url(), it.id, 0, ::showEvent) }
         "Loaded ${tasks.size} task(s)"
