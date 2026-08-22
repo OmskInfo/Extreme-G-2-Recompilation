@@ -1,0 +1,205 @@
+using System.Diagnostics;
+
+namespace CodexBridgeHost;
+
+public sealed class BridgeProcessRunner : IDisposable
+{
+    private Process? process;
+    private readonly object gate = new();
+
+    public bool IsRunning
+    {
+        get
+        {
+            lock (gate)
+            {
+                return process is { HasExited: false };
+            }
+        }
+    }
+
+    public Process? OwnedProcess
+    {
+        get
+        {
+            lock (gate)
+            {
+                return process;
+            }
+        }
+    }
+
+    public static string? Validate(HostSettings settings)
+    {
+        if (!Directory.Exists(settings.BridgeDirectory))
+        {
+            return $"Bridge directory does not exist: {settings.BridgeDirectory}";
+        }
+
+        if (!File.Exists(Path.Combine(settings.BridgeDirectory, "package.json")) ||
+            !Directory.Exists(Path.Combine(settings.BridgeDirectory, "src")))
+        {
+            return "Bridge directory must contain package.json and src.";
+        }
+
+        if (settings.Port is < 1 or > 65535)
+        {
+            return "Port must be between 1 and 65535.";
+        }
+
+        if (!string.Equals(settings.Adapter, "fake", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(settings.Adapter, "codex", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Adapter must be fake or codex.";
+        }
+
+        return null;
+    }
+
+    public static Dictionary<string, string> BuildEnvironment(HostSettings settings)
+    {
+        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["OPENXG2_BRIDGE_HOST"] = "127.0.0.1",
+            ["OPENXG2_BRIDGE_PORT"] = settings.Port.ToString(),
+            ["OPENXG2_BRIDGE_DB"] = Path.Combine(settings.BridgeDirectory, "data", "bridge.sqlite"),
+            ["OPENXG2_BRIDGE_ADAPTER"] = settings.Adapter.ToLowerInvariant()
+        };
+
+        if (values["OPENXG2_BRIDGE_ADAPTER"] == "codex" && !string.IsNullOrWhiteSpace(settings.CodexWorkspace))
+        {
+            values["OPENXG2_CODEX_WORKSPACE"] = settings.CodexWorkspace;
+        }
+
+        return values;
+    }
+
+    public Task StartAsync(
+        HostSettings settings,
+        Action<string> onOutput,
+        Action<string> onError,
+        Action<int?> onExit,
+        CancellationToken cancellationToken)
+    {
+        var validation = Validate(settings);
+        if (validation is not null)
+        {
+            throw new InvalidOperationException(validation);
+        }
+
+        lock (gate)
+        {
+            if (process is { HasExited: false })
+            {
+                throw new InvalidOperationException("The bridge is already running under this host.");
+            }
+
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = "node.exe",
+                WorkingDirectory = settings.BridgeDirectory,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+            startInfo.ArgumentList.Add("--import");
+            startInfo.ArgumentList.Add("tsx");
+            startInfo.ArgumentList.Add("src/index.ts");
+            foreach (var pair in BuildEnvironment(settings))
+            {
+                startInfo.Environment[pair.Key] = pair.Value;
+            }
+
+            var owned = new Process { StartInfo = startInfo, EnableRaisingEvents = true };
+            owned.OutputDataReceived += (_, args) =>
+            {
+                if (args.Data is not null)
+                {
+                    onOutput(args.Data);
+                }
+            };
+            owned.ErrorDataReceived += (_, args) =>
+            {
+                if (args.Data is not null)
+                {
+                    onError(args.Data);
+                }
+            };
+            owned.Exited += (_, _) =>
+            {
+                int? exitCode = null;
+                try
+                {
+                    exitCode = owned.ExitCode;
+                }
+                catch (InvalidOperationException)
+                {
+                }
+                onExit(exitCode);
+            };
+
+            if (!owned.Start())
+            {
+                owned.Dispose();
+                throw new InvalidOperationException("npm.cmd could not be started.");
+            }
+
+            owned.BeginOutputReadLine();
+            owned.BeginErrorReadLine();
+            process = owned;
+            cancellationToken.Register(() => _ = StopAsync());
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public async Task StopAsync()
+    {
+        Process? owned;
+        lock (gate)
+        {
+            owned = process;
+        }
+
+        if (owned is null || owned.HasExited)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!owned.WaitForExit(2500))
+            {
+                owned.Kill(entireProcessTree: true);
+                await owned.WaitForExitAsync().ConfigureAwait(false);
+            }
+        }
+        catch (InvalidOperationException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        Process? owned;
+        lock (gate)
+        {
+            owned = process;
+            process = null;
+        }
+
+        if (owned is { HasExited: false })
+        {
+            try
+            {
+                owned.Kill(entireProcessTree: true);
+                owned.WaitForExit(1500);
+            }
+            catch (InvalidOperationException)
+            {
+            }
+        }
+        owned?.Dispose();
+    }
+}

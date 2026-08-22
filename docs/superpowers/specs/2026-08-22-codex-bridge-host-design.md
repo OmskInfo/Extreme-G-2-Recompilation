@@ -38,7 +38,7 @@ Controls that require a running process remain disabled until Start succeeds. St
    - `OPENXG2_BRIDGE_DB=<bridge directory>\data\bridge.sqlite`
    - `OPENXG2_BRIDGE_ADAPTER=fake` or `codex`
    - `OPENXG2_CODEX_WORKSPACE=<workspace>` only for Codex mode
-4. Start `npm.cmd run dev` with the bridge directory as the working directory and `UseShellExecute=false`.
+4. Start the existing bridge entry point directly as `node.exe --import tsx src/index.ts` with the bridge directory as the working directory and `UseShellExecute=false`. Directly owning the Node server avoids leaving an orphan behind the `cmd.exe`/`npm.cmd` wrapper chain.
 5. Read stdout and stderr asynchronously and marshal each line to the UI thread.
 6. Parse the known bridge lines:
    - `listening on http://...` sets the listening URL.

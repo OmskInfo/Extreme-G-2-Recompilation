@@ -77,3 +77,21 @@ The dependency-free monitor checks can be run with:
 ```powershell
 dotnet run --project .\desktop-monitor-tests\desktop-monitor-tests.csproj
 ```
+
+## Windows bridge host
+
+The native host window starts and supervises the existing Node bridge. It is the easiest way to run the bridge without leaving a PowerShell console open:
+
+```powershell
+.\tools\run-bridge-host.ps1
+```
+
+In the host window, choose `Fake` for a safe protocol test or `Codex` when intentionally connecting the bridge to a Codex workspace. Press **Start**, then copy the displayed six-digit pairing code into the desktop monitor or Android app. The host shows the listening URL, task ID, adapter, stdout/stderr, and child-process exit status. **Stop** and **Restart** affect only the bridge process started by that host window.
+
+The **Tailscale Serve** button is optional and enabled only when `tailscale.exe` is available. The bridge remains bound to `127.0.0.1`; Tailscale provides the private route without router port forwarding. The original `tools\start-bridge.ps1` script remains available for console use.
+
+Host checks can be run with:
+
+```powershell
+dotnet run --project .\bridge-host-tests\bridge-host-tests.csproj
+```

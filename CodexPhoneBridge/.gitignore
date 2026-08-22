@@ -9,6 +9,11 @@ desktop-monitor/**/obj/
 desktop-monitor/**/publish/
 desktop-monitor-tests/**/bin/
 desktop-monitor-tests/**/obj/
+bridge-host/**/bin/
+bridge-host/**/obj/
+bridge-host/**/publish/
+bridge-host-tests/**/bin/
+bridge-host-tests/**/obj/
 android/.gradle/
 android/build/
 android/app/build/

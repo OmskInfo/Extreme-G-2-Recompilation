@@ -4,7 +4,7 @@
 
 **Goal:** Add a native WinForms host window that supervises the existing Node CodexPhoneBridge process and exposes its pairing code, configuration, logs, and lifecycle without changing the bridge API.
 
-**Architecture:** The host is a separate C# process under `CodexPhoneBridge/bridge-host`. It launches `npm.cmd run dev` with a controlled environment, reads stdout/stderr asynchronously, parses known bridge facts, and owns only the child process it started. It does not reimplement the bridge or share secrets with the monitor.
+**Architecture:** The host is a separate C# process under `CodexPhoneBridge/bridge-host`. It launches the existing bridge entry point as `node.exe --import tsx src/index.ts` with a controlled environment, reads stdout/stderr asynchronously, parses known bridge facts, and owns only the child process it started. It does not reimplement the bridge or share secrets with the monitor.
 
 **Tech Stack:** C# 12, .NET 8 Windows Forms, `System.Diagnostics.Process`, `System.Text.Json`, Windows DPAPI-free preference storage, PowerShell scripts.
 
@@ -86,7 +86,7 @@ Assert that ports outside `1..65535`, missing bridge directories, and adapters o
 
 - [ ] **Step 2: Implement `BridgeProcessRunner`**
 
-Validate `package.json` and `src` before creating `ProcessStartInfo`. Start `npm.cmd` with arguments `run dev`, `WorkingDirectory` set to the bridge directory, `UseShellExecute=false`, `RedirectStandardOutput=true`, `RedirectStandardError=true`, and `CreateNoWindow=true`. Set host, port, DB, and adapter variables exactly as described in the design. Expose async stdout/stderr readers and process exit once.
+Validate `package.json` and `src` before creating `ProcessStartInfo`. Start `node.exe` with arguments `--import tsx src/index.ts`, `WorkingDirectory` set to the bridge directory, `UseShellExecute=false`, `RedirectStandardOutput=true`, `RedirectStandardError=true`, and `CreateNoWindow=true`. Set host, port, DB, and adapter variables exactly as described in the design. Expose async stdout/stderr readers and process exit once.
 
 - [ ] **Step 3: Implement settings persistence**
 
