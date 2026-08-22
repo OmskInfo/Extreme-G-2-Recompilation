@@ -1,6 +1,9 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 
+export { TaskStore } from "./store.js";
+export type { CommandRecord, EventRecord, TaskRecord, TaskStatus } from "./store.js";
+
 export interface BridgeServerOptions {
   host?: string;
   port?: number;
