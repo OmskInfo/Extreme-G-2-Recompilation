@@ -42,3 +42,5 @@ The APK contains no credentials and the bridge remains private. The production s
 5. Enter the six-digit pairing code printed by the bridge, then tap **Pair / Refresh tasks**.
 
 The current APK intentionally uses the fake task adapter to validate the phone protocol. It is not yet connected to the desktop Codex conversation; the next adapter will use the supported Codex SDK/local app-server path and keep API credentials on the PC.
+
+If the phone loses its saved token, use a newly printed pairing code. Pairing with that fresh code revokes the previous phone token and keeps exactly one active device.

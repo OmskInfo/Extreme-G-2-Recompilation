@@ -94,3 +94,21 @@ test("unpaired requests are rejected", async () => {
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("a fresh pairing code replaces a lost phone token", () => {
+  const directory = mkdtempSync(join(tmpdir(), "codex-phone-bridge-"));
+  const store = TaskStore.open(join(directory, "bridge.db"));
+  try {
+    const pairing = new PairingManager(store);
+    const first = pairing.beginPairing();
+    const firstToken = pairing.pair(first.code, "old phone").token;
+    const second = pairing.beginPairing();
+    const secondToken = pairing.pair(second.code, "new phone").token;
+    assert.notEqual(firstToken, secondToken);
+    assert.equal(pairing.authenticate(firstToken), null);
+    assert.equal(pairing.authenticate(secondToken)?.name, "new phone");
+  } finally {
+    store.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

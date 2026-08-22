@@ -168,6 +168,12 @@ export class TaskStore {
     `).run(device.id, device.name, device.tokenHash, device.pairedAt, device.revokedAt);
   }
 
+  revokeActiveDevice(): void {
+    this.database.prepare(`
+      UPDATE devices SET revoked_at = ? WHERE revoked_at IS NULL
+    `).run(Date.now());
+  }
+
   getActiveDevice(): DeviceRecord | null {
     const row = this.database.prepare(`
       SELECT id, name, token_hash, paired_at, revoked_at

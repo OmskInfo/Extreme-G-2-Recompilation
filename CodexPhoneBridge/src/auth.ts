@@ -23,9 +23,9 @@ export class PairingManager {
     if (!pending || pending.expiresAt < Date.now() || pending.code !== code) {
       throw new Error("invalid_pairing");
     }
-    if (this.store.getActiveDevice()) {
-      throw new Error("device_already_paired");
-    }
+    // A fresh code is displayed locally by the bridge, so it is the explicit
+    // recovery path when the phone lost its saved token.
+    this.store.revokeActiveDevice();
 
     const token = randomBytes(32).toString("base64url");
     const device: DeviceRecord = {
