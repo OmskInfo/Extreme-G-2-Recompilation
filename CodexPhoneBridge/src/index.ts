@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 export { TaskStore } from "./store.js";
 export type { CommandRecord, DeviceRecord, EventRecord, TaskRecord, TaskStatus } from "./store.js";
+export { EventHub } from "./events.js";
 
 export interface BridgeServerOptions {
   host?: string;

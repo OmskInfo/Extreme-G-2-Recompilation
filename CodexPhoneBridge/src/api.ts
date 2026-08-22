@@ -2,6 +2,7 @@ import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { createServer } from "node:http";
 import type { BridgeCommand, TaskAdapter } from "./adapters/types.js";
 import { PairingManager } from "./auth.js";
+import { EventHub } from "./events.js";
 import { TaskStore } from "./store.js";
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -11,6 +12,7 @@ export interface ApiOptions {
   store: TaskStore;
   pairing: PairingManager;
   adapter: TaskAdapter;
+  events?: EventHub;
 }
 
 export function createApi(options: ApiOptions): Server {
@@ -78,6 +80,10 @@ async function dispatch(options: ApiOptions, request: IncomingMessage, response:
   }
 
   if (request.method === "GET" && segments.length === 5 && segments[4] === "events") {
+    if (options.events) {
+      options.events.subscribe(taskId, Number(url.searchParams.get("after") ?? "0"), response);
+      return;
+    }
     sendJson(response, 200, {
       events: options.store.listEventsAfter(taskId, Number(url.searchParams.get("after") ?? "0"))
     });
