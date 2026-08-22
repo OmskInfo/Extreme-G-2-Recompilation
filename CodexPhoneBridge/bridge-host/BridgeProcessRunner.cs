@@ -53,6 +53,12 @@ public sealed class BridgeProcessRunner : IDisposable
             return "Adapter must be fake or codex.";
         }
 
+        if (string.Equals(settings.Adapter, "codex", StringComparison.OrdinalIgnoreCase) &&
+            !Directory.Exists(settings.CodexWorkspace))
+        {
+            return $"Codex workspace does not exist: {settings.CodexWorkspace}";
+        }
+
         return null;
     }
 
@@ -77,6 +83,12 @@ public sealed class BridgeProcessRunner : IDisposable
             if (codexPath is not null)
             {
                 values["OPENXG2_CODEX_PATH"] = codexPath;
+                var codexDirectory = Path.GetDirectoryName(codexPath);
+                if (!string.IsNullOrWhiteSpace(codexDirectory))
+                {
+                    var inheritedPath = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+                    values["PATH"] = string.Join(Path.PathSeparator, codexDirectory, inheritedPath);
+                }
             }
         }
 

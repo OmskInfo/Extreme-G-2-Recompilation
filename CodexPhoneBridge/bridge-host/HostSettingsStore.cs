@@ -50,11 +50,20 @@ public sealed class HostSettingsStore
         File.Move(temporary, path, overwrite: true);
     }
 
-    private static HostSettings Normalize(HostSettings settings) => settings with
+    private static HostSettings Normalize(HostSettings settings)
     {
-        BridgeDirectory = settings.BridgeDirectory.Trim(),
-        Adapter = settings.Adapter.Trim().ToLowerInvariant(),
-        CodexWorkspace = settings.CodexWorkspace.Trim(),
-        MonitorPath = settings.MonitorPath.Trim()
-    };
+        var workspace = settings.CodexWorkspace.Trim();
+        if (!Directory.Exists(workspace) && Directory.Exists(HostSettings.DefaultCodexWorkspace))
+        {
+            workspace = HostSettings.DefaultCodexWorkspace;
+        }
+
+        return settings with
+        {
+            BridgeDirectory = settings.BridgeDirectory.Trim(),
+            Adapter = settings.Adapter.Trim().ToLowerInvariant(),
+            CodexWorkspace = workspace,
+            MonitorPath = settings.MonitorPath.Trim()
+        };
+    }
 }

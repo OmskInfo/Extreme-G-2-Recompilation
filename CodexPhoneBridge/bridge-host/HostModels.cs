@@ -7,11 +7,24 @@ public sealed record HostSettings(
     string CodexWorkspace,
     string MonitorPath)
 {
+    public static string DefaultCodexWorkspace
+    {
+        get
+        {
+            var candidates = new[]
+            {
+                @"D:\game\OpenXG2-Recomp",
+                @"C:\Users\pi\game\OpenXG2-Recomp"
+            };
+            return candidates.FirstOrDefault(Directory.Exists) ?? candidates[0];
+        }
+    }
+
     public static HostSettings Defaults => new(
         @"C:\Users\pi\game\CodexPhoneBridge",
         8787,
         "fake",
-        @"C:\Users\pi\game\OpenXG2-Recomp",
+        DefaultCodexWorkspace,
         "");
 }
 

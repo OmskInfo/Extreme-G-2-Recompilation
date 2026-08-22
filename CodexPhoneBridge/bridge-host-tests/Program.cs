@@ -54,6 +54,7 @@ static void ValidatesSettings()
     Assert(BridgeProcessRunner.Validate(new HostSettings(@"C:\missing", 8787, "fake", "", "")) != null, "missing directory should fail");
     Assert(BridgeProcessRunner.Validate(new HostSettings(@"C:\", 0, "fake", "", "")) != null, "invalid port should fail");
     Assert(BridgeProcessRunner.Validate(new HostSettings(@"C:\", 8787, "other", "", "")) != null, "invalid adapter should fail");
+    Assert(BridgeProcessRunner.Validate(new HostSettings(@"C:\", 8787, "codex", @"C:\missing-workspace", "")) != null, "missing Codex workspace should fail");
 }
 
 static void BuildsFakeEnvironment()
@@ -73,15 +74,17 @@ static void AddsCodexPath()
     Assert(environment["OPENXG2_CODEX_WORKSPACE"] == @"C:\workspace", "Codex workspace should be passed");
     Assert(environment.ContainsKey("OPENXG2_CODEX_PATH"), "Codex executable should be detected from PATH");
     Assert(File.Exists(environment["OPENXG2_CODEX_PATH"]), "detected Codex executable should exist");
+    Assert(environment["PATH"].StartsWith(Path.GetDirectoryName(environment["OPENXG2_CODEX_PATH"]) + Path.PathSeparator, StringComparison.OrdinalIgnoreCase), "Codex directory should be first on PATH");
 }
 
 static void RoundTripsSettings()
 {
     var path = Path.Combine(Path.GetTempPath(), "codex-bridge-host-test-" + Guid.NewGuid() + ".json");
+    var existingWorkspace = Directory.GetCurrentDirectory();
     try
     {
         var store = new HostSettingsStore(path);
-        var expected = new HostSettings(@"C:\bridge", 9010, "codex", @"C:\workspace", "monitor.exe");
+        var expected = new HostSettings(existingWorkspace, 9010, "codex", existingWorkspace, "monitor.exe");
         store.Save(expected);
         var actual = store.Load();
         Assert(actual == expected, "settings should round-trip");
