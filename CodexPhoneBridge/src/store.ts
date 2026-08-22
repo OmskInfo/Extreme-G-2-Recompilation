@@ -35,6 +35,14 @@ export interface CommandRecord {
   createdAt: number;
 }
 
+export interface DeviceRecord {
+  id: string;
+  name: string;
+  tokenHash: string;
+  pairedAt: number;
+  revokedAt: number | null;
+}
+
 interface TaskRow {
   id: string;
   status: TaskStatus;
@@ -58,6 +66,14 @@ interface CommandRow {
   command: string;
   result: string;
   created_at: number;
+}
+
+interface DeviceRow {
+  id: string;
+  name: string;
+  token_hash: string;
+  paired_at: number;
+  revoked_at: number | null;
 }
 
 export class TaskStore {
@@ -96,6 +112,13 @@ export class TaskStore {
         result TEXT NOT NULL,
         created_at INTEGER NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS devices (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        token_hash TEXT NOT NULL UNIQUE,
+        paired_at INTEGER NOT NULL,
+        revoked_at INTEGER
+      );
       CREATE INDEX IF NOT EXISTS events_task_sequence
         ON events(task_id, sequence);
     `);
@@ -128,6 +151,37 @@ export class TaskStore {
       FROM tasks WHERE id = ?
     `).get(taskId) as unknown as TaskRow | undefined;
     return row ? mapTask(row) : null;
+  }
+
+  listTasks(): TaskRecord[] {
+    const rows = this.database.prepare(`
+      SELECT id, status, created_at, updated_at, latest_response
+      FROM tasks ORDER BY updated_at DESC
+    `).all() as unknown as TaskRow[];
+    return rows.map(mapTask);
+  }
+
+  saveDevice(device: DeviceRecord): void {
+    this.database.prepare(`
+      INSERT INTO devices(id, name, token_hash, paired_at, revoked_at)
+      VALUES (?, ?, ?, ?, ?)
+    `).run(device.id, device.name, device.tokenHash, device.pairedAt, device.revokedAt);
+  }
+
+  getActiveDevice(): DeviceRecord | null {
+    const row = this.database.prepare(`
+      SELECT id, name, token_hash, paired_at, revoked_at
+      FROM devices WHERE revoked_at IS NULL ORDER BY paired_at DESC LIMIT 1
+    `).get() as unknown as DeviceRow | undefined;
+    return row ? mapDevice(row) : null;
+  }
+
+  getDeviceByTokenHash(tokenHash: string): DeviceRecord | null {
+    const row = this.database.prepare(`
+      SELECT id, name, token_hash, paired_at, revoked_at
+      FROM devices WHERE token_hash = ?
+    `).get(tokenHash) as unknown as DeviceRow | undefined;
+    return row ? mapDevice(row) : null;
   }
 
   appendEvent(taskId: string, type: string, payload: unknown, idempotencyKey: string): EventRecord {
@@ -230,6 +284,16 @@ function mapCommand(row: CommandRow): CommandRecord {
     command: row.command,
     result: JSON.parse(row.result) as unknown,
     createdAt: row.created_at
+  };
+}
+
+function mapDevice(row: DeviceRow): DeviceRecord {
+  return {
+    id: row.id,
+    name: row.name,
+    tokenHash: row.token_hash,
+    pairedAt: row.paired_at,
+    revokedAt: row.revoked_at
   };
 }
 
