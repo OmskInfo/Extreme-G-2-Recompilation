@@ -43,7 +43,7 @@ The APK contains no credentials and the bridge remains private. The production s
 
 The current APK intentionally uses the fake task adapter to validate the phone protocol. It is not yet connected to the desktop Codex conversation; the next adapter will use the supported Codex SDK/local app-server path and keep API credentials on the PC.
 
-If the phone loses its saved token, use a newly printed pairing code. Pairing with that fresh code revokes the previous phone token and keeps exactly one active device.
+If the app reports `HTTP 401` or "Authorization expired", enter the current six-digit code and tap **Pair / Refresh tasks**. The app clears its stale token and pairs again automatically. Pairing with a fresh code revokes the previous phone token and keeps exactly one active device.
 
 ## Real Codex adapter
 

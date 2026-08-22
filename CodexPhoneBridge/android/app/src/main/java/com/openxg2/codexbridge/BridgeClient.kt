@@ -13,15 +13,18 @@ import java.util.UUID
 
 data class BridgeTask(val id: String, val status: String, val updatedAt: String)
 data class BridgeEvent(val sequence: Long, val type: String, val payload: String)
+class BridgeHttpException(val statusCode: Int, val responseBody: String) : RuntimeException("HTTP $statusCode: $responseBody")
 
 class BridgeClient {
     private val executor = Executors.newCachedThreadPool()
     private var token: String? = null
 
     fun setToken(value: String?) { token = value }
+    fun clearToken() { token = null }
 
     fun pair(baseUrl: String, code: String): String {
-        val response = request(baseUrl, "POST", "/api/v1/pair", "{\"code\":\"${escape(code)}\"}")
+        val deviceName = "Android ${android.os.Build.MODEL ?: "phone"}"
+        val response = request(baseUrl, "POST", "/api/v1/pair", "{\"code\":\"${escape(code)}\",\"deviceName\":\"${escape(deviceName)}\"}")
         return JSONObject(response).getString("token")
     }
 
@@ -48,7 +51,7 @@ class BridgeClient {
 
     fun stream(baseUrl: String, taskId: String, after: Long, onEvent: (BridgeEvent) -> Unit) {
         executor.submit {
-            val connection = open(baseUrl, "GET", "/api/v1/tasks/$taskId/stream?after=$after")
+            val connection = open(baseUrl, "GET", "/api/v1/tasks/$taskId/events?after=$after")
             try {
                 BufferedReader(InputStreamReader(connection.inputStream, StandardCharsets.UTF_8)).use { reader ->
                     var eventName = "message"
@@ -81,7 +84,7 @@ class BridgeClient {
             }
             val stream = if (connection.responseCode in 200..299) connection.inputStream else connection.errorStream
             val response = BufferedReader(InputStreamReader(stream, StandardCharsets.UTF_8)).readText()
-            if (connection.responseCode !in 200..299) error("HTTP ${connection.responseCode}: $response")
+            if (connection.responseCode !in 200..299) throw BridgeHttpException(connection.responseCode, response)
             return response
         } finally { connection.disconnect() }
     }
@@ -91,7 +94,7 @@ class BridgeClient {
         val connection = URL("$normalized$path").openConnection() as HttpURLConnection
         connection.requestMethod = method
         connection.connectTimeout = 8000
-        connection.readTimeout = if (path.contains("/stream")) 0 else 12000
+        connection.readTimeout = if (path.contains("/events")) 0 else 12000
         connection.setRequestProperty("Accept", "application/json")
         connection.setRequestProperty("Content-Type", "application/json")
         token?.let { connection.setRequestProperty("Authorization", "Bearer $it") }

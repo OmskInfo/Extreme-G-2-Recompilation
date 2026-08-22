@@ -65,22 +65,38 @@ class MainActivity : AppCompatActivity() {
 
     private fun pairAndLoad() = runAction {
         preferences.edit().putString("baseUrl", url()).apply()
-        val savedToken = preferences.getString("token", null)
-        if (savedToken == null) {
+        val tasks = try {
+            client.listTasks(url())
+        } catch (error: BridgeHttpException) {
+            if (error.statusCode != 401) throw error
+            client.clearToken()
+            preferences.edit().remove("token").apply()
             val code = pairCode.text.toString().trim()
-            require(code.isNotEmpty()) { "Enter the pairing code for the first connection." }
+            require(code.length == 6) { "Saved pairing expired. Enter the current six-digit pairing code from the bridge host." }
             val token = client.pair(url(), code)
             client.setToken(token)
             preferences.edit().putString("token", token).apply()
+            client.listTasks(url())
         }
-        val tasks = client.listTasks(url())
         tasks.firstOrNull()?.let { taskId.setText(it.id); client.history(url(), it.id).forEach(::showEvent); client.stream(url(), it.id, 0, ::showEvent) }
         "Loaded ${tasks.size} task(s)"
     }
 
     private fun runAction(action: () -> String) {
         worker.submit {
-            try { showText(action()) } catch (error: Throwable) { showText("Error: ${error.message}") }
+            try {
+                showText(action())
+            } catch (error: BridgeHttpException) {
+                if (error.statusCode == 401) {
+                    client.clearToken()
+                    preferences.edit().remove("token").apply()
+                    showText("Authorization expired. Enter the current six-digit pairing code and tap Pair / Refresh tasks.")
+                } else {
+                    showText("Error: ${error.message}")
+                }
+            } catch (error: Throwable) {
+                showText("Error: ${error.message}")
+            }
         }
     }
 
