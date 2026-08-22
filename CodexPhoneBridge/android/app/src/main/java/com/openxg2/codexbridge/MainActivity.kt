@@ -64,9 +64,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun pairAndLoad() = runAction {
-        val code = pairCode.text.toString().trim()
         preferences.edit().putString("baseUrl", url()).apply()
-        if (code.isNotEmpty()) {
+        val savedToken = preferences.getString("token", null)
+        if (savedToken == null) {
+            val code = pairCode.text.toString().trim()
+            require(code.isNotEmpty()) { "Enter the pairing code for the first connection." }
             val token = client.pair(url(), code)
             client.setToken(token)
             preferences.edit().putString("token", token).apply()
