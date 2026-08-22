@@ -26,3 +26,19 @@ npm run dev
 ```
 
 The first endpoint is available only on the local machine at `http://127.0.0.1:8787/api/v1/health`.
+
+## Android client
+
+The native Android client lives in `android/`. It pairs with the bridge, displays task history and live events, and sends replies and commands. Set its bridge URL to the PC's Tailscale address, for example `http://100.x.y.z:8787`, after starting the bridge. During local testing, use `http://127.0.0.1:8787` from an emulator or `http://<PC-LAN-IP>:8787` from a physical phone.
+
+The APK contains no credentials and the bridge remains private. The production setup will use Tailscale Serve rather than a router port-forward.
+
+## First phone test
+
+1. From this directory, run `.\tools\start-bridge.ps1`.
+2. Install [app-debug.apk](android/app/build/outputs/apk/debug/app-debug.apk) on the Android phone.
+3. Install and sign in to Tailscale on both devices. The bridge still binds only to `127.0.0.1`.
+4. In another PowerShell window, run `.\tools\serve-bridge.ps1` and copy the HTTPS URL shown by `tailscale serve status` into the app.
+5. Enter the six-digit pairing code printed by the bridge, then tap **Pair / Refresh tasks**.
+
+The current APK intentionally uses the fake task adapter to validate the phone protocol. It is not yet connected to the desktop Codex conversation; the next adapter will use the supported Codex SDK/local app-server path and keep API credentials on the PC.

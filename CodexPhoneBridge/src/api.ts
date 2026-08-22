@@ -32,7 +32,7 @@ async function dispatch(options: ApiOptions, request: IncomingMessage, response:
   const segments = url.pathname.split("/").filter(Boolean);
 
   if (request.method === "GET" && url.pathname === "/api/v1/health") {
-    sendJson(response, 200, { ok: true, service: "codex-phone-bridge" });
+    sendJson(response, 200, { ok: true, service: "codex-phone-bridge", version: "0.1.0" });
     return;
   }
 

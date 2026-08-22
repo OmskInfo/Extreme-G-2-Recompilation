@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.CodexPhoneBridge" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#4f46e5</item>
+        <item name="android:navigationBarColor">#10131a</item>
+        <item name="android:statusBarColor">#10131a</item>
+    </style>
+</resources>
