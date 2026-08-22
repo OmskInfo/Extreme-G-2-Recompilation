@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Server } from "node:http";
 import { fileURLToPath } from "node:url";
@@ -31,8 +31,20 @@ export function createBridgeServer(options: BridgeServerOptions = {}): Server {
   const server = createApi({ store, pairing, adapter, events });
   const host = options.host ?? process.env.OPENXG2_BRIDGE_HOST ?? "127.0.0.1";
   const port = options.port ?? Number(process.env.OPENXG2_BRIDGE_PORT ?? 8787);
+  const pidPath = process.env.OPENXG2_BRIDGE_PID ?? join(dirname(databasePath), "bridge.pid");
+
+  const clearPidFile = (): void => {
+    try {
+      if (existsSync(pidPath) && readFileSync(pidPath, "utf8").trim() === String(process.pid)) {
+        unlinkSync(pidPath);
+      }
+    } catch {
+      // The bridge is already shutting down; a stale pid file is harmless.
+    }
+  };
 
   server.on("listening", () => {
+    writeFileSync(pidPath, `${process.pid}\n`, "utf8");
     const address = server.address();
     if (address && typeof address !== "string") {
       const pairingCode = pairing.beginPairing();
@@ -41,7 +53,10 @@ export function createBridgeServer(options: BridgeServerOptions = {}): Server {
       console.log(`Task id: ${adapter.task.id}`);
     }
   });
-  server.on("close", () => store.close());
+  server.on("close", () => {
+    clearPidFile();
+    store.close();
+  });
   server.listen(port, host);
   return server;
 }

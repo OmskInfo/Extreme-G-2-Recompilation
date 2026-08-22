@@ -86,6 +86,103 @@ public sealed class BridgeProcessRunner : IDisposable
         }
     }
 
+    public static async Task<int?> FindBridgeProcessIdAsync(HostSettings settings, CancellationToken cancellationToken)
+    {
+        var pidPath = Path.Combine(settings.BridgeDirectory, "data", "bridge.pid");
+        if (int.TryParse(ReadTextFile(pidPath), out var pid) && IsNodeProcess(pid))
+        {
+            return pid;
+        }
+
+        var processId = await FindListeningProcessIdAsync(settings.Port, cancellationToken).ConfigureAwait(false);
+        return processId is not null && IsNodeProcess(processId.Value) ? processId : null;
+    }
+
+    public static async Task<bool> StopExternalAsync(HostSettings settings, CancellationToken cancellationToken)
+    {
+        var processId = await FindBridgeProcessIdAsync(settings, cancellationToken).ConfigureAwait(false);
+        if (processId is null || processId.Value == Environment.ProcessId)
+        {
+            return false;
+        }
+
+        try
+        {
+            using var bridge = Process.GetProcessById(processId.Value);
+            bridge.Kill(entireProcessTree: true);
+            await bridge.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            return true;
+        }
+        catch (ArgumentException)
+        {
+            return true;
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
+    private static string ReadTextFile(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? File.ReadAllText(path).Trim() : string.Empty;
+        }
+        catch (IOException)
+        {
+            return string.Empty;
+        }
+    }
+
+    private static bool IsNodeProcess(int processId)
+    {
+        try
+        {
+            using var process = Process.GetProcessById(processId);
+            return process.ProcessName.Equals("node", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    private static async Task<int?> FindListeningProcessIdAsync(int port, CancellationToken cancellationToken)
+    {
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = "netstat.exe",
+            Arguments = "-ano -p tcp",
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            CreateNoWindow = true
+        };
+        using var process = Process.Start(startInfo);
+        if (process is null)
+        {
+            return null;
+        }
+
+        var output = await process.StandardOutput.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+        await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+        var suffix = $":{port}";
+        foreach (var line in output.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var columns = line.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (columns.Length >= 5 &&
+                columns[0].Equals("TCP", StringComparison.OrdinalIgnoreCase) &&
+                columns[1].EndsWith(suffix, StringComparison.OrdinalIgnoreCase) &&
+                columns[3].Equals("LISTENING", StringComparison.OrdinalIgnoreCase) &&
+                int.TryParse(columns[4], out var processId))
+            {
+                return processId;
+            }
+        }
+
+        return null;
+    }
+
     public static Dictionary<string, string> BuildEnvironment(HostSettings settings)
     {
         var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -93,6 +190,7 @@ public sealed class BridgeProcessRunner : IDisposable
             ["OPENXG2_BRIDGE_HOST"] = "127.0.0.1",
             ["OPENXG2_BRIDGE_PORT"] = settings.Port.ToString(),
             ["OPENXG2_BRIDGE_DB"] = Path.Combine(settings.BridgeDirectory, "data", "bridge.sqlite"),
+            ["OPENXG2_BRIDGE_PID"] = Path.Combine(settings.BridgeDirectory, "data", "bridge.pid"),
             ["OPENXG2_BRIDGE_ADAPTER"] = settings.Adapter.ToLowerInvariant()
         };
 

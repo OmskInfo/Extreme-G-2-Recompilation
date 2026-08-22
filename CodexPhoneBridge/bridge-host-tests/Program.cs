@@ -64,6 +64,7 @@ static void BuildsFakeEnvironment()
     Assert(environment["OPENXG2_BRIDGE_HOST"] == "127.0.0.1", "host should be local");
     Assert(environment["OPENXG2_BRIDGE_PORT"] == "9000", "port should be passed");
     Assert(environment["OPENXG2_BRIDGE_ADAPTER"] == "fake", "fake adapter should be passed");
+    Assert(environment["OPENXG2_BRIDGE_PID"] == Path.Combine(settings.BridgeDirectory, "data", "bridge.pid"), "pid path should be passed");
     Assert(!environment.ContainsKey("OPENXG2_CODEX_WORKSPACE"), "fake mode should omit Codex workspace");
 }
 

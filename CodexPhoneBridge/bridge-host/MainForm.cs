@@ -227,9 +227,13 @@ public sealed class MainForm : Form
     {
         if (attachedToExternalBridge)
         {
-            AppendLog("Detached from the existing bridge. The bridge process was left running.", BridgeLogSeverity.Info);
+            AppendLog("Stopping the existing bridge process.", BridgeLogSeverity.Info);
+            var stopped = await BridgeProcessRunner.StopExternalAsync(ReadSettings(), lifetime.Token);
             attachedToExternalBridge = false;
-            processStatusLabel.Text = "Stopped";
+            processStatusLabel.Text = stopped ? "Stopped" : "Still running";
+            AppendLog(
+                stopped ? "Existing bridge stopped and its port can be reused." : "Could not identify the bridge process; it was left running.",
+                stopped ? BridgeLogSeverity.Info : BridgeLogSeverity.Error);
             UpdateFacts();
             UpdateButtons(false);
             return;

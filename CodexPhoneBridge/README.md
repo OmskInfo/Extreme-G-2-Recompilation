@@ -86,7 +86,9 @@ The native host window starts and supervises the existing Node bridge. It is the
 .\tools\run-bridge-host.ps1
 ```
 
-In the host window, choose `Fake` for a safe protocol test or `Codex` when intentionally connecting the bridge to a Codex workspace. Press **Start**, then copy the displayed six-digit pairing code into the desktop monitor or Android app. In Codex mode, the host automatically passes the first codex.exe found on its PATH as OPENXG2_CODEX_PATH. The host shows the listening URL, task ID, adapter, stdout/stderr, and child-process exit status. **Stop** and **Restart** affect only the bridge process started by that host window.
+In the host window, choose `Fake` for a safe protocol test or `Codex` when intentionally connecting the bridge to a Codex workspace. Press **Start**, then copy the displayed six-digit pairing code into the desktop monitor or Android app. In Codex mode, the host automatically passes the first codex.exe found on its PATH as OPENXG2_CODEX_PATH. The host shows the listening URL, task ID, adapter, stdout/stderr, and child-process exit status.
+
+If the host finds an already-running healthy bridge on the selected port, it attaches to it instead of starting a duplicate. **Stop** then stops that existing Node bridge as well, using its bridge PID file or a guarded port-owner lookup, so the port is free for the next start.
 
 The **Tailscale Serve** button is optional and enabled only when `tailscale.exe` is available. The bridge remains bound to `127.0.0.1`; Tailscale provides the private route without router port forwarding. The original `tools\start-bridge.ps1` script remains available for console use.
 
