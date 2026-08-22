@@ -25,8 +25,8 @@
 - Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor\README.md`
 - Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor\BridgeModels.cs`
 - Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor\SseParser.cs`
-- Create: `C:\Users\pi\game\desktop-monitor-tests\SseParserTests.cs`
-- Create: `C:\Users\pi\game\desktop-monitor-tests\desktop-monitor-tests.csproj`
+- Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor-tests\Program.cs`
+- Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor-tests\desktop-monitor-tests.csproj`
 
 **Interfaces:**
 - `BridgeTask`: `Id`, `Status`, `CreatedAt`, `UpdatedAt`, `LatestResponse`.
@@ -59,7 +59,7 @@ public async Task JoinsMultilineDataUntilBlankLine()
 
 - [ ] **Step 2: Run the focused tests and verify the parser is absent**
 
-Run: `dotnet test C:\Users\pi\game\desktop-monitor-tests\desktop-monitor-tests.csproj`
+Run: `dotnet run --project C:\Users\pi\game\CodexPhoneBridge\desktop-monitor-tests\desktop-monitor-tests.csproj`
 
 Expected: the command fails to compile because `BridgeEvent`, `SseParser`, and `SseRecord` do not exist yet.
 
@@ -69,11 +69,11 @@ Use `System.Text.Json.JsonDocument` for thread ID extraction. Treat malformed JS
 
 - [ ] **Step 4: Run the focused tests and commit**
 
-Run: `dotnet test C:\Users\pi\game\desktop-monitor-tests\desktop-monitor-tests.csproj`
+Run: `dotnet run --project C:\Users\pi\game\CodexPhoneBridge\desktop-monitor-tests\desktop-monitor-tests.csproj`
 
 Expected: all parser tests pass.
 
-Commit: `git add docs/superpowers/plans/2026-08-22-codex-bridge-monitor-plan.md CodexPhoneBridge/desktop-monitor desktop-monitor-tests; git commit -m "feat: add bridge monitor event parser"`
+Commit: `git add docs/superpowers/plans/2026-08-22-codex-bridge-monitor-plan.md CodexPhoneBridge/desktop-monitor CodexPhoneBridge/desktop-monitor-tests; git commit -m "feat: add bridge monitor event parser"`
 
 ### Task 2: Build the authenticated bridge client
 
@@ -81,7 +81,7 @@ Commit: `git add docs/superpowers/plans/2026-08-22-codex-bridge-monitor-plan.md 
 - Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor\BridgeClient.cs`
 - Create: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor\ProtectedSettings.cs`
 - Modify: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor\BridgeModels.cs`
-- Test: `C:\Users\pi\game\desktop-monitor-tests\BridgeClientTests.cs`
+- Test: `C:\Users\pi\game\CodexPhoneBridge\desktop-monitor-tests\BridgeClientTests.cs`
 
 **Interfaces:**
 - `BridgeClient.CheckHealthAsync()` returns `BridgeHealth` with `Status`, `Version`, and `Adapter`.
@@ -96,15 +96,15 @@ Use an in-process `HttpMessageHandler` that returns JSON for health/pair and a s
 
 - [ ] **Step 2: Implement `BridgeClient` and DPAPI settings**
 
-Use `ProtectedData.Protect` and `ProtectedData.Unprotect` with `DataProtectionScope.CurrentUser`. Store settings at `%LOCALAPPDATA%\OpenXG2\CodexBridgeMonitor\settings.json`; write URL and encrypted token atomically through a temporary file and `File.Move(..., overwrite: true)`. A 401 clears the token, while 403 and 409 become actionable exceptions for the form.
+Use Windows DPAPI through `CryptProtectData` and `CryptUnprotectData` with the current Windows user. Store settings at `%LOCALAPPDATA%\OpenXG2\CodexBridgeMonitor\settings.json`; write URL and encrypted token atomically through a temporary file and `File.Move(..., overwrite: true)`. A 401 clears the token, while 403 and 409 become actionable exceptions for the form.
 
 - [ ] **Step 3: Run client tests and commit**
 
-Run: `dotnet test C:\Users\pi\game\desktop-monitor-tests\desktop-monitor-tests.csproj`
+Run: `dotnet run --project C:\Users\pi\game\CodexPhoneBridge\desktop-monitor-tests\desktop-monitor-tests.csproj`
 
 Expected: parser and client contract tests pass.
 
-Commit: `git add CodexPhoneBridge/desktop-monitor desktop-monitor-tests; git commit -m "feat: add authenticated bridge client"`
+Commit: `git add CodexPhoneBridge/desktop-monitor CodexPhoneBridge/desktop-monitor-tests; git commit -m "feat: add authenticated bridge client"`
 
 ### Task 3: Create the native WinForms window
 
