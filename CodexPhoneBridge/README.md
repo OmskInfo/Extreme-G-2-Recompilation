@@ -56,3 +56,24 @@ $env:OPENXG2_CODEX_WORKSPACE = 'C:\Users\pi\game\OpenXG2-Recomp'
 ```
 
 Set `OPENXG2_CODEX_THREAD_ID` to resume an existing Codex session, or omit it to start a new one. The Codex CLI must already be authenticated on the PC. The phone bridge does not control the current desktop Codex window; it uses the supported SDK thread path.
+
+## Windows monitor window
+
+The native WinForms monitor is a separate desktop companion. It uses the same bridge API as the Android client, so it does not scrape or inject into the Codex desktop UI. It is useful when the console or phone view hides the real `thread.started` event and thread ID.
+
+Build and launch it from this directory:
+
+```powershell
+.\tools\build-monitor.ps1
+.\tools\run-monitor.ps1 -BridgeUrl http://127.0.0.1:8787
+```
+
+The window checks health, pairs with the six-digit code, lists tasks, replays task history, and follows `/events` with an automatic reconnect cursor. When the real Codex adapter emits `thread.started`, its `thread_id` is shown in the read-only thread field and can be copied. The default fake adapter emits `fake task started` and is safe for testing the UI.
+
+The monitor stores only the bridge URL and a Windows-user DPAPI-protected device token at `%LOCALAPPDATA%\OpenXG2\CodexBridgeMonitor\settings.json`. It never stores an OpenAI key, Codex session secret, retail game file, or ROM.
+
+The dependency-free monitor checks can be run with:
+
+```powershell
+dotnet run --project .\desktop-monitor-tests\desktop-monitor-tests.csproj
+```
