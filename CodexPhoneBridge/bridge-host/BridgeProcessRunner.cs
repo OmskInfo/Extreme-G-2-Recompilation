@@ -71,7 +71,51 @@ public sealed class BridgeProcessRunner : IDisposable
             values["OPENXG2_CODEX_WORKSPACE"] = settings.CodexWorkspace;
         }
 
+        if (values["OPENXG2_BRIDGE_ADAPTER"] == "codex")
+        {
+            var codexPath = FindCodexExecutable();
+            if (codexPath is not null)
+            {
+                values["OPENXG2_CODEX_PATH"] = codexPath;
+            }
+        }
+
         return values;
+    }
+
+    private static string? FindCodexExecutable()
+    {
+        var configured = Environment.GetEnvironmentVariable("OPENXG2_CODEX_PATH");
+        if (!string.IsNullOrWhiteSpace(configured) && File.Exists(configured))
+        {
+            return configured;
+        }
+
+        var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var preferredPaths = new[]
+        {
+            Path.Combine(userProfile, ".codex", "plugins", ".plugin-appserver", "codex.exe"),
+            Path.Combine(userProfile, ".codex", ".sandbox-bin", "codex.exe")
+        };
+        foreach (var candidate in preferredPaths)
+        {
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        var path = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+        foreach (var directory in path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var candidate = Path.Combine(directory, "codex.exe");
+            if (File.Exists(candidate) && !candidate.Contains("\\WindowsApps\\", StringComparison.OrdinalIgnoreCase))
+            {
+                return candidate;
+            }
+        }
+
+        return null;
     }
 
     public Task StartAsync(

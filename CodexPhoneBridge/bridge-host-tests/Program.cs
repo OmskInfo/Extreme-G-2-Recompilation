@@ -7,6 +7,7 @@ var tests = new (string Name, Action Run)[]
     ("Flags operational errors", FlagsErrors),
     ("Validates settings", ValidatesSettings),
     ("Builds fake environment", BuildsFakeEnvironment),
+    ("Adds Codex path for Codex environment", AddsCodexPath),
     ("Round-trips settings", RoundTripsSettings)
 };
 
@@ -63,6 +64,15 @@ static void BuildsFakeEnvironment()
     Assert(environment["OPENXG2_BRIDGE_PORT"] == "9000", "port should be passed");
     Assert(environment["OPENXG2_BRIDGE_ADAPTER"] == "fake", "fake adapter should be passed");
     Assert(!environment.ContainsKey("OPENXG2_CODEX_WORKSPACE"), "fake mode should omit Codex workspace");
+}
+
+static void AddsCodexPath()
+{
+    var settings = new HostSettings(@"C:\bridge", 9000, "codex", @"C:\workspace", "");
+    var environment = BridgeProcessRunner.BuildEnvironment(settings);
+    Assert(environment["OPENXG2_CODEX_WORKSPACE"] == @"C:\workspace", "Codex workspace should be passed");
+    Assert(environment.ContainsKey("OPENXG2_CODEX_PATH"), "Codex executable should be detected from PATH");
+    Assert(File.Exists(environment["OPENXG2_CODEX_PATH"]), "detected Codex executable should exist");
 }
 
 static void RoundTripsSettings()
