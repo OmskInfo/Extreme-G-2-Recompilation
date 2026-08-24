@@ -17,6 +17,8 @@
 /xg2.exe
 /app/build/
 /xg2_data/
+/release/*.zip
+/release/Extreme-G-2-Recompilation-v*/
 *.dll
 *.exe
 *.pdb

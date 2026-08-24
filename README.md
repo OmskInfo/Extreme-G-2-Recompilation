@@ -93,8 +93,8 @@ virtual environment at `.venv-splat/`.
 Clone the repository and initialize the renderer/runtime dependencies:
 
 ```powershell
-git clone https://github.com/Darkluiside305/Extreme-G-2-Recompilation-.git
-cd Extreme-G-2-Recompilation-
+git clone https://github.com/Darkluiside305/Extreme-G-2-Recompilation.git
+cd Extreme-G-2-Recompilation
 git submodule update --init --recursive
 ```
 
@@ -129,6 +129,30 @@ ninja -C app/build
 If the project has not been configured yet, configure `RT64/build` and
 `app/build` with the local CMake/MinGW toolchain before running Ninja. Existing
 development checkouts already contain those configurations.
+
+## Portable Release Launcher
+
+Build the small native launcher separately from the game runtime:
+
+```powershell
+cmake -S launcher -B launcher/build -G Ninja `
+  -DCMAKE_CXX_COMPILER=C:/mingw64_parent/mingw64/bin/g++.exe
+cmake --build launcher/build --target extreme_g2_launcher extreme_g2_launcher_tests
+launcher/build/extreme_g2_launcher_tests.exe
+```
+
+Create the portable alpha package from the current runtime build:
+
+```powershell
+.\tools\package_extreme_g2_release.ps1
+```
+
+The package is written to
+`release/Extreme-G-2-Recompilation-v0.1.0-alpha.1.zip`. It contains the
+launcher, native recomp executable, required runtime DLLs, and generated code
+needed by the current build. It does not contain a ROM. Users extract the ZIP,
+run `Extreme-G 2 Launcher.exe`, select their supported USA ROM, and launch the
+game from there.
 
 The executable is:
 
