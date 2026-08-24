@@ -36,6 +36,25 @@ private extracted PC-version data.
 The separate PC-version reverse-engineering project is intentionally excluded.
 This repository is for the N64 recompilation only.
 
+## Alpha Launcher Scope
+
+The planned portable alpha launcher will let a user select a locally owned ROM,
+validate it, choose ROM-backed or extracted-cache mode, and start the native
+recompilation with the correct working directory and options. It is a launcher
+for the static recompilation, not an emulator and not a replacement for the
+original N64 hardware.
+
+The launcher and runtime support the specific Extreme-G 2 ROM revision used by
+this project. They do not accept arbitrary N64 ROMs. The current known-good
+development image is the 12 MiB USA image with SHA-256
+`7076BCD14BF4278DE8CEBE836C37AB48A3B74B21EC03AF32D54BC55BA9900D53`.
+The launcher will reject a different image with a clear compatibility error.
+
+The ROM, extracted cache, and copyrighted game assets will remain user-supplied
+and will not be included in the source repository or release archives. The
+first alpha package is intended to be a portable ZIP; an installer can follow
+after the launch and cache workflows are stable.
+
 ## Repository Layout
 
 ```text
