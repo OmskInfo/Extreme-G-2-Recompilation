@@ -1,6 +1,6 @@
 # Extreme-G 2 Recompilation
 
-OpenXG2 is a clean-room, native Windows recompilation of the Nintendo 64 version
+This project is a clean-room, native Windows recompilation of the Nintendo 64 version
 of Extreme-G 2 (1998). The original MIPS game code is statically recompiled to
 native C/C++, while RT64 provides the N64 graphics runtime and Vulkan renderer.
 This is not an emulator: game logic runs as native host code, with the original
@@ -58,7 +58,7 @@ after the launch and cache workflows are stable.
 ## Repository Layout
 
 ```text
-app/                 OpenXG2 host application and recomp integration code
+app/                 Extreme-G 2 host application and recomp integration code
 RecompOutput/        Generated recompiled game code and declarations
 .decomp/             Focused decompilation and camera/collision research
 N64ModernRuntime/    N64Recomp host runtime submodule
@@ -73,7 +73,7 @@ docs/screenshots/    README milestone screenshots
 RECOMP_FINDINGS.md   Full investigation log and technical notes
 ```
 
-The large `openxg2` PC project and PC-version output tree are not part of this
+The separate PC-version project and its output tree are not part of this
 repository.
 
 ## Requirements

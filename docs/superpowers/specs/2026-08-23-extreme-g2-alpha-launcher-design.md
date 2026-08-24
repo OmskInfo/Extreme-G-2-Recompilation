@@ -1,10 +1,10 @@
-# OpenXG2 Alpha ROM Launcher Design
+# Extreme-G 2 Alpha ROM Launcher Design
 
 **Date:** 2026-08-23
 
 ## Goal
 
-Create a small native Windows launcher for the N64 OpenXG2 recompilation. The
+Create a small native Windows launcher for the N64 Extreme-G 2 recompilation. The
 launcher must make the first public alpha easy to start while preserving the
 project's clean-room boundary: users provide their own ROM and assets, and the
 release contains only the launcher, native recomp executable, compatibility
@@ -56,7 +56,7 @@ allowed.
 The first alpha bundle is portable and has this shape:
 
 ```text
-OpenXG2 Launcher.exe
+Extreme-G 2 Launcher.exe
 xg2.exe
 runtime/                 native runtime DLLs and required support files
 README.txt
@@ -66,7 +66,7 @@ LICENSES/
 The launcher resolves the bundle root from its own executable path. It starts
 `xg2.exe` with that directory as the working directory, so a shortcut or a
 different current directory cannot break relative paths. User settings and
-launcher-owned normalized data are stored below `%LOCALAPPDATA%\\OpenXG2`.
+launcher-owned normalized data are stored below `%LOCALAPPDATA%\\Extreme-G-2`.
 
 The release ZIP must not contain a ROM, extracted copyrighted assets, private
 PC reverse-engineering output, debug captures, or development-only research
