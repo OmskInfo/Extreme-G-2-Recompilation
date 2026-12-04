@@ -47,6 +47,8 @@ MAP = {
     # choke point the PI manager calls). Custom bridge does the ROM->RDRAM transfer + posts the PI
     # event so the manager's normal flow completes for ALL DMAs. ABI: a0=dir,a1=devAddr,a2=dram,a3=size.
     # (func_8008E518=osEPiStartDma now runs UNCHANGED as recompiled code -> enqueues to the manager.)
+    'func_800866E8': 'osAiSetFrequency_recomp',     # reads __osViClock (0x80095288), divides by the rate
+    'func_80086848': 'osAiSetNextBuffer_recomp',    # AI_DRAM_ADDR/AI_LEN (0xA4500000/04), 8K-boundary hardware bug workaround
     'func_8008D0A8': 'xg2_pi_rawdma',                # __osEPiRawStartDma -> app/main.cpp PI bridge
     # NOTE: func_80087C78 (__osSiRawStartDma) is an IGNORED stub -> routed in runtest/stubs.c instead.
     # NOTE: osCreateThread (func_8007BD08) is a STUB in stubs.c, routed there (not here).
@@ -110,6 +112,10 @@ APPEND = {
 # PREPEND: inject raw C right after the function's opening brace (body kept). For surgical fixups
 # the recomp can't express. func_XXXX -> C code string.
 PREPEND = {
+
+    # The audio frame (func_8005C538) reads AI_LEN (0xA4500004) through KSEG1 instead of osAiGetLength.
+    # Mirror the runtime's queued byte count there so it sizes each audio frame from the real backlog.
+    'func_8005C538': 'xg2_ai_len_mirror(rdram, ctx);',
 
     # Lazy main-heap init: the game never sets up its heap early (skipped boot loader) so osMalloc
     # (func_8004D4A8) sees base D_80090D00==0 and fails every allocation. Use the EXACT values the
@@ -358,6 +364,7 @@ def main():
     decls += "#ifdef __cplusplus\nextern \"C\" {\n#endif\n"
     decls += "void xg2_trace(const char* lbl, uint8_t* rdram, recomp_context* ctx);\n"
     decls += "void xg2_stage_decompress_src(uint8_t* rdram, recomp_context* ctx);\n"
+    decls += "void xg2_ai_len_mirror(uint8_t* rdram, recomp_context* ctx);\n"
     decls += "void xg2_dbg_badcopy(uint32_t dst, uint32_t src, uint32_t sz);\n"
     decls += "void xg2_dbg_listins(uint8_t* rdram, recomp_context* ctx);\n"
     decls += "void xg2_dbg_e734(uint8_t* rdram, recomp_context* ctx);\n"

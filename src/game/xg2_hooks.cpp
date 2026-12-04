@@ -30,6 +30,7 @@
 #include "funcs.h"
 #include "librecomp/game.hpp"
 #include "librecomp/addresses.hpp"
+#include "ultramodern/ultramodern.hpp"
 #include "librecomp/overlays.hpp"
 #include "librecomp/rsp.hpp"
 #include <ultramodern/ultramodern.hpp>
@@ -176,6 +177,13 @@ extern "C" void xg2_epi_dma(uint8_t* rdram, recomp_context* ctx) {
     if (retQ) ultramodern::enqueue_external_message_src(retQ, (OSMesg)0, false,
                                                         ultramodern::EventMessageSource::Pi);
     ctx->r2 = 0;
+}
+
+// The audio frame (func_8005C538) reads AI_LEN through KSEG1 rather than calling osAiGetLength. KSEG1 is
+// plain memory here, so store the runtime's queued byte count where that read lands.
+extern "C" void xg2_ai_len_mirror(uint8_t* rdram, recomp_context* ctx) {
+    (void)ctx;
+    *reinterpret_cast<uint32_t*>(rdram + 0x24500004u) = ultramodern::get_remaining_audio_bytes();
 }
 
 // XG2 PI raw-DMA bridge (option C). Replaces func_8008D0A8 = __osEPiRawStartDma, the SINGLE

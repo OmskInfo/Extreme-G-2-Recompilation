@@ -137,6 +137,7 @@ set (SOURCES
     ${CMAKE_SOURCE_DIR}/src/game/recomp_api.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_data_api.cpp
     ${CMAKE_SOURCE_DIR}/src/game/xg2_hooks.cpp
+    ${CMAKE_SOURCE_DIR}/rsp/aspMain.cpp
 )
 
 target_include_directories(ExtremeG2Recompiled PRIVATE

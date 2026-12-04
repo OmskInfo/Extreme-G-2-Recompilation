@@ -467,15 +467,13 @@ bool reset_audio(uint32_t output_freq) {
     return true;
 }
 
-// The game's audio microcode is not recompiled yet, so audio tasks finish without producing sound.
-static RspExitReason xg2_silent_audio_ucode(uint8_t*, uint32_t) {
-    return RspExitReason::Broke;
-}
+// The game uses the standard libultra audio microcode (aspMain), recompiled from its own copy.
+extern RspUcodeFunc aspMain;
 
 RspUcodeFunc* get_rsp_microcode(const OSTask* task) {
     switch (task->t.type) {
     case M_AUDTASK:
-        return xg2_silent_audio_ucode;
+        return aspMain;
 
     default:
         fprintf(stderr, "Unknown task: %" PRIu32 "\n", task->t.type);
