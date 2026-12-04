@@ -53,3 +53,8 @@ camcollision.log
 # PC-version extraction/decoder helpers
 /tools/pcb_export_full.cpp
 /tools/pcb_*.py
+
+# Template build (CMakeLists.txt at the root) and macOS build output
+/build-cmake/
+/build-macos/
+/.local/

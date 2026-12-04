@@ -6,6 +6,26 @@ native C/C++, while RT64 provides the N64 graphics runtime and Vulkan renderer.
 This is not an emulator: game logic runs as native host code, with the original
 game data supplied by the user at runtime.
 
+## Cross-Platform Build (Linux and Intel macOS)
+
+The root `CMakeLists.txt` builds the game on the recomp template (RecompFrontend launcher, RT64,
+N64ModernRuntime) used by the other recomps, on Linux and on Intel Macs running macOS 11 Big Sur. It
+compiles the recompiled code in `RecompOutput/`, unpacks the game's code from your ROM at boot, and
+applies this game's RT64 fixes at build time (`cmake/xg2-rt64-patches.cmake`). See
+[docs/BUILD_MACOS.md](docs/BUILD_MACOS.md) for the Mac. On Linux:
+
+```bash
+git submodule update --init --recursive
+cmake -S . -B build-cmake -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cmake --target ExtremeG2Recompiled
+```
+
+Run it from the repository root and pick your ROM in the launcher. The supported ROM is the USA
+release with SHA-1 `ed0a50086ef9a89f5b445c20ab6f365165959630`. Audio is silent in this build for now.
+
+The Windows build described below (`app/`) is the original fork's and is not maintained on this
+layout: its submodules have moved to `lib/`.
+
 ## Current Status
 
 The current work-in-progress build can:
