@@ -34,7 +34,47 @@ void func_8007CCA8(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_8007D678(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_8007D708(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_8008E7A8(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
-void func_80090C38(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
+// _allocatePVoice(drvr, &pvoice, priority), written out in C because N64Recomp skips it. As an empty
+// stub, alSynAllocVoice (func_80090AE8) never got a voice, so every sound and all music stayed silent.
+// Takes a voice from the lame list (drvr+0x14) or free list (drvr+0x4) and links it into the alloc list
+// (drvr+0xC), or else steals the lowest-priority voice with no pending offset; returns 1 when stolen.
+void func_8007DA18(uint8_t* rdram, recomp_context* ctx);
+void func_8007DA48(uint8_t* rdram, recomp_context* ctx);
+void func_80090C38(uint8_t* rdram, recomp_context* ctx) {
+    const gpr drvr = ctx->r4;
+    const gpr out = ctx->r5;
+    int16_t priority = (int16_t)ctx->r6;
+    int32_t stolen = 0;
+    uint32_t dl = (uint32_t)MEM_W(0x14, drvr);
+
+    if (dl == 0) {
+        dl = (uint32_t)MEM_W(0x4, drvr);
+    }
+
+    if (dl != 0) {
+        MEM_W(0x0, out) = dl;
+        ctx->r4 = (gpr)(int32_t)dl;
+        func_8007DA18(rdram, ctx);
+        ctx->r4 = (gpr)(int32_t)dl;
+        ctx->r5 = (gpr)(int32_t)((uint32_t)drvr + 0xC);
+        func_8007DA48(rdram, ctx);
+        ctx->r2 = 0;
+        return;
+    }
+
+    for (dl = (uint32_t)MEM_W(0xC, drvr); dl != 0; dl = (uint32_t)MEM_W(0x0, (gpr)(int32_t)dl)) {
+        const gpr pv = (gpr)(int32_t)dl;
+        const gpr vvoice = (gpr)(int32_t)(uint32_t)MEM_W(0x8, pv);
+
+        if ((priority >= (int16_t)MEM_H(0x16, vvoice)) && (MEM_W(0xD8, pv) == 0)) {
+            MEM_W(0x0, out) = dl;
+            stolen = 1;
+            priority = (int16_t)MEM_H(0x16, vvoice);
+        }
+    }
+
+    ctx->r2 = stolen;
+}
 void func_800967BC(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_800968D0(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_800974CC(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
