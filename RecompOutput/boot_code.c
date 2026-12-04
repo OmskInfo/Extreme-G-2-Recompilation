@@ -76,6 +76,7 @@ void xg2_dbg_f1604start(uint8_t* rdram, recomp_context* ctx);
 int xg2_7ce48_guard(uint8_t* rdram, recomp_context* ctx);
 void xg2_dbg_id4arg(uint8_t* rdram, recomp_context* ctx);
 void osSendMesg_recomp(uint8_t* rdram, recomp_context* ctx);
+void osCreateMesgQueue_recomp(uint8_t* rdram, recomp_context* ctx);
 void osContGetReadData_recomp(uint8_t* rdram, recomp_context* ctx);
 void osContInit_recomp(uint8_t* rdram, recomp_context* ctx);
 void osContStartReadData_recomp(uint8_t* rdram, recomp_context* ctx);
@@ -117295,34 +117296,7 @@ RECOMP_FUNC void func_8007BA28(uint8_t* rdram, recomp_context* ctx) {
     // 0x8007BA8C: nop
 
 ;}
-RECOMP_FUNC void func_8007BCD8(uint8_t* rdram, recomp_context* ctx) {
-    uint64_t hi = 0, lo = 0, result = 0;
-    int c1cs = 0;
-    // 0x8007BCD8: lui         $t6, 0x8009
-    ctx->r14 = S32(0X8009 << 16);
-    // 0x8007BCDC: lui         $t7, 0x8009
-    ctx->r15 = S32(0X8009 << 16);
-    // 0x8007BCE0: addiu       $t6, $t6, 0x52A0
-    ctx->r14 = ADD32(ctx->r14, 0X52A0);
-    // 0x8007BCE4: addiu       $t7, $t7, 0x52A0
-    ctx->r15 = ADD32(ctx->r15, 0X52A0);
-    // 0x8007BCE8: sw          $t6, 0x0($a0)
-    MEM_W(0X0, ctx->r4) = ctx->r14;
-    // 0x8007BCEC: sw          $t7, 0x4($a0)
-    MEM_W(0X4, ctx->r4) = ctx->r15;
-    // 0x8007BCF0: sw          $zero, 0x8($a0)
-    MEM_W(0X8, ctx->r4) = 0;
-    // 0x8007BCF4: sw          $zero, 0xC($a0)
-    MEM_W(0XC, ctx->r4) = 0;
-    // 0x8007BCF8: sw          $a2, 0x10($a0)
-    MEM_W(0X10, ctx->r4) = ctx->r6;
-    // 0x8007BCFC: jr          $ra
-    // 0x8007BD00: sw          $a1, 0x14($a0)
-    MEM_W(0X14, ctx->r4) = ctx->r5;
-    return;
-    // 0x8007BD00: sw          $a1, 0x14($a0)
-    MEM_W(0X14, ctx->r4) = ctx->r5;
-;}
+RECOMP_FUNC void func_8007BCD8(uint8_t* rdram, recomp_context* ctx) { osCreateMesgQueue_recomp(rdram, ctx); /*->librecomp*/ ;}
 RECOMP_FUNC void func_8007C584(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
     int c1cs = 0;

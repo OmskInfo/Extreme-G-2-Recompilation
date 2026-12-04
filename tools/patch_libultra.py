@@ -19,6 +19,7 @@ MAP = {
     # 0x800952B0 = __osRunningThread (scheduler global). These read/write it -> THREAD funcs, not VI:
     'func_80087138': 'osGetThreadPri_recomp',   # returns (t?t:__osRunningThread)->priority(+4)
     'func_8007D008': 'osSetThreadPri_recomp',   # sets thread->priority(+4) + re-queues/reschedules
+    'func_8007BCD8': 'osCreateMesgQueue_recomp', # the game's version links both thread lists to __osThreadTail (0x800952A0), which ultramodern reads as a queued thread
     'func_8007CD08': 'xg2_osRecvMesg',          # osRecvMesg + log race-init/id4 callers (find the block)
     # func_8007CE48 = osSendMesg; handled via a guarded PREPEND below (NULL-queue check) that still
     # forwards to osSendMesg_recomp, so it is intentionally NOT in MAP.
