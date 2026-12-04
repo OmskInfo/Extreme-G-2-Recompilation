@@ -75,3 +75,12 @@ xg2_patch_rt64_source(src/hle/rt64_state.cpp
     "                    if ((colorImg.address == fbAddress) &&\n"
     "                    if (((colorImg.address == fbAddress) || (colorImg.address == entry.vi.origin)) &&\n"
 )
+
+# Widescreen: the game scissors every frame to the 4:3 screen, so with the Expand aspect ratio the
+# extra width is never drawn and shows stale framebuffer contents. A scissor that spans the whole color
+# image is anchored to both screen edges instead, the same as gEXSetScissor(LEFT, RIGHT) in the
+# Extreme-G 1 port. RT64 widens the 3D projection itself, and 2D rectangles stay centred.
+xg2_patch_rt64_source(src/hle/rt64_rdp.cpp
+    "    void RDP::setScissor(uint8_t mode, int32_t ulx, int32_t uly, int32_t lrx, int32_t lry) {\n        setScissor(mode, ulx, uly, lrx, lry, extended.global.scissor)<SEMI>\n"
+    "    void RDP::setScissor(uint8_t mode, int32_t ulx, int32_t uly, int32_t lrx, int32_t lry) {\n        const int32_t xg2ImageWidth = int32_t(colorImage.width) * 4<SEMI>\n        if ((xg2ImageWidth >= 320 * 4) && (ulx <= 0) && (lrx >= xg2ImageWidth) && (extended.global.scissor.leftOrigin == G_EX_ORIGIN_NONE) && (extended.global.scissor.rightOrigin == G_EX_ORIGIN_NONE)) {\n            ExtendedAlignment xg2Wide = extended.global.scissor<SEMI>\n            xg2Wide.leftOrigin = G_EX_ORIGIN_LEFT<SEMI>\n            xg2Wide.rightOrigin = G_EX_ORIGIN_RIGHT<SEMI>\n            xg2Wide.rightOffset = -xg2ImageWidth<SEMI>\n            setScissor(mode, ulx, uly, lrx, lry, xg2Wide)<SEMI>\n            return<SEMI>\n        }\n\n        setScissor(mode, ulx, uly, lrx, lry, extended.global.scissor)<SEMI>\n"
+)
