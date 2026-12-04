@@ -16,6 +16,7 @@ The current work-in-progress build can:
 - Run the original physics and collision code through the recompilation.
 - Map keyboard input to the N64 controller, including START.
 - Run the RT64 renderer through Vulkan in a native Windows window.
+- Now runs on Intel Macs running Big Sur.
 
 Still in progress:
 
@@ -78,7 +79,7 @@ repository.
 
 ## Requirements
 
-- Windows 10 or newer.
+- Windows 10 or newer, or Intel Mac with Big Sur
 - MinGW-w64 with C/C++ support.
 - Ninja and CMake.
 - Python 3.10 or newer.
