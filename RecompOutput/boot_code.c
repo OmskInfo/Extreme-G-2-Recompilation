@@ -6,6 +6,8 @@ extern "C" {
 #endif
 void xg2_trace(const char* lbl, uint8_t* rdram, recomp_context* ctx);
 void xg2_stage_decompress_src(uint8_t* rdram, recomp_context* ctx);
+void xg2_ai_len_mirror(uint8_t* rdram, recomp_context* ctx);
+int32_t xg2_render_vi_threshold(void);
 void xg2_dbg_badcopy(uint32_t dst, uint32_t src, uint32_t sz);
 void xg2_dbg_listins(uint8_t* rdram, recomp_context* ctx);
 void xg2_dbg_e734(uint8_t* rdram, recomp_context* ctx);
@@ -76,14 +78,11 @@ void xg2_dbg_f1604start(uint8_t* rdram, recomp_context* ctx);
 int xg2_7ce48_guard(uint8_t* rdram, recomp_context* ctx);
 void xg2_dbg_id4arg(uint8_t* rdram, recomp_context* ctx);
 void osSendMesg_recomp(uint8_t* rdram, recomp_context* ctx);
-void osCreateMesgQueue_recomp(uint8_t* rdram, recomp_context* ctx);
 void osAiSetFrequency_recomp(uint8_t* rdram, recomp_context* ctx);
 void osAiSetNextBuffer_recomp(uint8_t* rdram, recomp_context* ctx);
-void xg2_ai_len_mirror(uint8_t* rdram, recomp_context* ctx);
-int32_t xg2_render_vi_threshold(void);
 void osContGetReadData_recomp(uint8_t* rdram, recomp_context* ctx);
-void osContInit_recomp(uint8_t* rdram, recomp_context* ctx);
 void osContStartReadData_recomp(uint8_t* rdram, recomp_context* ctx);
+void osCreateMesgQueue_recomp(uint8_t* rdram, recomp_context* ctx);
 void osCreateViManager_recomp(uint8_t* rdram, recomp_context* ctx);
 void osGetThreadPri_recomp(uint8_t* rdram, recomp_context* ctx);
 void osSetEventMesg_recomp(uint8_t* rdram, recomp_context* ctx);
@@ -95,6 +94,7 @@ void osStopThread_recomp(uint8_t* rdram, recomp_context* ctx);
 void osViSetEvent_recomp(uint8_t* rdram, recomp_context* ctx);
 void osViSetMode_recomp(uint8_t* rdram, recomp_context* ctx);
 void osViSwapBuffer_recomp(uint8_t* rdram, recomp_context* ctx);
+void xg2_osContInit(uint8_t* rdram, recomp_context* ctx);
 void xg2_osRecvMesg(uint8_t* rdram, recomp_context* ctx);
 void xg2_pi_rawdma(uint8_t* rdram, recomp_context* ctx);
 #ifdef __cplusplus
@@ -147587,7 +147587,7 @@ L_8008802C:
     // 0x8008803C: sb          $t9, 0x0($t2)
     MEM_B(0X0, ctx->r10) = ctx->r25;
 ;}
-RECOMP_FUNC void func_80088048(uint8_t* rdram, recomp_context* ctx) { osContInit_recomp(rdram, ctx); /*->librecomp*/ ;}
+RECOMP_FUNC void func_80088048(uint8_t* rdram, recomp_context* ctx) { xg2_osContInit(rdram, ctx); /*->librecomp*/ ;}
 RECOMP_FUNC void func_80088240(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
     int c1cs = 0;

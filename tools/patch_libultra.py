@@ -36,7 +36,7 @@ MAP = {
     'func_80087318': 'osViSetMode_recomp',      # osViSetMode(mode) -> __osViNext->modep (+0x8)
     # --- controller (SI) subsystem: unblocks the game thread (was waiting on SI-done event) ---
     # Identified by reading bodies (SI hardware regs 0xA4800000/04/10 in __osSiRawStartDma=func_80087C78):
-    'func_80088048': 'osContInit_recomp',           # (mq,bitpattern,data); guards D_80096380, ends __osContGetInitData
+    'func_80088048': 'xg2_osContInit',              # (mq,bitpattern,data); osContInit_recomp, then the game's own __osContLastCmd/__osMaxControllers
     'func_80087DE8': 'osContStartReadData_recomp',  # (mq); __osSiGetAccess, pack, RawStartDma WRITE/READ -> fires SI
     'func_80087EAC': 'osContGetReadData_recomp',    # (OSContPad*); unpacks PIF ram -> button/stick_x/stick_y/errno
     # --- RSP task submission (graphics/audio): unblocks the frame, drives RT64 rendering ---

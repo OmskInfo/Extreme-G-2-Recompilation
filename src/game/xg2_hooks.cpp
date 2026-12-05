@@ -34,6 +34,10 @@
 #include "librecomp/overlays.hpp"
 #include "librecomp/rsp.hpp"
 #include <ultramodern/ultramodern.hpp>
+#include <ultramodern/input.hpp>
+#include <ultramodern/save.hpp>
+
+extern "C" void osContInit_recomp(uint8_t* rdram, recomp_context* ctx);
 
 
 // Keyboard and mouse state for the XG2_FLYCAM debug camera, read through SDL on every platform.
@@ -2902,17 +2906,262 @@ extern "C" void xg2_dbg_badcopy(uint32_t dst, uint32_t src, uint32_t sz) {
     }
 }
 
-// XG2 __osSiRawStartDma bridge (func_80087C78). The game's controller-PAK access (osPfsInitPak etc.)
-// pokes dead SI hardware then blocks on osRecvMesg waiting for the SI-done interrupt that never fires
-// -> the "Checking Controller Pak / Please Wait" screen hangs. We don't emulate the SI bus, so just
-// signal SI completion; the pak read returns no data -> the game concludes "no Controller Pak" and
-// proceeds (to the "play without saving" prompt / intro). (Controller READS use librecomp's
-// osContStartReadData_recomp, which doesn't call this, so input is unaffected.)
-extern "C" void xg2_si_rawdma(uint8_t* rdram, recomp_context* ctx) {
-    // DIAG: dump the 64-byte PIF RAM command/response buffer so we can craft pak-present responses.
-    uint32_t dir = (uint32_t)ctx->r4, buf = (uint32_t)ctx->r5;
-    auto by = [&](uint32_t a)->uint8_t { return rdram[(a & 0x1FFFFFFF) ^ 3]; };
-    (void)dir; (void)buf; (void)by;
+// Controller Pak. The game's own libultra pak code (osPfsInitPak, osPfsReadWriteFile, ...) talks to
+// the pak through raw PIF command blocks, so the pak is emulated at that level: a 32 KB image per
+// controller port, kept as controllerpak_<port>.mpk (the Mupen64Plus layout) in the save folder.
+namespace {
+    constexpr size_t kPakSize = 0x8000;
+    constexpr size_t kPakBlock = 32;
+
+    struct ControllerPak {
+        bool loaded = false;
+        std::vector<uint8_t> data;
+    };
+
+    ControllerPak g_paks[4];
+    uint8_t g_pif_ram[64];
+
+    std::filesystem::path pak_path(int port)
+    {
+        return ultramodern::get_save_base_path() / ("controllerpak_" + std::to_string(port + 1) + ".mpk");
+    }
+
+    // A blank, formatted pak: label, ID block and its three backups, then both inode tables.
+    void format_pak(std::vector<uint8_t>& pak)
+    {
+        static const uint8_t id_block[28] = {
+            0xFF, 0xFF, 0xFF, 0xFF, 0x05, 0x1A, 0x5F, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x01, 0x01, 0x00,
+        };
+
+        pak.assign(kPakSize, 0);
+
+        for (size_t i = 0; i < 32; i++) {
+            pak[i] = uint8_t(i);
+        }
+
+        pak[0] = 0x81;
+
+        uint16_t sum = 0;
+
+        for (size_t i = 0; i < 28; i += 2) {
+            sum = uint16_t(sum + ((id_block[i] << 8) | id_block[i + 1]));
+        }
+
+        const uint16_t inverse = uint16_t(0xFFF2 - sum);
+
+        for (size_t offset : { 0x20, 0x60, 0x80, 0xC0 }) {
+            std::memcpy(&pak[offset], id_block, sizeof(id_block));
+            pak[offset + 28] = uint8_t(sum >> 8);
+            pak[offset + 29] = uint8_t(sum);
+            pak[offset + 30] = uint8_t(inverse >> 8);
+            pak[offset + 31] = uint8_t(inverse);
+        }
+
+        for (size_t page : { 1, 2 }) {
+            uint8_t* inodes = &pak[page * 256];
+
+            inodes[1] = 0x71;
+
+            for (size_t i = 5; i < 128; i++) {
+                inodes[i * 2 + 1] = 0x03;
+            }
+        }
+    }
+
+    ControllerPak& pak_for(int port)
+    {
+        ControllerPak& pak = g_paks[port];
+
+        if (pak.loaded) {
+            return pak;
+        }
+
+        pak.loaded = true;
+        pak.data.assign(kPakSize, 0);
+
+        std::ifstream in(pak_path(port), std::ios::binary);
+
+        if (!in.is_open() || !in.read(reinterpret_cast<char*>(pak.data.data()), kPakSize)) {
+            format_pak(pak.data);
+        }
+
+        return pak;
+    }
+
+    void pak_write_block(int port, uint16_t address, const uint8_t* block)
+    {
+        ControllerPak& pak = pak_for(port);
+        const std::filesystem::path path = pak_path(port);
+
+        std::memcpy(&pak.data[address], block, kPakBlock);
+
+        if (!std::filesystem::exists(path)) {
+            std::error_code ec;
+            std::filesystem::create_directories(path.parent_path(), ec);
+            std::ofstream create(path, std::ios::binary);
+            create.write(reinterpret_cast<const char*>(pak.data.data()), kPakSize);
+            return;
+        }
+
+        std::fstream out(path, std::ios::binary | std::ios::in | std::ios::out);
+
+        out.seekp(address);
+        out.write(reinterpret_cast<const char*>(block), kPakBlock);
+    }
+
+    // The joybus data CRC (polynomial 0x85) the PIF returns after every pak read and write.
+    uint8_t pak_data_crc(const uint8_t* data)
+    {
+        uint8_t crc = 0;
+
+        for (size_t i = 0; i <= kPakBlock; i++) {
+            for (int mask = 0x80; mask >= 1; mask >>= 1) {
+                const uint8_t tap = (crc & 0x80) ? 0x85 : 0x00;
+
+                crc = uint8_t(crc << 1);
+
+                if (i != kPakBlock && (data[i] & mask)) {
+                    crc |= 1;
+                }
+
+                crc ^= tap;
+            }
+        }
+
+        return crc;
+    }
+
+    void run_pif_command(int port, uint8_t* rx_byte, const uint8_t* cmd, uint8_t* resp)
+    {
+        const auto device = ultramodern::get_connected_device_info(port);
+        const bool connected = device.connected_device == ultramodern::input::Device::Controller;
+        const bool has_pak = connected && device.connected_pak == ultramodern::input::Pak::ControllerPak;
+
+        if (!connected) {
+            *rx_byte |= 0x80;
+            return;
+        }
+
+        switch (cmd[0]) {
+            case 0x00:
+            case 0xFF:
+                resp[0] = 0x05;
+                resp[1] = 0x00;
+                resp[2] = has_pak ? 0x01 : 0x02;
+                break;
+
+            case 0x01:
+                std::memset(resp, 0, 4);
+                break;
+
+            case 0x02: {
+                const uint16_t address = uint16_t(((cmd[1] << 8) | cmd[2]) & 0xFFE0);
+
+                if (has_pak && address < kPakSize) {
+                    std::memcpy(resp, &pak_for(port).data[address], kPakBlock);
+                }
+                else {
+                    std::memset(resp, 0, kPakBlock);
+                }
+
+                resp[kPakBlock] = has_pak ? pak_data_crc(resp) : uint8_t(~pak_data_crc(resp));
+                break;
+            }
+
+            case 0x03: {
+                const uint16_t address = uint16_t(((cmd[1] << 8) | cmd[2]) & 0xFFE0);
+
+                if (has_pak && address < kPakSize) {
+                    pak_write_block(port, address, &cmd[3]);
+                }
+
+                resp[0] = has_pak ? pak_data_crc(&cmd[3]) : uint8_t(~pak_data_crc(&cmd[3]));
+                break;
+            }
+
+            default:
+                *rx_byte |= 0x80;
+                break;
+        }
+    }
+
+    // Walks the PIF command blocks: per port [tx length][rx length][tx bytes][rx bytes]; 0 skips a
+    // port, 0xFF is padding and 0xFE ends the list.
+    void run_pif_commands()
+    {
+        int port = 0;
+        size_t i = 0;
+
+        while (i < 63 && port < 4) {
+            const uint8_t tx = g_pif_ram[i];
+
+            if (tx == 0xFE) {
+                break;
+            }
+
+            if (tx == 0xFF || tx == 0xFD) {
+                i++;
+                continue;
+            }
+
+            if (tx == 0) {
+                port++;
+                i++;
+                continue;
+            }
+
+            if (i + 1 >= 63) {
+                break;
+            }
+
+            const size_t tx_len = tx & 0x3F;
+            const size_t rx_len = g_pif_ram[i + 1] & 0x3F;
+            const size_t cmd = i + 2;
+            const size_t resp = cmd + tx_len;
+
+            if (resp + rx_len > 63) {
+                break;
+            }
+
+            run_pif_command(port, &g_pif_ram[i + 1], &g_pif_ram[cmd], &g_pif_ram[resp]);
+
+            i = resp + rx_len;
+            port++;
+        }
+    }
+}
+
+// The game's osContInit runs in the runtime, which never sets the game's own libultra globals, so
+// set them the way osContInit would: last command = reset, and four ports to query.
+extern "C" void xg2_osContInit(uint8_t* rdram, recomp_context* ctx)
+{
+    osContInit_recomp(rdram, ctx);
+
+    rdram[(0x8018AD68u & 0x1FFFFFFF) ^ 3] = 0xFF;
+    rdram[(0x8018AD69u & 0x1FFFFFFF) ^ 3] = 4;
+}
+
+// __osSiRawStartDma (func_80087C78): a0 = direction (1 writes the PIF RAM, 0 reads it back), a1 =
+// the 64-byte buffer in RDRAM. A write runs the commands at once; the read returns the responses.
+extern "C" void xg2_si_rawdma(uint8_t* rdram, recomp_context* ctx)
+{
+    const uint32_t dir = (uint32_t)ctx->r4;
+    const uint32_t buf = (uint32_t)ctx->r5 & 0x1FFFFFFF;
+
+    for (uint32_t i = 0; i < 64; i++) {
+        if (dir == 1) {
+            g_pif_ram[i] = rdram[(buf + i) ^ 3];
+        }
+        else {
+            rdram[(buf + i) ^ 3] = g_pif_ram[i];
+        }
+    }
+
+    if (dir == 1) {
+        run_pif_commands();
+    }
+
     ultramodern::send_si_message();
     ctx->r2 = 0;
 }
