@@ -852,6 +852,7 @@ static FuncEntry section_1_text_funcs[] = {
     { .func = func_800CB62C, .offset = 0x0007FC0C, .rom_size = 0x0000053C },
     { .func = func_800CBB68, .offset = 0x00080148, .rom_size = 0x000003F8 },
     { .func = func_800CBF60, .offset = 0x00080540, .rom_size = 0x00000484 },
+    { .func = func_800CC3E8, .offset = 0x000809C8, .rom_size = 0x00000014 },
     { .func = func_800CC3FC, .offset = 0x000809DC, .rom_size = 0x00000590 },
     { .func = func_800CC98C, .offset = 0x00080F6C, .rom_size = 0x00000180 },
     { .func = func_800CCB0C, .offset = 0x000810EC, .rom_size = 0x00000080 },

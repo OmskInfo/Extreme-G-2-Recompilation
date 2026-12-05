@@ -118,3 +118,13 @@ void func_800F230C(uint8_t* rdram, recomp_context* ctx){SLOG("func_800F230C");(v
 void func_800F2C30(uint8_t* rdram, recomp_context* ctx){SLOG("func_800F2C30");(void)rdram;(void)ctx;}
 // [merged+un-ignored] void func_800F035C(uint8_t* rdram, recomp_context* ctx){SLOG("func_800F035C");(void)rdram;(void)ctx;}
 // [merged/un-ignored] void func_800F02B4(uint8_t* rdram, recomp_context* ctx){SLOG("func_800F02B4");(void)rdram;(void)ctx;}
+
+// 0x800CC3E8: a five-instruction callback (counter D_800E6984 += 1) that only appears as an address
+// passed at 0x800CC924 and 0x800CCA24, so N64Recomp never split it out. The end-of-race screen calls it.
+void func_800CC3E8(uint8_t* rdram, recomp_context* ctx)
+{
+    ctx->r3 = S32(0x800E << 16);
+    ctx->r2 = MEM_W(0x6984, ctx->r3);
+    ctx->r2 = ADD32(ctx->r2, 1);
+    MEM_W(0x6984, ctx->r3) = ctx->r2;
+}

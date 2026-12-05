@@ -853,6 +853,7 @@ void func_800CB600(uint8_t* rdram, recomp_context* ctx);
 void func_800CB62C(uint8_t* rdram, recomp_context* ctx);
 void func_800CBB68(uint8_t* rdram, recomp_context* ctx);
 void func_800CBF60(uint8_t* rdram, recomp_context* ctx);
+void func_800CC3E8(uint8_t* rdram, recomp_context* ctx);
 void func_800CC3FC(uint8_t* rdram, recomp_context* ctx);
 void func_800CC98C(uint8_t* rdram, recomp_context* ctx);
 void func_800CCB0C(uint8_t* rdram, recomp_context* ctx);
