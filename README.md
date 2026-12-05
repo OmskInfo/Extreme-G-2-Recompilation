@@ -33,6 +33,7 @@ The current work-in-progress build can:
 - Boot through the legal screen, logos, menus, bike selection, and track loading.
 - Start a live, drivable race at the original 30 FPS game rate.
 - Render textured tracks, bikes, HUD elements, countdowns, and race effects.
+- Draw weapons, shots, explosions and pickups, and edit the player name and controls on the Customize screen.
 - Run the original physics and collision code through the recompilation.
 - Map keyboard input to the N64 controller, including START.
 - Run the RT64 renderer through Vulkan in a native Windows window.

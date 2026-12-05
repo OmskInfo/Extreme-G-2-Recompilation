@@ -77,10 +77,8 @@ void func_80090C38(uint8_t* rdram, recomp_context* ctx) {
 }
 void func_800967BC(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_800968D0(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
-void func_800974CC(uint8_t* rdram, recomp_context* ctx){(void)rdram;(void)ctx;}
 void func_800AC56C(uint8_t* rdram, recomp_context* ctx){SLOG("func_800AC56C");(void)rdram;(void)ctx;}
 // [merged/un-ignored] void func_800C2DA8(uint8_t* rdram, recomp_context* ctx){SLOG("func_800C2DA8");(void)rdram;(void)ctx;}
-void func_800DFEFC(uint8_t* rdram, recomp_context* ctx){SLOG("func_800DFEFC");(void)rdram;(void)ctx;}
 void func_800E3C24(uint8_t* rdram, recomp_context* ctx){SLOG("func_800E3C24");(void)rdram;(void)ctx;}
 void func_800E631C(uint8_t* rdram, recomp_context* ctx){SLOG("func_800E631C");(void)rdram;(void)ctx;}
 void func_800E7484(uint8_t* rdram, recomp_context* ctx){SLOG("func_800E7484");(void)rdram;(void)ctx;}

@@ -9,6 +9,7 @@ import os, re, shutil, sys
 
 SRC = 'RecompOutput/boot_code.c'
 ORIG = SRC + '.orig'
+MERGED = 'RecompOutput/merged_funcs.c'
 
 # func_XXXX (game's recompiled libultra entry) -> librecomp os*_recomp implementation.
 MAP = {
@@ -96,17 +97,6 @@ INSTRUMENT = {
 # function silently returns instead. Audit tool: tools/audit_fallthrough.py (scans the pristine
 # boot_code.c.orig for reachable fall-off-the-end function tails).
 APPEND = {
-    # [ambient-fix / "party lights"] func_800F1B64's else path (track mesh-lighting present, i.e.
-    # every race) computes the bike's current lit-triangle pointer into $a2/ctx->r6 and CONTINUES in
-    # func_800F1BFC, which writes the bike's Lights7 AMBIENT from the triangle's animated lit color
-    # (this is how the bike picks up the start-tunnel light show, and how it stops once outside).
-    # With the fall-through dropped, ambient was never written in-race: buffer0 kept the menu-time
-    # grey 0x808080, buffer1 stayed black 0x000000, and the per-frame double-buffer toggle flashed
-    # the bike grey<->black for the whole race. Only the else path reaches the function end (the
-    # no-mesh grey path returns explicitly above), so chaining here is exactly the hardware behavior.
-    'func_800F1B64': 'func_800F1BFC(rdram, ctx); return;',
-    # same defect, same fix (found by the audit; not yet tied to a visible symptom):
-    'func_800BE064': 'func_800BE068(rdram, ctx); return;',
     'func_801067F4': 'func_80106C10(rdram, ctx); return;',
 }
 # PREPEND: inject raw C right after the function's opening brace (body kept). For surgical fixups
@@ -359,6 +349,18 @@ def main():
         print(f"saved pristine {ORIG}")
     txt = open(ORIG, encoding='latin1').read()
 
+    # SPLICE: functions N64Recomp split at false symbols, regenerated whole by tools/merge_split_funcs.py.
+    merged = open(MERGED, encoding='latin1').read()
+    spliced = 0
+    for m in re.finditer(r'RECOMP_FUNC void (func_[0-9A-F]{8})\(.*?(?=RECOMP_FUNC|\Z)', merged, re.S):
+        fn, body = m.group(1), m.group(0).rstrip() + '\n'
+        pat = re.compile(r'RECOMP_FUNC void ' + fn + r'\(.*?(?=RECOMP_FUNC|\Z)', re.S)
+        txt, n = pat.subn(lambda _: body, txt, count=1)
+        if n == 0:
+            txt += body
+        spliced += 1
+    print(f"spliced {spliced} merged functions")
+
     # inject extern decls for the os*_recomp targets + the trace hook
     decls = "/* XG2_LIBULTRA_FORWARDS */\n"
     decls += "#ifdef __cplusplus\nextern \"C\" {\n#endif\n"
@@ -508,12 +510,6 @@ def main():
         # caps the game at 30 fps. The threshold comes from the Internal Framerate setting instead.
         "    // 0x80055C18: slti        $v0, $v0, 0x2\n    ctx->r2 = SIGNED(ctx->r2) < 0X2 ? 1 : 0;\n":
         "    // 0x80055C18: slti        $v0, $v0, 0x2\n    ctx->r2 = SIGNED(ctx->r2) < xg2_render_vi_threshold() ? 1 : 0;\n",
-        # func_800BD958 (the bike-select "customize" screen handler) ends in jr $ra with the stack
-        # restore in its delay slot at 0x800BE064, but a symbol there split that slot off into
-        # func_800BE064, so every call leaked 0x38 bytes of stack. Pressing R on Select Bike then read a
-        # caller's local from the wrong slot, sized an allocation from it and crashed.
-        "    // 0x800BE060: jr          $ra\n    return;\n":
-        "    // 0x800BE060: jr          $ra\n    // 0x800BE064: addiu       $sp, $sp, 0x38 (delay slot)\n    ctx->r29 = ADD32(ctx->r29, 0X38);\n    return;\n",
     }
     repl = 0
     for a, b in REPLACE.items():

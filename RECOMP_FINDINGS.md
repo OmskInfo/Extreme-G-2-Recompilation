@@ -711,3 +711,24 @@ they feed the separate OpenXG2 engine, not the recomp:
 - **Bike models** (`xg2-bike-cmp`): `Bike*.cmp` LZSS layout fully solved — F3DEX1 verts (BE coords,
   s16 UVs, normals) + embedded CI8 textures via custom opcodes `0xac`(palette)/`0xae`(tex w,h);
   command words little-endian, coords big-endian; renders correctly textured + lit.
+
+## False function splits (2026-12-05)
+
+The symbol list behind `boot_code.c` has function labels that came from data words disassembled as
+`bltzal`/`bgezal` (for example `func_800975AC`). Each one cut a real function short: branches past the
+cut landed on a label at the top of the wrong function, a `jr $ra` delay slot could end up in the next
+function, and code after the cut only ran by falling off the end.
+
+- The object render pass `func_800974CC` (pickups, shots, explosions, the start gantry) had been put on
+  the ignored list because of its split, so none of those objects drew. Its draw callback
+  `0x800EB768` was reached only through a pointer and had no recompiled body at all.
+- The Customize screen's name entry (`func_800DFEFC`) was also on the ignored list, so A on
+  "Enter Name" did nothing.
+- `tools/merge_split_funcs.py` rebuilds the code image from `disasm_full`, drops the false labels and
+  recompiles the affected functions whole into `RecompOutput/merged_funcs.c`; `tools/patch_libultra.py`
+  splices them over the split bodies before applying its hooks. Rerun both after any N64Recomp regen.
+  This replaced the earlier fall-through APPEND on `func_800F1B64` and the stack-restore REPLACE in
+  `func_800BD958`.
+- Found by checking which labels have no `jal`/`j` caller and do not follow a `jr $ra`. Labels inside
+  data regions were left alone. The remaining false splits sit in ignored functions
+  (`func_800AC56C`, `func_800EFCC8`, `func_800F2C30`), which are still empty stubs.
