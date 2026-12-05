@@ -80,6 +80,7 @@ void osCreateMesgQueue_recomp(uint8_t* rdram, recomp_context* ctx);
 void osAiSetFrequency_recomp(uint8_t* rdram, recomp_context* ctx);
 void osAiSetNextBuffer_recomp(uint8_t* rdram, recomp_context* ctx);
 void xg2_ai_len_mirror(uint8_t* rdram, recomp_context* ctx);
+int32_t xg2_render_vi_threshold(void);
 void osContGetReadData_recomp(uint8_t* rdram, recomp_context* ctx);
 void osContInit_recomp(uint8_t* rdram, recomp_context* ctx);
 void osContStartReadData_recomp(uint8_t* rdram, recomp_context* ctx);
@@ -23694,7 +23695,7 @@ L_80055C08:
     // 0x80055C14: lw          $v0, 0x24D0($v0)
     ctx->r2 = MEM_W(ctx->r2, 0X24D0);
     // 0x80055C18: slti        $v0, $v0, 0x2
-    ctx->r2 = SIGNED(ctx->r2) < 0X2 ? 1 : 0;
+    ctx->r2 = SIGNED(ctx->r2) < xg2_render_vi_threshold() ? 1 : 0;
     // 0x80055C1C: bne         $v0, $zero, L_80055E78
     if (ctx->r2 != 0) {
         // 0x80055C20: lui         $v0, 0x8009

@@ -254,6 +254,11 @@ extern "C" void recomp_get_native_framerate_config(uint8_t *rdram, recomp_contex
     }
 }
 
+// Retraces the main loop waits for between frames (func_8005566C at 0x80055C18): 2 is the original 30 fps.
+extern "C" int32_t xg2_render_vi_threshold(void) {
+    return (banjo::get_native_framerate_mode() == banjo::NativeFrameRateMode::_30_FPS) ? 2 : 1;
+}
+
 extern "C" void recomp_get_draw_distance_config(uint8_t *rdram, recomp_context *ctx) {
     switch (banjo::get_draw_distance_mode()) {
         case banjo::DrawDistanceMode::Original:

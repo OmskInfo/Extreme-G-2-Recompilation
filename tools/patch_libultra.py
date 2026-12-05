@@ -365,6 +365,7 @@ def main():
     decls += "void xg2_trace(const char* lbl, uint8_t* rdram, recomp_context* ctx);\n"
     decls += "void xg2_stage_decompress_src(uint8_t* rdram, recomp_context* ctx);\n"
     decls += "void xg2_ai_len_mirror(uint8_t* rdram, recomp_context* ctx);\n"
+    decls += "int32_t xg2_render_vi_threshold(void);\n"
     decls += "void xg2_dbg_badcopy(uint32_t dst, uint32_t src, uint32_t sz);\n"
     decls += "void xg2_dbg_listins(uint8_t* rdram, recomp_context* ctx);\n"
     decls += "void xg2_dbg_e734(uint8_t* rdram, recomp_context* ctx);\n"
@@ -502,14 +503,19 @@ def main():
     # REVERTED: PJ64 oracle shows real HW keeps the pool at 0x800E6E40 (poolHead 0x800EC400) with
     # 0x800E6E40=0x45400000, same as the recomp — there is NO overlay#3/pool conflict. Pool relocation
     # diverged from real HW and didn't help; disabled.
-    REPLACE = {}
+    REPLACE = {
+        # The main loop renders a frame once D_800924D0 (retraces since the last frame) reaches 2, which
+        # caps the game at 30 fps. The threshold comes from the Internal Framerate setting instead.
+        "    // 0x80055C18: slti        $v0, $v0, 0x2\n    ctx->r2 = SIGNED(ctx->r2) < 0X2 ? 1 : 0;\n":
+        "    // 0x80055C18: slti        $v0, $v0, 0x2\n    ctx->r2 = SIGNED(ctx->r2) < xg2_render_vi_threshold() ? 1 : 0;\n",
+    }
     repl = 0
     for a, b in REPLACE.items():
         c = txt.count(a)
         if c == 1:
-            txt = txt.replace(a, b); repl += 1; print(f"pool-reloc: replaced {a!r}")
+            txt = txt.replace(a, b); repl += 1; print(f"replaced {a!r}")
         else:
-            print(f"WARN: pool-reloc anchor matched {c} times (expected 1): {a!r}")
+            print(f"WARN: replace anchor matched {c} times (expected 1): {a!r}")
 
     open(SRC, 'w', encoding='latin1').write(txt)
     print(f"wrote {SRC}: {patched} forwarded, {instr} instrumented, {prep} prepended, {app_n} appended, {repl} replaced")
