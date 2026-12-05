@@ -41,7 +41,7 @@ Still in progress:
 
 - Chase-camera behavior at crossed and vertical track sections.
 - Full validation of every track, AI racer, weapon, and race mode.
-- Audio output and Controller Pak saving.
+- Widescreen inside races (menus and intro are widescreen; races stay 4:3).
 - Graphics polish, draw distance, lighting, transparency, and effects.
 - Removing temporary diagnostics and converting experiments into final fixes.
 
@@ -293,7 +293,7 @@ experiments, and the full camera/HUD investigation.
 2. Validate all tracks, vertical roads, AI racers, weapons, and race modes.
 3. Make diagnostics freeze-safe and remove obsolete experiments.
 4. Finish graphics/effects parity and draw-distance work.
-5. Add audio output and Controller Pak saving.
+5. Extend widescreen into races.
 6. Improve modding and online/multiplayer foundations after the 1:1 baseline.
 
 ## License

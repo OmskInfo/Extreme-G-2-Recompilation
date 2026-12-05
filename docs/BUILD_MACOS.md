@@ -1,6 +1,6 @@
 # Building on macOS (Intel, Big Sur 11)
 
-> **Experimental, and not yet built on a Mac.** This port carries over the fixes that made Tetrisphere
+> **Experimental.** It builds and races on an Intel Mac under Big Sur (2026-12-05). This port carries over the fixes that made Tetrisphere
 > (OmskInfo/Blocksphere), Beetle Adventure Racing (OmskInfo/beetle-adventure-racing-recomp),
 > Robotron 64 (OmskInfo/Robotron64Recompiled) and Extreme-G (OmskInfo/ExtremeGRecomp) run on an Intel
 > Mac under Big Sur with Xcode 13.2.1.
@@ -48,8 +48,7 @@ macOS.
 ### Against this repository's pins
 
 The submodule pins and every macOS patch are the ones the Extreme-G 1 macOS port uses, unchanged.
-On Linux (2026-12-04) this tree builds, boots the ROM and renders the legal screen and the 3D intro.
-It has not been built on a Mac yet.
+On an Intel Mac under Big Sur (2026-12-05) this tree builds, boots and races, with sound and 60 fps.
 
 ## 1. Install the tools (one time)
 
@@ -141,9 +140,11 @@ tools/macos/make_app.sh --install
 
 This creates `.local/Extreme-G 2 Recompiled.app` from `build-macos/build` and copies it to
 `/Applications`. Run it again after each rebuild.
+If the build has no `lib/SDL2.framework`, the app uses the SDL2 the game was linked against, so it
+runs on this Mac only.
 
 * Settings and saves stay in `~/Library/Application Support/ExtremeG2Recompiled`, so replacing the
-  app keeps them.
+  app keeps them. The Controller Pak for controller 1 is `saves/controllerpak_1.mpk` there.
 * The game's output goes to `~/Library/Logs/ExtremeG2Recompiled/game.log`. That file is what to report
   if the app misbehaves.
 * The app is signed ad hoc for this Mac only. The first time, macOS may refuse to open it; then

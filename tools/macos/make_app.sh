@@ -52,7 +52,7 @@ VERSION=$(sed -n 's/^const std::string version_string = "\([0-9.]*\)";/\1/p' src
 VERSION=${VERSION:-1.0.0}
 
 [ -x "$GAME" ] || { echo "No game executable at $GAME; run tools/build_macos.sh first." >&2; exit 1; }
-for item in lib/SDL2.framework assets recompcontrollerdb.txt gamecontrollerdb.txt; do
+for item in assets recompcontrollerdb.txt gamecontrollerdb.txt; do
     [ -e "$BUILD/$item" ] || { echo "No $item in $BUILD; run tools/build_macos.sh first." >&2; exit 1; }
 done
 
@@ -61,7 +61,13 @@ mkdir -p "$OUTPUT"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS/lib" "$APP/Contents/Resources"
 cp "$GAME" "$APP/Contents/MacOS/$EXE"
-ditto "$BUILD/lib/SDL2.framework" "$APP/Contents/MacOS/lib/SDL2.framework"
+# Without the framework (CMake warned "SDL2.framework not found"), the game keeps using the SDL2
+# library it was linked against, such as Homebrew's, so the app runs on this Mac only.
+if [ -d "$BUILD/lib/SDL2.framework" ]; then
+    ditto "$BUILD/lib/SDL2.framework" "$APP/Contents/MacOS/lib/SDL2.framework"
+else
+    echo "Note: no SDL2.framework in $BUILD/lib; the app uses the SDL2 the build linked against."
+fi
 ditto "$BUILD/assets" "$APP/Contents/Resources/assets"
 rm -rf "$APP/Contents/Resources/assets/scss"   # stylesheet sources, not loaded at run time
 cp "$BUILD/recompcontrollerdb.txt" "$BUILD/gamecontrollerdb.txt" "$APP/Contents/Resources/"
