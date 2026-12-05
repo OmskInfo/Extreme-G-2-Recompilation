@@ -508,6 +508,12 @@ def main():
         # caps the game at 30 fps. The threshold comes from the Internal Framerate setting instead.
         "    // 0x80055C18: slti        $v0, $v0, 0x2\n    ctx->r2 = SIGNED(ctx->r2) < 0X2 ? 1 : 0;\n":
         "    // 0x80055C18: slti        $v0, $v0, 0x2\n    ctx->r2 = SIGNED(ctx->r2) < xg2_render_vi_threshold() ? 1 : 0;\n",
+        # func_800BD958 (the bike-select "customize" screen handler) ends in jr $ra with the stack
+        # restore in its delay slot at 0x800BE064, but a symbol there split that slot off into
+        # func_800BE064, so every call leaked 0x38 bytes of stack. Pressing R on Select Bike then read a
+        # caller's local from the wrong slot, sized an allocation from it and crashed.
+        "    // 0x800BE060: jr          $ra\n    return;\n":
+        "    // 0x800BE060: jr          $ra\n    // 0x800BE064: addiu       $sp, $sp, 0x38 (delay slot)\n    ctx->r29 = ADD32(ctx->r29, 0X38);\n    return;\n",
     }
     repl = 0
     for a, b in REPLACE.items():

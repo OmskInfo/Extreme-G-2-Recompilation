@@ -266580,6 +266580,8 @@ L_800BE054:
     // 0x800BE05C: lw          $s0, 0x28($sp)
     ctx->r16 = MEM_W(ctx->r29, 0X28);
     // 0x800BE060: jr          $ra
+    // 0x800BE064: addiu       $sp, $sp, 0x38 (delay slot)
+    ctx->r29 = ADD32(ctx->r29, 0X38);
     return;
 ;}
 RECOMP_FUNC void func_800BE064(uint8_t* rdram, recomp_context* ctx) {
