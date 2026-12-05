@@ -31,9 +31,10 @@ SPLITS = [
 
 # Functions missing from boot_code.c: ones reached only through a pointer (0x800EABCC, 0x800EB768,
 # 0x80111208; 0x800EABCC sat after the one-instruction callback 0x800EABC4, which swallowed it), and
-# ones that were on the ignored list (0x800974CC draws pickups and shots, 0x800DFEFC opens name entry).
-EXTRA = {0x800974CC: 0x3F0, 0x800DFEFC: 0x80, 0x800EABC4: 0x8, 0x800EABCC: 0x418, 0x800EB768: 0x1080,
-         0x80111208: 0x2A4}
+# ones that were on the ignored list (0x800974CC draws pickups and shots, 0x800DFEFC opens name entry,
+# 0x800AC56C, 0x800EFCC8 and 0x800F2C30 were ignored only because of their false splits).
+EXTRA = {0x800974CC: 0x3F0, 0x800AC56C: 0xBCC, 0x800DFEFC: 0x80, 0x800EABC4: 0x8, 0x800EABCC: 0x418,
+         0x800EB768: 0x1080, 0x800EFCC8: 0x180, 0x800F2C30: 0x420, 0x80111208: 0x2A4}
 
 
 def main():

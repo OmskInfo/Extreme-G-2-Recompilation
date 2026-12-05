@@ -731,6 +731,11 @@ function, and code after the cut only ran by falling off the end.
   ("mutex lock failed: Invalid argument"), because the exit destroys statics the render thread still
   uses. A scan of every `%lo()` address reference that lands right after a `jr $ra` inside a
   function found no other such case in the main code.
+- `0x800AC56C`, `0x800EFCC8` and `0x800F2C30` had also been put on the ignored list only because of
+  their false splits, so they were empty stubs. `0x800EFCC8` is one handler of the object-command
+  parser at `0x800971A4`, which advances by the size the handler returns (0x18); the stub returned
+  whatever was in `$v0`. Reported in play before the fix: pickups collected without being drawn, or
+  vanishing just before the bike reached them, and weapons on the bike flickering out.
 - `tools/merge_split_funcs.py` rebuilds the code image from `disasm_full`, drops the false labels and
   recompiles the affected functions whole into `RecompOutput/merged_funcs.c`; `tools/patch_libultra.py`
   splices them over the split bodies before applying its hooks. Rerun both after any N64Recomp regen.
