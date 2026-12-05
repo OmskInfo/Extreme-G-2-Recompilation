@@ -724,6 +724,13 @@ function, and code after the cut only ran by falling off the end.
   `0x800EB768` was reached only through a pointer and had no recompiled body at all.
 - The Customize screen's name entry (`func_800DFEFC`) was also on the ignored list, so A on
   "Enter Name" did nothing.
+- `0x800EABCC`, a callback that a later contest track (reported on the third) calls through a
+  pointer, sat right after the two-instruction no-op callback `0x800EABC4` (`jr $ra; nop`), and the
+  symbol list gave that no-op 0x420 bytes, so `0x800EABCC` had no entry and the game quit with
+  "Failed to find function at 0x800EABCC". On macOS the quit then shows up as a renderer abort
+  ("mutex lock failed: Invalid argument"), because the exit destroys statics the render thread still
+  uses. A scan of every `%lo()` address reference that lands right after a `jr $ra` inside a
+  function found no other such case in the main code.
 - `tools/merge_split_funcs.py` rebuilds the code image from `disasm_full`, drops the false labels and
   recompiles the affected functions whole into `RecompOutput/merged_funcs.c`; `tools/patch_libultra.py`
   splices them over the split bodies before applying its hooks. Rerun both after any N64Recomp regen.

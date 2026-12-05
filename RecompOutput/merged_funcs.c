@@ -2138,6 +2138,638 @@ L_800DFF50:
     ctx->r29 = ADD32(ctx->r29, 0X20);
 ;}
 
+RECOMP_FUNC void func_800EABC4(uint8_t* rdram, recomp_context* ctx) {
+    uint64_t hi = 0, lo = 0, result = 0;
+    int c1cs = 0;
+    // 0x800EABC4: jr          $ra
+    // 0x800EABC8: nop
+
+    return;
+    // 0x800EABC8: nop
+
+;}
+
+RECOMP_FUNC void func_800EABCC(uint8_t* rdram, recomp_context* ctx) {
+    uint64_t hi = 0, lo = 0, result = 0;
+    int c1cs = 0;
+    // 0x800EABCC: addiu       $sp, $sp, -0x110
+    ctx->r29 = ADD32(ctx->r29, -0X110);
+    // 0x800EABD0: sw          $s2, 0xF8($sp)
+    MEM_W(0XF8, ctx->r29) = ctx->r18;
+    // 0x800EABD4: addu        $s2, $a0, $zero
+    ctx->r18 = ADD32(ctx->r4, 0);
+    // 0x800EABD8: sw          $s0, 0xF0($sp)
+    MEM_W(0XF0, ctx->r29) = ctx->r16;
+    // 0x800EABDC: addu        $s0, $a1, $zero
+    ctx->r16 = ADD32(ctx->r5, 0);
+    // 0x800EABE0: sw          $s4, 0x100($sp)
+    MEM_W(0X100, ctx->r29) = ctx->r20;
+    // 0x800EABE4: addu        $s4, $a2, $zero
+    ctx->r20 = ADD32(ctx->r6, 0);
+    // 0x800EABE8: lui         $a1, 0xD9FF
+    ctx->r5 = S32(0XD9FF << 16);
+    // 0x800EABEC: ori         $a1, $a1, 0xFFFF
+    ctx->r5 = ctx->r5 | 0XFFFF;
+    // 0x800EABF0: lui         $a3, 0xD700
+    ctx->r7 = S32(0XD700 << 16);
+    // 0x800EABF4: ori         $a3, $a3, 0x2
+    ctx->r7 = ctx->r7 | 0X2;
+    // 0x800EABF8: lui         $a2, 0x8000
+    ctx->r6 = S32(0X8000 << 16);
+    // 0x800EABFC: sw          $s1, 0xF4($sp)
+    MEM_W(0XF4, ctx->r29) = ctx->r17;
+    // 0x800EAC00: lui         $s1, 0x8017
+    ctx->r17 = S32(0X8017 << 16);
+    // 0x800EAC04: lui         $v0, 0x8009
+    ctx->r2 = S32(0X8009 << 16);
+    // 0x800EAC08: lw          $v1, 0x3CC0($s1)
+    ctx->r3 = MEM_W(ctx->r17, 0X3CC0);
+    // 0x800EAC0C: lw          $v0, 0x3B08($v0)
+    ctx->r2 = MEM_W(ctx->r2, 0X3B08);
+    // 0x800EAC10: ori         $a2, $a2, 0x8000
+    ctx->r6 = ctx->r6 | 0X8000;
+    // 0x800EAC14: sw          $s6, 0x108($sp)
+    MEM_W(0X108, ctx->r29) = ctx->r22;
+    // 0x800EAC18: lui         $s6, 0xDE00
+    ctx->r22 = S32(0XDE00 << 16);
+    // 0x800EAC1C: sw          $ra, 0x10C($sp)
+    MEM_W(0X10C, ctx->r29) = ctx->r31;
+    // 0x800EAC20: sw          $s5, 0x104($sp)
+    MEM_W(0X104, ctx->r29) = ctx->r21;
+    // 0x800EAC24: sw          $s3, 0xFC($sp)
+    MEM_W(0XFC, ctx->r29) = ctx->r19;
+    // 0x800EAC28: addu        $a0, $v1, $zero
+    ctx->r4 = ADD32(ctx->r3, 0);
+    // 0x800EAC2C: addiu       $v1, $v1, 0x8
+    ctx->r3 = ADD32(ctx->r3, 0X8);
+    // 0x800EAC30: sw          $v0, 0x4($a0)
+    MEM_W(0X4, ctx->r4) = ctx->r2;
+    // 0x800EAC34: lui         $v0, 0x2
+    ctx->r2 = S32(0X2 << 16);
+    // 0x800EAC38: sw          $s6, 0x0($a0)
+    MEM_W(0X0, ctx->r4) = ctx->r22;
+    // 0x800EAC3C: addiu       $a0, $s0, 0x28
+    ctx->r4 = ADD32(ctx->r16, 0X28);
+    // 0x800EAC40: sw          $a1, 0x0($v1)
+    MEM_W(0X0, ctx->r3) = ctx->r5;
+    // 0x800EAC44: sw          $v0, 0x4($v1)
+    MEM_W(0X4, ctx->r3) = ctx->r2;
+    // 0x800EAC48: sw          $a3, 0x8($v1)
+    MEM_W(0X8, ctx->r3) = ctx->r7;
+    // 0x800EAC4C: sw          $a2, 0xC($v1)
+    MEM_W(0XC, ctx->r3) = ctx->r6;
+    // 0x800EAC50: lw          $a1, 0xC($s0)
+    ctx->r5 = MEM_W(ctx->r16, 0XC);
+    // 0x800EAC54: lw          $a2, 0x10($s0)
+    ctx->r6 = MEM_W(ctx->r16, 0X10);
+    // 0x800EAC58: lw          $a3, 0x14($s0)
+    ctx->r7 = MEM_W(ctx->r16, 0X14);
+    // 0x800EAC5C: addiu       $v0, $v1, 0x8
+    ctx->r2 = ADD32(ctx->r3, 0X8);
+    // 0x800EAC60: sw          $v1, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r3;
+    // 0x800EAC64: addiu       $v1, $v1, 0x10
+    ctx->r3 = ADD32(ctx->r3, 0X10);
+    // 0x800EAC68: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAC6C: jal         0x800EE224
+    // 0x800EAC70: sw          $v1, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r3;
+    func_800EE224(rdram, ctx);
+        goto after_0;
+    // 0x800EAC70: sw          $v1, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r3;
+    after_0:
+    // 0x800EAC74: lui         $a1, 0xDC08
+    ctx->r5 = S32(0XDC08 << 16);
+    // 0x800EAC78: ori         $a1, $a1, 0x60A
+    ctx->r5 = ctx->r5 | 0X60A;
+    // 0x800EAC7C: lui         $a2, 0xDC08
+    ctx->r6 = S32(0XDC08 << 16);
+    // 0x800EAC80: ori         $a2, $a2, 0x90A
+    ctx->r6 = ctx->r6 | 0X90A;
+    // 0x800EAC84: lui         $a3, 0xDC08
+    ctx->r7 = S32(0XDC08 << 16);
+    // 0x800EAC88: ori         $a3, $a3, 0xC0A
+    ctx->r7 = ctx->r7 | 0XC0A;
+    // 0x800EAC8C: lui         $t0, 0xDC08
+    ctx->r8 = S32(0XDC08 << 16);
+    // 0x800EAC90: ori         $t0, $t0, 0xF0A
+    ctx->r8 = ctx->r8 | 0XF0A;
+    // 0x800EAC94: lui         $t1, 0xDC08
+    ctx->r9 = S32(0XDC08 << 16);
+    // 0x800EAC98: ori         $t1, $t1, 0x120A
+    ctx->r9 = ctx->r9 | 0X120A;
+    // 0x800EAC9C: lui         $t2, 0xDC08
+    ctx->r10 = S32(0XDC08 << 16);
+    // 0x800EACA0: ori         $t2, $t2, 0x150A
+    ctx->r10 = ctx->r10 | 0X150A;
+    // 0x800EACA4: lui         $t3, 0xDC08
+    ctx->r11 = S32(0XDC08 << 16);
+    // 0x800EACA8: ori         $t3, $t3, 0x180A
+    ctx->r11 = ctx->r11 | 0X180A;
+    // 0x800EACAC: lui         $t4, 0xDC08
+    ctx->r12 = S32(0XDC08 << 16);
+    // 0x800EACB0: ori         $t4, $t4, 0x1B0A
+    ctx->r12 = ctx->r12 | 0X1B0A;
+    // 0x800EACB4: lw          $a0, 0x3CC0($s1)
+    ctx->r4 = MEM_W(ctx->r17, 0X3CC0);
+    // 0x800EACB8: lui         $v0, 0xDB02
+    ctx->r2 = S32(0XDB02 << 16);
+    // 0x800EACBC: addu        $v1, $a0, $zero
+    ctx->r3 = ADD32(ctx->r4, 0);
+    // 0x800EACC0: addiu       $a0, $a0, 0x8
+    ctx->r4 = ADD32(ctx->r4, 0X8);
+    // 0x800EACC4: sw          $v0, 0x0($v1)
+    MEM_W(0X0, ctx->r3) = ctx->r2;
+    // 0x800EACC8: addiu       $v0, $zero, 0xA8
+    ctx->r2 = ADD32(0, 0XA8);
+    // 0x800EACCC: sw          $v0, 0x4($v1)
+    MEM_W(0X4, ctx->r3) = ctx->r2;
+    // 0x800EACD0: sll         $v0, $s4, 4
+    ctx->r2 = S32(ctx->r20 << 4);
+    // 0x800EACD4: subu        $v0, $v0, $s4
+    ctx->r2 = SUB32(ctx->r2, ctx->r20);
+    // 0x800EACD8: sll         $v0, $v0, 3
+    ctx->r2 = S32(ctx->r2 << 3);
+    // 0x800EACDC: addiu       $v0, $v0, 0x28
+    ctx->r2 = ADD32(ctx->r2, 0X28);
+    // 0x800EACE0: addu        $v0, $s0, $v0
+    ctx->r2 = ADD32(ctx->r16, ctx->r2);
+    // 0x800EACE4: addiu       $v1, $v0, 0x8
+    ctx->r3 = ADD32(ctx->r2, 0X8);
+    // 0x800EACE8: sw          $v1, 0x4($a0)
+    MEM_W(0X4, ctx->r4) = ctx->r3;
+    // 0x800EACEC: addiu       $v1, $v0, 0x18
+    ctx->r3 = ADD32(ctx->r2, 0X18);
+    // 0x800EACF0: sw          $v1, 0xC($a0)
+    MEM_W(0XC, ctx->r4) = ctx->r3;
+    // 0x800EACF4: addiu       $v1, $v0, 0x28
+    ctx->r3 = ADD32(ctx->r2, 0X28);
+    // 0x800EACF8: sw          $v1, 0x14($a0)
+    MEM_W(0X14, ctx->r4) = ctx->r3;
+    // 0x800EACFC: addiu       $v1, $v0, 0x38
+    ctx->r3 = ADD32(ctx->r2, 0X38);
+    // 0x800EAD00: sw          $v1, 0x1C($a0)
+    MEM_W(0X1C, ctx->r4) = ctx->r3;
+    // 0x800EAD04: addiu       $v1, $v0, 0x48
+    ctx->r3 = ADD32(ctx->r2, 0X48);
+    // 0x800EAD08: sw          $v1, 0x24($a0)
+    MEM_W(0X24, ctx->r4) = ctx->r3;
+    // 0x800EAD0C: addiu       $v1, $v0, 0x58
+    ctx->r3 = ADD32(ctx->r2, 0X58);
+    // 0x800EAD10: sw          $v1, 0x2C($a0)
+    MEM_W(0X2C, ctx->r4) = ctx->r3;
+    // 0x800EAD14: addiu       $v1, $v0, 0x68
+    ctx->r3 = ADD32(ctx->r2, 0X68);
+    // 0x800EAD18: sw          $a1, 0x0($a0)
+    MEM_W(0X0, ctx->r4) = ctx->r5;
+    // 0x800EAD1C: sw          $a2, 0x8($a0)
+    MEM_W(0X8, ctx->r4) = ctx->r6;
+    // 0x800EAD20: sw          $a3, 0x10($a0)
+    MEM_W(0X10, ctx->r4) = ctx->r7;
+    // 0x800EAD24: sw          $t0, 0x18($a0)
+    MEM_W(0X18, ctx->r4) = ctx->r8;
+    // 0x800EAD28: sw          $t1, 0x20($a0)
+    MEM_W(0X20, ctx->r4) = ctx->r9;
+    // 0x800EAD2C: sw          $t2, 0x28($a0)
+    MEM_W(0X28, ctx->r4) = ctx->r10;
+    // 0x800EAD30: sw          $t3, 0x30($a0)
+    MEM_W(0X30, ctx->r4) = ctx->r11;
+    // 0x800EAD34: sw          $v1, 0x34($a0)
+    MEM_W(0X34, ctx->r4) = ctx->r3;
+    // 0x800EAD38: sw          $t4, 0x38($a0)
+    MEM_W(0X38, ctx->r4) = ctx->r12;
+    // 0x800EAD3C: sw          $v0, 0x3C($a0)
+    MEM_W(0X3C, ctx->r4) = ctx->r2;
+    // 0x800EAD40: lwc1        $f2, 0x13C($s0)
+    ctx->f2.u32l = MEM_W(ctx->r16, 0X13C);
+    // 0x800EAD44: lwc1        $f0, 0x148($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X148);
+    // 0x800EAD48: mul.s       $f2, $f2, $f0
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 0);
+    NAN_CHECK(ctx->f2.fl); NAN_CHECK(ctx->f0.fl); 
+    ctx->f2.fl = MUL_S(ctx->f2.fl, ctx->f0.fl);
+    // 0x800EAD4C: lui         $at, 0x800E
+    ctx->r1 = S32(0X800E << 16);
+    // 0x800EAD50: lwc1        $f4, 0x6E88($at)
+    ctx->f4.u32l = MEM_W(ctx->r1, 0X6E88);
+    // 0x800EAD54: mul.s       $f2, $f2, $f4
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 4);
+    NAN_CHECK(ctx->f2.fl); NAN_CHECK(ctx->f4.fl); 
+    ctx->f2.fl = MUL_S(ctx->f2.fl, ctx->f4.fl);
+    // 0x800EAD58: lwc1        $f0, 0xC($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0XC);
+    // 0x800EAD5C: add.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = ctx->f0.fl + ctx->f2.fl;
+    // 0x800EAD60: lwc1        $f2, 0x0($s2)
+    ctx->f2.u32l = MEM_W(ctx->r18, 0X0);
+    // 0x800EAD64: addiu       $v0, $a0, 0x8
+    ctx->r2 = ADD32(ctx->r4, 0X8);
+    // 0x800EAD68: sw          $a0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r4;
+    // 0x800EAD6C: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAD70: sub.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = ctx->f0.fl - ctx->f2.fl;
+    // 0x800EAD74: addiu       $v0, $a0, 0x10
+    ctx->r2 = ADD32(ctx->r4, 0X10);
+    // 0x800EAD78: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAD7C: swc1        $f0, 0xE0($sp)
+    MEM_W(0XE0, ctx->r29) = ctx->f0.u32l;
+    // 0x800EAD80: lwc1        $f2, 0x140($s0)
+    ctx->f2.u32l = MEM_W(ctx->r16, 0X140);
+    // 0x800EAD84: lwc1        $f0, 0x148($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X148);
+    // 0x800EAD88: addiu       $v0, $a0, 0x18
+    ctx->r2 = ADD32(ctx->r4, 0X18);
+    // 0x800EAD8C: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAD90: mul.s       $f2, $f2, $f0
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 0);
+    NAN_CHECK(ctx->f2.fl); NAN_CHECK(ctx->f0.fl); 
+    ctx->f2.fl = MUL_S(ctx->f2.fl, ctx->f0.fl);
+    // 0x800EAD94: addiu       $v0, $a0, 0x20
+    ctx->r2 = ADD32(ctx->r4, 0X20);
+    // 0x800EAD98: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAD9C: addiu       $v0, $a0, 0x28
+    ctx->r2 = ADD32(ctx->r4, 0X28);
+    // 0x800EADA0: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EADA4: mul.s       $f2, $f2, $f4
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 4);
+    NAN_CHECK(ctx->f2.fl); NAN_CHECK(ctx->f4.fl); 
+    ctx->f2.fl = MUL_S(ctx->f2.fl, ctx->f4.fl);
+    // 0x800EADA8: lwc1        $f0, 0x10($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X10);
+    // 0x800EADAC: addiu       $v0, $a0, 0x30
+    ctx->r2 = ADD32(ctx->r4, 0X30);
+    // 0x800EADB0: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EADB4: addiu       $v0, $a0, 0x38
+    ctx->r2 = ADD32(ctx->r4, 0X38);
+    // 0x800EADB8: add.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = ctx->f0.fl + ctx->f2.fl;
+    // 0x800EADBC: lwc1        $f2, 0x4($s2)
+    ctx->f2.u32l = MEM_W(ctx->r18, 0X4);
+    // 0x800EADC0: addiu       $a0, $a0, 0x40
+    ctx->r4 = ADD32(ctx->r4, 0X40);
+    // 0x800EADC4: sub.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = ctx->f0.fl - ctx->f2.fl;
+    // 0x800EADC8: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EADCC: sw          $a0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r4;
+    // 0x800EADD0: swc1        $f0, 0xE4($sp)
+    MEM_W(0XE4, ctx->r29) = ctx->f0.u32l;
+    // 0x800EADD4: lwc1        $f2, 0x144($s0)
+    ctx->f2.u32l = MEM_W(ctx->r16, 0X144);
+    // 0x800EADD8: lwc1        $f0, 0x148($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X148);
+    // 0x800EADDC: mul.s       $f2, $f2, $f0
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 0);
+    NAN_CHECK(ctx->f2.fl); NAN_CHECK(ctx->f0.fl); 
+    ctx->f2.fl = MUL_S(ctx->f2.fl, ctx->f0.fl);
+    // 0x800EADE0: nop
+
+    // 0x800EADE4: mul.s       $f2, $f2, $f4
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 2);
+    CHECK_FR(ctx, 4);
+    NAN_CHECK(ctx->f2.fl); NAN_CHECK(ctx->f4.fl); 
+    ctx->f2.fl = MUL_S(ctx->f2.fl, ctx->f4.fl);
+    // 0x800EADE8: lwc1        $f0, 0x14($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X14);
+    // 0x800EADEC: add.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = ctx->f0.fl + ctx->f2.fl;
+    // 0x800EADF0: lwc1        $f2, 0x8($s2)
+    ctx->f2.u32l = MEM_W(ctx->r18, 0X8);
+    // 0x800EADF4: sub.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = ctx->f0.fl - ctx->f2.fl;
+    // 0x800EADF8: lui         $at, 0x800E
+    ctx->r1 = S32(0X800E << 16);
+    // 0x800EADFC: lwc1        $f2, 0x6E8C($at)
+    ctx->f2.u32l = MEM_W(ctx->r1, 0X6E8C);
+    // 0x800EAE00: swc1        $f0, 0xE8($sp)
+    MEM_W(0XE8, ctx->r29) = ctx->f0.u32l;
+    // 0x800EAE04: lwc1        $f0, 0x148($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X148);
+    // 0x800EAE08: mul.s       $f0, $f0, $f2
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 0);
+    CHECK_FR(ctx, 2);
+    NAN_CHECK(ctx->f0.fl); NAN_CHECK(ctx->f2.fl); 
+    ctx->f0.fl = MUL_S(ctx->f0.fl, ctx->f2.fl);
+    // 0x800EAE0C: mfc1        $a1, $f0
+    ctx->r5 = (int32_t)ctx->f0.u32l;
+    // 0x800EAE10: addiu       $a0, $sp, 0x20
+    ctx->r4 = ADD32(ctx->r29, 0X20);
+    // 0x800EAE14: addu        $a2, $a1, $zero
+    ctx->r6 = ADD32(ctx->r5, 0);
+    // 0x800EAE18: jal         0x80056E5C
+    // 0x800EAE1C: addu        $a3, $a1, $zero
+    ctx->r7 = ADD32(ctx->r5, 0);
+    func_80056E5C(rdram, ctx);
+        goto after_1;
+    // 0x800EAE1C: addu        $a3, $a1, $zero
+    ctx->r7 = ADD32(ctx->r5, 0);
+    after_1:
+    // 0x800EAE20: lwc1        $f0, 0x13C($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X13C);
+    // 0x800EAE24: swc1        $f0, 0x10($sp)
+    MEM_W(0X10, ctx->r29) = ctx->f0.u32l;
+    // 0x800EAE28: lwc1        $f0, 0x140($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X140);
+    // 0x800EAE2C: swc1        $f0, 0x14($sp)
+    MEM_W(0X14, ctx->r29) = ctx->f0.u32l;
+    // 0x800EAE30: lwc1        $f0, 0x144($s0)
+    ctx->f0.u32l = MEM_W(ctx->r16, 0X144);
+    // 0x800EAE34: addiu       $s3, $sp, 0x60
+    ctx->r19 = ADD32(ctx->r29, 0X60);
+    // 0x800EAE38: swc1        $f0, 0x18($sp)
+    MEM_W(0X18, ctx->r29) = ctx->f0.u32l;
+    // 0x800EAE3C: lw          $a1, 0x130($s0)
+    ctx->r5 = MEM_W(ctx->r16, 0X130);
+    // 0x800EAE40: lw          $a2, 0x134($s0)
+    ctx->r6 = MEM_W(ctx->r16, 0X134);
+    // 0x800EAE44: lw          $a3, 0x138($s0)
+    ctx->r7 = MEM_W(ctx->r16, 0X138);
+    // 0x800EAE48: jal         0x80058294
+    // 0x800EAE4C: addu        $a0, $s3, $zero
+    ctx->r4 = ADD32(ctx->r19, 0);
+    func_80058294(rdram, ctx);
+        goto after_2;
+    // 0x800EAE4C: addu        $a0, $s3, $zero
+    ctx->r4 = ADD32(ctx->r19, 0);
+    after_2:
+    // 0x800EAE50: addiu       $a0, $sp, 0x20
+    ctx->r4 = ADD32(ctx->r29, 0X20);
+    // 0x800EAE54: addu        $a1, $s3, $zero
+    ctx->r5 = ADD32(ctx->r19, 0);
+    // 0x800EAE58: addiu       $s0, $sp, 0xA0
+    ctx->r16 = ADD32(ctx->r29, 0XA0);
+    // 0x800EAE5C: jal         0x80056EA8
+    // 0x800EAE60: addu        $a2, $s0, $zero
+    ctx->r6 = ADD32(ctx->r16, 0);
+    func_80056EA8(rdram, ctx);
+        goto after_3;
+    // 0x800EAE60: addu        $a2, $s0, $zero
+    ctx->r6 = ADD32(ctx->r16, 0);
+    after_3:
+    // 0x800EAE64: lwc1        $f0, 0xE8($sp)
+    ctx->f0.u32l = MEM_W(ctx->r29, 0XE8);
+    // 0x800EAE68: addu        $a0, $s0, $zero
+    ctx->r4 = ADD32(ctx->r16, 0);
+    // 0x800EAE6C: swc1        $f0, 0x10($sp)
+    MEM_W(0X10, ctx->r29) = ctx->f0.u32l;
+    // 0x800EAE70: lw          $a2, 0xE0($sp)
+    ctx->r6 = MEM_W(ctx->r29, 0XE0);
+    // 0x800EAE74: lw          $a3, 0xE4($sp)
+    ctx->r7 = MEM_W(ctx->r29, 0XE4);
+    // 0x800EAE78: jal         0x80056ADC
+    // 0x800EAE7C: addiu       $a1, $sp, 0x20
+    ctx->r5 = ADD32(ctx->r29, 0X20);
+    func_80056ADC(rdram, ctx);
+        goto after_4;
+    // 0x800EAE7C: addiu       $a1, $sp, 0x20
+    ctx->r5 = ADD32(ctx->r29, 0X20);
+    after_4:
+    // 0x800EAE80: addiu       $a0, $sp, 0x20
+    ctx->r4 = ADD32(ctx->r29, 0X20);
+    // 0x800EAE84: lui         $s2, 0x8018
+    ctx->r18 = S32(0X8018 << 16);
+    // 0x800EAE88: lui         $s0, 0x8018
+    ctx->r16 = S32(0X8018 << 16);
+    // 0x800EAE8C: sll         $s4, $s4, 6
+    ctx->r20 = S32(ctx->r20 << 6);
+    // 0x800EAE90: lw          $v0, -0x3EE8($s0)
+    ctx->r2 = MEM_W(ctx->r16, -0X3EE8);
+    // 0x800EAE94: lw          $a1, -0x3810($s2)
+    ctx->r5 = MEM_W(ctx->r18, -0X3810);
+    // 0x800EAE98: sll         $v0, $v0, 7
+    ctx->r2 = S32(ctx->r2 << 7);
+    // 0x800EAE9C: addu        $a1, $a1, $v0
+    ctx->r5 = ADD32(ctx->r5, ctx->r2);
+    // 0x800EAEA0: jal         0x80057884
+    // 0x800EAEA4: addu        $a1, $a1, $s4
+    ctx->r5 = ADD32(ctx->r5, ctx->r20);
+    func_80057884(rdram, ctx);
+        goto after_5;
+    // 0x800EAEA4: addu        $a1, $a1, $s4
+    ctx->r5 = ADD32(ctx->r5, ctx->r20);
+    after_5:
+    // 0x800EAEA8: lui         $t0, 0xDA38
+    ctx->r8 = S32(0XDA38 << 16);
+    // 0x800EAEAC: lui         $s5, 0x8016
+    ctx->r21 = S32(0X8016 << 16);
+    // 0x800EAEB0: lw          $v1, 0x3CC0($s1)
+    ctx->r3 = MEM_W(ctx->r17, 0X3CC0);
+    // 0x800EAEB4: lw          $a1, -0x3EE8($s0)
+    ctx->r5 = MEM_W(ctx->r16, -0X3EE8);
+    // 0x800EAEB8: lw          $v0, -0x3810($s2)
+    ctx->r2 = MEM_W(ctx->r18, -0X3810);
+    // 0x800EAEBC: addu        $a3, $v1, $zero
+    ctx->r7 = ADD32(ctx->r3, 0);
+    // 0x800EAEC0: addiu       $v1, $v1, 0x8
+    ctx->r3 = ADD32(ctx->r3, 0X8);
+    // 0x800EAEC4: sll         $a2, $a1, 7
+    ctx->r6 = S32(ctx->r5 << 7);
+    // 0x800EAEC8: addu        $v0, $v0, $a2
+    ctx->r2 = ADD32(ctx->r2, ctx->r6);
+    // 0x800EAECC: addu        $v0, $v0, $s4
+    ctx->r2 = ADD32(ctx->r2, ctx->r20);
+    // 0x800EAED0: sw          $v0, 0x4($a3)
+    MEM_W(0X4, ctx->r7) = ctx->r2;
+    // 0x800EAED4: addiu       $v0, $v1, 0x8
+    ctx->r2 = ADD32(ctx->r3, 0X8);
+    // 0x800EAED8: sw          $v1, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r3;
+    // 0x800EAEDC: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAEE0: lui         $v0, 0x8009
+    ctx->r2 = S32(0X8009 << 16);
+    // 0x800EAEE4: lw          $v0, 0x1E74($v0)
+    ctx->r2 = MEM_W(ctx->r2, 0X1E74);
+    // 0x800EAEE8: addiu       $a1, $a1, 0x1
+    ctx->r5 = ADD32(ctx->r5, 0X1);
+    // 0x800EAEEC: sw          $a1, -0x3EE8($s0)
+    MEM_W(-0X3EE8, ctx->r16) = ctx->r5;
+    // 0x800EAEF0: lw          $a1, 0x5B0($s5)
+    ctx->r5 = MEM_W(ctx->r21, 0X5B0);
+    // 0x800EAEF4: ori         $t0, $t0, 0x3
+    ctx->r8 = ctx->r8 | 0X3;
+    // 0x800EAEF8: sw          $t0, 0x0($a3)
+    MEM_W(0X0, ctx->r7) = ctx->r8;
+    // 0x800EAEFC: sw          $s6, 0x0($v1)
+    MEM_W(0X0, ctx->r3) = ctx->r22;
+    // 0x800EAF00: negu        $v0, $v0
+    ctx->r2 = SUB32(0, ctx->r2);
+    // 0x800EAF04: sll         $v0, $v0, 2
+    ctx->r2 = S32(ctx->r2 << 2);
+    // 0x800EAF08: mtc1        $v0, $f6
+    ctx->f6.u32l = ctx->r2;
+    // 0x800EAF0C: cvt.s.w     $f6, $f6
+    CHECK_FR(ctx, 6);
+    CHECK_FR(ctx, 6);
+    ctx->f6.fl = CVT_S_W(ctx->f6.u32l);
+    // 0x800EAF10: lw          $a2, 0x0($a1)
+    ctx->r6 = MEM_W(ctx->r5, 0X0);
+    // 0x800EAF14: mfc1        $a1, $f6
+    ctx->r5 = (int32_t)ctx->f6.u32l;
+    // 0x800EAF18: addiu       $a0, $sp, 0x20
+    ctx->r4 = ADD32(ctx->r29, 0X20);
+    // 0x800EAF1C: jal         0x800568E8
+    // 0x800EAF20: sw          $a2, 0x4($v1)
+    MEM_W(0X4, ctx->r3) = ctx->r6;
+    func_800568E8(rdram, ctx);
+        goto after_6;
+    // 0x800EAF20: sw          $a2, 0x4($v1)
+    MEM_W(0X4, ctx->r3) = ctx->r6;
+    after_6:
+    // 0x800EAF24: addiu       $a0, $sp, 0x20
+    ctx->r4 = ADD32(ctx->r29, 0X20);
+    // 0x800EAF28: lui         $a2, 0x40BA
+    ctx->r6 = S32(0X40BA << 16);
+    // 0x800EAF2C: ori         $a2, $a2, 0x4C7F
+    ctx->r6 = ctx->r6 | 0X4C7F;
+    // 0x800EAF30: lui         $a3, 0x448A
+    ctx->r7 = S32(0X448A << 16);
+    // 0x800EAF34: ori         $a3, $a3, 0x7F93
+    ctx->r7 = ctx->r7 | 0X7F93;
+    // 0x800EAF38: lui         $at, 0x800E
+    ctx->r1 = S32(0X800E << 16);
+    // 0x800EAF3C: lwc1        $f0, 0x6E90($at)
+    ctx->f0.u32l = MEM_W(ctx->r1, 0X6E90);
+    // 0x800EAF40: addu        $a1, $s3, $zero
+    ctx->r5 = ADD32(ctx->r19, 0);
+    // 0x800EAF44: jal         0x80056ADC
+    // 0x800EAF48: swc1        $f0, 0x10($sp)
+    MEM_W(0X10, ctx->r29) = ctx->f0.u32l;
+    func_80056ADC(rdram, ctx);
+        goto after_7;
+    // 0x800EAF48: swc1        $f0, 0x10($sp)
+    MEM_W(0X10, ctx->r29) = ctx->f0.u32l;
+    after_7:
+    // 0x800EAF4C: addu        $a0, $s3, $zero
+    ctx->r4 = ADD32(ctx->r19, 0);
+    // 0x800EAF50: lw          $v0, -0x3EE8($s0)
+    ctx->r2 = MEM_W(ctx->r16, -0X3EE8);
+    // 0x800EAF54: lw          $a1, -0x3810($s2)
+    ctx->r5 = MEM_W(ctx->r18, -0X3810);
+    // 0x800EAF58: sll         $v0, $v0, 7
+    ctx->r2 = S32(ctx->r2 << 7);
+    // 0x800EAF5C: addu        $a1, $a1, $v0
+    ctx->r5 = ADD32(ctx->r5, ctx->r2);
+    // 0x800EAF60: jal         0x80057884
+    // 0x800EAF64: addu        $a1, $a1, $s4
+    ctx->r5 = ADD32(ctx->r5, ctx->r20);
+    func_80057884(rdram, ctx);
+        goto after_8;
+    // 0x800EAF64: addu        $a1, $a1, $s4
+    ctx->r5 = ADD32(ctx->r5, ctx->r20);
+    after_8:
+    // 0x800EAF68: lui         $a3, 0xDA38
+    ctx->r7 = S32(0XDA38 << 16);
+    // 0x800EAF6C: ori         $a3, $a3, 0x1
+    ctx->r7 = ctx->r7 | 0X1;
+    // 0x800EAF70: lw          $v1, 0x3CC0($s1)
+    ctx->r3 = MEM_W(ctx->r17, 0X3CC0);
+    // 0x800EAF74: lw          $a0, -0x3EE8($s0)
+    ctx->r4 = MEM_W(ctx->r16, -0X3EE8);
+    // 0x800EAF78: lw          $v0, -0x3810($s2)
+    ctx->r2 = MEM_W(ctx->r18, -0X3810);
+    // 0x800EAF7C: addu        $a2, $v1, $zero
+    ctx->r6 = ADD32(ctx->r3, 0);
+    // 0x800EAF80: addiu       $v1, $v1, 0x8
+    ctx->r3 = ADD32(ctx->r3, 0X8);
+    // 0x800EAF84: sll         $a1, $a0, 7
+    ctx->r5 = S32(ctx->r4 << 7);
+    // 0x800EAF88: addiu       $a0, $a0, 0x1
+    ctx->r4 = ADD32(ctx->r4, 0X1);
+    // 0x800EAF8C: addu        $v0, $v0, $a1
+    ctx->r2 = ADD32(ctx->r2, ctx->r5);
+    // 0x800EAF90: lw          $a1, 0x5B0($s5)
+    ctx->r5 = MEM_W(ctx->r21, 0X5B0);
+    // 0x800EAF94: addu        $v0, $v0, $s4
+    ctx->r2 = ADD32(ctx->r2, ctx->r20);
+    // 0x800EAF98: sw          $a3, 0x0($a2)
+    MEM_W(0X0, ctx->r6) = ctx->r7;
+    // 0x800EAF9C: sw          $v0, 0x4($a2)
+    MEM_W(0X4, ctx->r6) = ctx->r2;
+    // 0x800EAFA0: sw          $a0, -0x3EE8($s0)
+    MEM_W(-0X3EE8, ctx->r16) = ctx->r4;
+    // 0x800EAFA4: sw          $s6, 0x0($v1)
+    MEM_W(0X0, ctx->r3) = ctx->r22;
+    // 0x800EAFA8: lw          $a0, 0x4($a1)
+    ctx->r4 = MEM_W(ctx->r5, 0X4);
+    // 0x800EAFAC: addiu       $v0, $v1, 0x8
+    ctx->r2 = ADD32(ctx->r3, 0X8);
+    // 0x800EAFB0: sw          $v1, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r3;
+    // 0x800EAFB4: sw          $v0, 0x3CC0($s1)
+    MEM_W(0X3CC0, ctx->r17) = ctx->r2;
+    // 0x800EAFB8: sw          $a0, 0x4($v1)
+    MEM_W(0X4, ctx->r3) = ctx->r4;
+    // 0x800EAFBC: lw          $ra, 0x10C($sp)
+    ctx->r31 = MEM_W(ctx->r29, 0X10C);
+    // 0x800EAFC0: lw          $s6, 0x108($sp)
+    ctx->r22 = MEM_W(ctx->r29, 0X108);
+    // 0x800EAFC4: lw          $s5, 0x104($sp)
+    ctx->r21 = MEM_W(ctx->r29, 0X104);
+    // 0x800EAFC8: lw          $s4, 0x100($sp)
+    ctx->r20 = MEM_W(ctx->r29, 0X100);
+    // 0x800EAFCC: lw          $s3, 0xFC($sp)
+    ctx->r19 = MEM_W(ctx->r29, 0XFC);
+    // 0x800EAFD0: lw          $s2, 0xF8($sp)
+    ctx->r18 = MEM_W(ctx->r29, 0XF8);
+    // 0x800EAFD4: lw          $s1, 0xF4($sp)
+    ctx->r17 = MEM_W(ctx->r29, 0XF4);
+    // 0x800EAFD8: lw          $s0, 0xF0($sp)
+    ctx->r16 = MEM_W(ctx->r29, 0XF0);
+    // 0x800EAFDC: jr          $ra
+    // 0x800EAFE0: addiu       $sp, $sp, 0x110
+    ctx->r29 = ADD32(ctx->r29, 0X110);
+    return;
+    // 0x800EAFE0: addiu       $sp, $sp, 0x110
+    ctx->r29 = ADD32(ctx->r29, 0X110);
+;}
+
 RECOMP_FUNC void func_800EB768(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
     int c1cs = 0;

@@ -999,6 +999,7 @@ void func_800EA5E8(uint8_t* rdram, recomp_context* ctx);
 void func_800EA918(uint8_t* rdram, recomp_context* ctx);
 void func_800EAB20(uint8_t* rdram, recomp_context* ctx);
 void func_800EABC4(uint8_t* rdram, recomp_context* ctx);
+void func_800EABCC(uint8_t* rdram, recomp_context* ctx);
 void func_800EAFE8(uint8_t* rdram, recomp_context* ctx);
 void func_800EB0E8(uint8_t* rdram, recomp_context* ctx);
 void func_800EB410(uint8_t* rdram, recomp_context* ctx);
